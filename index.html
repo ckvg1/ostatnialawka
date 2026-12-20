@@ -67,15 +67,15 @@
   <section id="view-ranking" class="tab-view hidden">
     <div class="card">
       <div class="row" style="margin-bottom:12px">
-        <div><h2>Ranking TOP 20</h2><p class="muted">Najlepsi maturzyści wg punktów i serii dni.</p></div>
+        <div><h2>Ranking</h2><p class="muted">Wszyscy gracze, wszystkie krzyżówki.</p></div>
         <button id="btn-refresh-ranking" class="btn">Odśwież</button>
       </div>
-      <div style="overflow-x:auto">
-        <table>
-          <thead><tr><th>#</th><th>Nick</th><th>Seria</th><th>Rozwiązane</th><th>Punkty</th></tr></thead>
-          <tbody id="ranking-tbody"></tbody>
-        </table>
+      <div class="tabs" id="rank-tabs" style="margin-bottom:8px">
+        <button class="tab on" data-p="all" type="button">Wszech czasów</button>
+        <button class="tab" data-p="month" type="button">30 dni</button>
+        <button class="tab" data-p="week" type="button">Tydzień</button>
       </div>
+      <div id="ranking-list"></div>
     </div>
   </section>
 

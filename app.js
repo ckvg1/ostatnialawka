@@ -217,7 +217,7 @@
                     words: p.words || []
                 }));
 
-                allPuzzles = [...DEFAULT_PUZZLES, ...dbPuzzles];
+                allPuzzles = [...DEFAULT_PUZZLES, ...dbPuzzles.filter(p => !p.publishDate || p.publishDate <= warsawToday())];
                 renderPuzzleSelector();
                 if (currentPuzzleIndex >= allPuzzles.length) {
                     loadPuzzle(0);
@@ -227,23 +227,15 @@
             }
         }
 
+        let rankingPeriod = 'all';
         async function fetchRanking() {
             if (!supabase) return;
             try {
-                const { data, error } = await supabase
-                    .from('profiles')
-                    .select('id,display_name,streak,solved_count,points')
-                    .order('points', { ascending: false })
-                    .order('streak', { ascending: false })
-                    .limit(20);
+                const { data, error } = await supabase.rpc('get_ranking', { period: rankingPeriod });
                 if (error) throw error;
-
                 rankingData = (data || []).map(d => ({
-                    uid: d.id,
-                    displayName: d.display_name,
-                    streak: d.streak || 0,
-                    solvedCount: d.solved_count || 0,
-                    points: d.points || 0
+                    uid: d.id, displayName: d.display_name, streak: d.streak || 0,
+                    solvedCount: Number(d.solved_count) || 0, points: Number(d.points) || 0
                 }));
                 renderRanking();
             } catch (err) {
@@ -538,16 +530,8 @@
 
                     if (supabaseEnabled && supabase && currentUser) {
                         try {
-                            await supabase.from('profiles').upsert({
-                                id: currentUser.id,
-                                display_name: userProfile.displayName,
-                                email: currentUser.email,
-                                streak: userProfile.streak,
-                                points: userProfile.points,
-                                solved_count: userProfile.solvedCount,
-                                solved_ids: userProfile.solvedIds,
-                                updated_at: new Date().toISOString()
-                            });
+                            const { error: rpcErr } = await supabase.rpc('record_solve', { p_puzzle_id: String(currentPuzzle.id) });
+                            if (rpcErr) throw rpcErr;
                             await fetchRanking();
                         } catch (err) {
                             console.error('Błąd zapisu wyniku:', err);
@@ -589,24 +573,34 @@
         /* =====================================================================
            5. RANKING
         ===================================================================== */
+        const TIERS = [
+            { max: 3, cls: 'gold', name: 'Kujony' },
+            { max: 10, cls: 'silver', name: 'Prymusi' },
+            { max: 20, cls: 'bronze', name: 'Naukowcy' },
+            { max: 99, cls: 'plain', name: 'Ławkowicze' }
+        ];
         function renderRanking() {
-            const tbody = document.getElementById('ranking-tbody');
-            tbody.innerHTML = '';
+            const box = document.getElementById('ranking-list');
+            box.innerHTML = '';
             if (!rankingData.length) {
-                tbody.innerHTML = '<tr><td colspan="5" class="empty">Brak wyników w rankingu. Zaloguj się i rozwiąż pierwszą krzyżówkę!</td></tr>';
+                box.innerHTML = '<p class="empty">Nikt jeszcze nie zdobył punktów w tym okresie. Bądź pierwszy.</p>';
                 return;
             }
-            rankingData.forEach((p, idx) => {
-                const tr = document.createElement('tr');
-                if (currentUser && p.uid === currentUser.id) tr.className = 'me';
-                tr.innerHTML = `
-                    <td>${idx + 1}</td>
-                    <td>${esc(p.displayName)}</td>
-                    <td>${p.streak}</td>
-                    <td>${p.solvedCount}</td>
-                    <td>${p.points}</td>
-                `;
-                tbody.appendChild(tr);
+            let last = null;
+            rankingData.forEach((p, i) => {
+                const ti = TIERS.findIndex(t => i < t.max), t = TIERS[ti];
+                if (t !== last) {
+                    last = t;
+                    const from = (TIERS[ti - 1]?.max || 0) + 1;
+                    const h = document.createElement('div');
+                    h.className = 'tier ' + t.cls;
+                    h.innerHTML = `${t.name}<small>${t.max >= 99 ? from + '+' : (from === t.max ? from : from + '–' + t.max)}</small>`;
+                    box.appendChild(h);
+                }
+                const r = document.createElement('div');
+                r.className = 'rk ' + t.cls + (currentUser && p.uid === currentUser.id ? ' me' : '');
+                r.innerHTML = `<b class="n">${i + 1}</b><span>${esc(p.displayName)}</span><small>${p.solvedCount} krzyżówek</small><span class="pts">${p.points}</span>`;
+                box.appendChild(r);
             });
         }
 
@@ -706,17 +700,7 @@
                             options: { data: { display_name: nick } }
                         });
                         if (error) throw error;
-                        if (data.user) {
-                            await supabase.from('profiles').upsert({
-                                id: data.user.id,
-                                display_name: nick,
-                                email,
-                                streak: userProfile.streak || 0,
-                                points: userProfile.points || 0,
-                                solved_count: userProfile.solvedCount || 0,
-                                solved_ids: userProfile.solvedIds || []
-                            });
-                        }
+                        
                         showToast('Konto utworzone! Sprawdź e-mail lub zaloguj się.');
                     } else {
                         const { error } = await supabase.auth.signInWithPassword({ email, password: pass });
@@ -738,3 +722,38 @@
 
         window.onload = initApp;
     
+        /* ===== Okresy rankingu, zakładka admina ===== */
+        function warsawToday() { return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' }); }
+
+        document.querySelectorAll('#rank-tabs .tab').forEach(b => b.addEventListener('click', () => {
+            rankingPeriod = b.dataset.p;
+            document.querySelectorAll('#rank-tabs .tab').forEach(x => x.classList.toggle('on', x === b));
+            fetchRanking();
+        }));
+
+        let adminMod = null, lastUid;
+        async function refreshAdmin(user) {
+            if ((user?.id || null) === lastUid) return;
+            lastUid = user?.id || null;
+            let ok = false;
+            if (supabase && user) {
+                const { data } = await supabase.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+                ok = !!data;
+            }
+            let btn = document.getElementById('nav-admin');
+            if (ok) {
+                if (!btn) {
+                    btn = document.createElement('button');
+                    btn.id = 'nav-admin'; btn.className = 'nav-tab'; btn.dataset.tab = 'admin'; btn.textContent = 'Admin';
+                    btn.addEventListener('click', () => switchTab('admin'));
+                    document.querySelector('nav').appendChild(btn);
+                }
+                adminMod = adminMod || await import('./admin.js');
+                adminMod.init({ supabase, toast: showToast, esc, onChange: fetchPuzzles });
+            } else if (btn) {
+                btn.remove();
+                document.getElementById('view-admin')?.remove();
+                switchTab('game');
+            }
+        }
+        if (supabase) supabase.auth.onAuthStateChange((_e, session) => setTimeout(() => refreshAdmin(session?.user), 0));
