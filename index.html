@@ -1,126 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ostatnia Ławka – krzyżówki maturalne z lektur</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <div class="wrap">
-    <div class="bar">
-      <div><div class="logo">OSTATNIA<span>ŁAWKA</span></div><div class="tag">krzyżówki z lektur na maturę</div></div>
-      <div class="chips">
-        <div class="chip" title="Twoja seria dni">Seria <span id="streak-display">0</span></div>
-        <div class="chip" id="header-user-label">Gość</div>
-      </div>
-    </div>
-    <nav>
-      <button class="nav-tab active" data-tab="game">Krzyżówka</button>
-      <button class="nav-tab" data-tab="ranking">Ranking</button>
-      <button class="nav-tab" data-tab="account">Konto</button>
-    </nav>
-  </div>
-  <div class="ticker"><div>KRZYŻÓWKI * LEKTURY * MATURA * PUNKTY * RANKING * KRZYŻÓWKI * LEKTURY * MATURA * PUNKTY * RANKING * KRZYŻÓWKI * LEKTURY * MATURA * PUNKTY * RANKING * KRZYŻÓWKI * LEKTURY * MATURA * PUNKTY * RANKING *</div></div>
-</header>
-
-<main>
-  <section id="view-game" class="tab-view stack">
-    <div class="card row">
-      <div>
-        <span id="puzzle-badge" class="badge">Zestaw 1</span>
-        <h2 id="puzzle-title">Lalka – Bolesław Prus</h2>
-        <p id="puzzle-summary" class="muted"></p>
-      </div>
-      <select id="puzzle-selector" aria-label="Wybierz krzyżówkę"></select>
-    </div>
-
-    <div class="clue-bar">
-      <div>
-        <div id="active-clue-label">Wybierz hasło</div>
-        <p id="active-clue-text">Kliknij dowolne pole w krzyżówce, aby zacząć.</p>
-      </div>
-      <div id="progress-badge">0%</div>
-    </div>
-
-    <div class="game">
-      <div class="left">
-        <div id="crossword-grid"></div>
-        <div class="actions">
-          <button id="btn-check" class="btn pri">Sprawdź</button>
-          <button id="btn-hint" class="btn alt">Podpowiedź</button>
-          <button id="btn-clear" class="btn">Wyczyść</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ostatnia Ławka – krzyżówki maturalne z lektur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="bar">
+          <div>
+            <div class="logo">OSTATNIA<span>ŁAWKA</span></div>
+            <div class="tag">krzyżówki z lektur na maturę</div>
+          </div>
+          <div class="chips">
+            <div class="chip" title="Twoja seria dni">
+              Seria <span id="streak-display">0</span>
+            </div>
+            <div class="chip" id="header-user-label">Gość</div>
+          </div>
         </div>
-        <div id="onscreen-keyboard"></div>
+        <nav>
+          <button class="nav-tab active" data-tab="game">Krzyżówka</button>
+          <button class="nav-tab" data-tab="ranking">Ranking</button>
+          <button class="nav-tab" data-tab="account">Konto</button>
+        </nav>
       </div>
-      <div class="clues">
-        <div class="card"><h3>Poziomo</h3><ul id="clues-across"></ul></div>
-        <div class="card"><h3>Pionowo</h3><ul id="clues-down"></ul></div>
+      <div class="ticker">
+        <div>
+          KRZYŻÓWKI * LEKTURY * MATURA * PUNKTY * RANKING * KRZYŻÓWKI * LEKTURY
+          * MATURA * PUNKTY * RANKING * KRZYŻÓWKI * LEKTURY * MATURA * PUNKTY *
+          RANKING * KRZYŻÓWKI * LEKTURY * MATURA * PUNKTY * RANKING *
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="view-game" class="tab-view stack">
+        <div class="card row">
+          <div>
+            <span id="puzzle-badge" class="badge">Zestaw 1</span>
+            <h2 id="puzzle-title">Lalka – Bolesław Prus</h2>
+            <p id="puzzle-summary" class="muted"></p>
+          </div>
+          <select id="puzzle-selector" aria-label="Wybierz krzyżówkę"></select>
+        </div>
+
+        <div class="clue-bar">
+          <div>
+            <div id="active-clue-label">Wybierz hasło</div>
+            <p id="active-clue-text">
+              Kliknij dowolne pole w krzyżówce, aby zacząć.
+            </p>
+          </div>
+          <div id="progress-badge">0%</div>
+        </div>
+
+        <div class="game">
+          <div class="left">
+            <div id="crossword-grid"></div>
+            <div class="actions">
+              <button id="btn-check" class="btn pri">Sprawdź</button>
+              <button id="btn-hint" class="btn alt">Podpowiedź</button>
+              <button id="btn-clear" class="btn">Wyczyść</button>
+            </div>
+            <div id="onscreen-keyboard"></div>
+          </div>
+          <div class="clues">
+            <div class="card">
+              <h3>Poziomo</h3>
+              <ul id="clues-across"></ul>
+            </div>
+            <div class="card">
+              <h3>Pionowo</h3>
+              <ul id="clues-down"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-ranking" class="tab-view hidden">
+        <div class="card">
+          <div class="row" style="margin-bottom: 12px">
+            <div>
+              <h2>Ranking</h2>
+              <p class="muted">Wszyscy gracze, wszystkie krzyżówki.</p>
+            </div>
+            <button id="btn-refresh-ranking" class="btn">Odśwież</button>
+          </div>
+          <div class="tabs" id="rank-tabs" style="margin-bottom: 8px">
+            <button class="tab on" data-p="all" type="button">
+              Wszech czasów
+            </button>
+            <button class="tab" data-p="month" type="button">30 dni</button>
+            <button class="tab" data-p="week" type="button">Tydzień</button>
+          </div>
+          <div id="ranking-list"></div>
+        </div>
+      </section>
+
+      <section id="view-account" class="tab-view hidden narrow">
+        <div id="auth-card" class="card">
+          <div class="tabs">
+            <button id="tab-login" class="tab on" type="button">
+              Logowanie
+            </button>
+            <button id="tab-register" class="tab" type="button">
+              Rejestracja
+            </button>
+          </div>
+          <form id="auth-form">
+            <div id="auth-nick-wrapper" class="hidden">
+              <label for="auth-nick"
+                >Nick widoczny w rankingu (3–20 znaków)</label
+              ><input
+                id="auth-nick"
+                type="text"
+                placeholder="np. Janek_Matura"
+                maxlength="24"
+              />
+            </div>
+            <label for="auth-email">E-mail</label
+            ><input
+              id="auth-email"
+              type="email"
+              required
+              placeholder="twoj@email.pl"
+            />
+            <label for="auth-password">Hasło</label
+            ><input
+              id="auth-password"
+              type="password"
+              required
+              minlength="6"
+              placeholder="min. 6 znaków"
+            />
+            <button id="auth-submit-btn" type="submit" class="btn pri wide">
+              Zaloguj się
+            </button>
+          </form>
+        </div>
+        <div id="profile-card" class="card hidden">
+          <div class="who">
+            <div class="avatar" id="profile-avatar">U</div>
+            <div>
+              <h2 id="profile-name" style="font-size: 20px">Uczeń</h2>
+              <p id="profile-email" class="muted"></p>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b id="profile-streak">0</b>Seria</div>
+            <div class="stat"><b id="profile-points">0</b>Punkty</div>
+            <div class="stat"><b id="profile-solved">0</b>Ukończone</div>
+          </div>
+          <div class="row" style="margin-top: 14px; flex-wrap: nowrap">
+            <input
+              id="nick-input"
+              type="text"
+              maxlength="20"
+              placeholder="Nowy nick"
+              aria-label="Nowy nick"
+            /><button id="btn-nick" class="btn alt" type="button">Zmień</button>
+          </div>
+          <button id="btn-logout" class="btn wide">Wyloguj się</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>OSTATNIA ŁAWKA &copy; zrobione na tylnym rzędzie</footer>
+    <div id="toast" class="opacity-0"></div>
+
+    <div id="win-modal" class="modal hidden">
+      <div class="card">
+        <div class="stamp">ZALICZONE</div>
+        <p style="margin: 0">
+          Krzyżówka rozwiązana. Dostajesz <b>+100 pkt</b>.
+        </p>
+        <div class="actions">
+          <button id="btn-share-result" class="btn pri">Udostępnij</button>
+          <button id="btn-close-win" class="btn">Zamknij</button>
+        </div>
       </div>
     </div>
-  </section>
 
-  <section id="view-ranking" class="tab-view hidden">
-    <div class="card">
-      <div class="row" style="margin-bottom:12px">
-        <div><h2>Ranking</h2><p class="muted">Wszyscy gracze, wszystkie krzyżówki.</p></div>
-        <button id="btn-refresh-ranking" class="btn">Odśwież</button>
-      </div>
-      <div class="tabs" id="rank-tabs" style="margin-bottom:8px">
-        <button class="tab on" data-p="all" type="button">Wszech czasów</button>
-        <button class="tab" data-p="month" type="button">30 dni</button>
-        <button class="tab" data-p="week" type="button">Tydzień</button>
-      </div>
-      <div id="ranking-list"></div>
-    </div>
-  </section>
-
-  <section id="view-account" class="tab-view hidden narrow">
-    <div id="auth-card" class="card">
-      <div class="tabs">
-        <button id="tab-login" class="tab on" type="button">Logowanie</button>
-        <button id="tab-register" class="tab" type="button">Rejestracja</button>
-      </div>
-      <form id="auth-form">
-        <div id="auth-nick-wrapper" class="hidden"><label for="auth-nick">Nick (do rankingu)</label><input id="auth-nick" type="text" placeholder="np. Janek_Matura" maxlength="24"></div>
-        <label for="auth-email">E-mail</label><input id="auth-email" type="email" required placeholder="twoj@email.pl">
-        <label for="auth-password">Hasło</label><input id="auth-password" type="password" required minlength="6" placeholder="min. 6 znaków">
-        <button id="auth-submit-btn" type="submit" class="btn pri wide">Zaloguj się</button>
-      </form>
-    </div>
-    <div id="profile-card" class="card hidden">
-      <div class="who">
-        <div class="avatar" id="profile-avatar">U</div>
-        <div><h2 id="profile-name" style="font-size:20px">Uczeń</h2><p id="profile-email" class="muted"></p></div>
-      </div>
-      <div class="stats">
-        <div class="stat"><b id="profile-streak">0</b>Seria</div>
-        <div class="stat"><b id="profile-points">0</b>Punkty</div>
-        <div class="stat"><b id="profile-solved">0</b>Ukończone</div>
-      </div>
-      <button id="btn-logout" class="btn wide">Wyloguj się</button>
-    </div>
-  </section>
-</main>
-
-<footer>OSTATNIA ŁAWKA &copy; zrobione na tylnym rzędzie</footer>
-<div id="toast" class="opacity-0"></div>
-
-<div id="win-modal" class="modal hidden">
-  <div class="card">
-    <div class="stamp">ZALICZONE</div>
-    <p style="margin:0">Krzyżówka rozwiązana. Dostajesz <b>+100 pkt</b>.</p>
-    <div class="actions">
-      <button id="btn-share-result" class="btn pri">Udostępnij</button>
-      <button id="btn-close-win" class="btn">Zamknij</button>
-    </div>
-  </div>
-</div>
-
-<script type="module" src="app.js"></script>
-</body>
+    <script type="module" src="app.js"></script>
+  </body>
 </html>
