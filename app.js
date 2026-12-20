@@ -1,4 +1,5 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { initModes } from "./modes.js";
 
 /* =====================================================================
            0. KONFIGURACJA SUPABASE
@@ -61,20 +62,13 @@ const DEFAULT_PUZZLES = [
         dir: "down",
       },
       {
-        answer: "RZEPCZYK",
-        clue: "Błędny trop – nie, to przyjaciel subiekt (Ignacy...)",
-        row: 4,
-        col: 1,
-        dir: "across",
-      },
-      {
         answer: "PARYŻ",
         clue: "Miasto, w którym Stanisław robi interesy i poznaje Geista",
         row: 3,
         col: 7,
         dir: "down",
       },
-    ].filter((w) => w.answer !== "RZEPCZYK"),
+    ],
   },
   {
     id: "default-dziady",
@@ -166,7 +160,6 @@ let currentPuzzle = allPuzzles[0];
 let gridState = [];
 let activeCell = { row: 0, col: 0 };
 let activeDir = "across";
-let solvedSet = new Set();
 
 function esc(s) {
   return String(s ?? "").replace(
@@ -204,6 +197,32 @@ function switchTab(tabName) {
 /* =====================================================================
            3. INICJALIZACJA APLIKACJI I SUPABASE
         ===================================================================== */
+async function awardModeWin(id, label) {
+  const winModal = document.getElementById("win-modal");
+  if (winModal) {
+    winModal.classList.remove("hidden");
+    winModal.classList.add("flex");
+  }
+  if (!userProfile.solvedIds.includes(id)) {
+    userProfile.streak = (userProfile.streak || 0) + 1;
+    userProfile.points = (userProfile.points || 0) + 100;
+    userProfile.solvedCount = (userProfile.solvedCount || 0) + 1;
+    userProfile.solvedIds = [...(userProfile.solvedIds || []), id];
+    updateStreakDisplay();
+    if (supabaseEnabled && supabase && currentUser) {
+      try {
+        const { error: rpcErr } = await supabase.rpc("record_solve", {
+          p_puzzle_id: String(id),
+        });
+        if (!rpcErr) await fetchRanking();
+      } catch (err) {
+        console.error("Błąd zapisu wyniku:", err);
+      }
+    }
+  }
+  if (label) showToast(`${label}: +100 pkt!`);
+}
+
 async function initApp() {
   renderOnscreenKeyboard();
   bindEvents();
@@ -221,6 +240,13 @@ async function initApp() {
       }
       await fetchPuzzles();
       await fetchRanking();
+      await initModes({
+        supabase,
+        toast: showToast,
+        esc,
+        onWin: awardModeWin,
+        today: warsawToday,
+      });
       updateAuthUI();
 
       supabase.auth.onAuthStateChange(async (_event, session) => {
@@ -689,32 +715,7 @@ async function checkAnswers() {
   );
 
   if (allCorrect && total > 0) {
-    const winModal = document.getElementById("win-modal");
-    winModal.classList.remove("hidden");
-    winModal.classList.add("flex");
-
-    if (!userProfile.solvedIds.includes(currentPuzzle.id)) {
-      userProfile.streak = (userProfile.streak || 0) + 1;
-      userProfile.points = (userProfile.points || 0) + 100;
-      userProfile.solvedCount = (userProfile.solvedCount || 0) + 1;
-      userProfile.solvedIds = [
-        ...(userProfile.solvedIds || []),
-        currentPuzzle.id,
-      ];
-      updateStreakDisplay();
-
-      if (supabaseEnabled && supabase && currentUser) {
-        try {
-          const { error: rpcErr } = await supabase.rpc("record_solve", {
-            p_puzzle_id: String(currentPuzzle.id),
-          });
-          if (rpcErr) throw rpcErr;
-          await fetchRanking();
-        } catch (err) {
-          console.error("Błąd zapisu wyniku:", err);
-        }
-      }
-    }
+    await awardModeWin(currentPuzzle.id, "Krzyżówka");
   } else {
     showToast("Są jeszcze błędy lub puste pola. Powodzenia!");
   }
@@ -779,7 +780,7 @@ function renderRanking() {
     const r = document.createElement("div");
     r.className =
       "rk " + t.cls + (currentUser && p.uid === currentUser.id ? " me" : "");
-    r.innerHTML = `<b class="n">${i + 1}</b><span>${esc(p.displayName)}</span><small>${p.solvedCount} krzyżówek</small><span class="pts">${p.points}</span>`;
+    r.innerHTML = `<b class="n">${i + 1}</b><span>${esc(p.displayName)}</span><small>${p.solvedCount} zadań</small><span class="pts">${p.points}</span>`;
     box.appendChild(r);
   });
 }
@@ -830,7 +831,7 @@ function bindEvents() {
   });
 
   document.getElementById("btn-share-result").addEventListener("click", () => {
-    const text = `Rozwiązałem krzyżówkę „${currentPuzzle.title}” na Ostatniej Ławce! Seria: ${userProfile.streak}`;
+    const text = `Rozwiązałem zadanie na Ostatniej Ławce! Seria: ${userProfile.streak}`;
     const el = document.createElement("textarea");
     el.value = text;
     document.body.appendChild(el);
@@ -848,7 +849,6 @@ function bindEvents() {
       showToast("Ranking odświeżony!");
     });
 
-  // Logowanie / Rejestracja
   document.getElementById("tab-login").addEventListener("click", () => {
     authMode = "login";
     document.getElementById("tab-login").className = "tab on";
@@ -881,13 +881,12 @@ function bindEvents() {
 
     try {
       if (authMode === "register") {
-        const { data, error } = await supabase.auth.signUp({
+        const { error } = await supabase.auth.signUp({
           email,
           password: pass,
           options: { data: { display_name: nick } },
         });
         if (error) throw error;
-
         showToast("Konto utworzone! Sprawdź e-mail lub zaloguj się.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({
