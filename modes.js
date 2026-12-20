@@ -63,7 +63,7 @@ function renderHangman(row, { toast, esc, onWin, today }) {
         <div class="alpha-grid">
           ${POLISH_ALPHA.map(
             (l) =>
-              `<button class="kb-key ${guessed.has(l) ? (word.includes(l) ? "ok" : "bad") : ""}" data-l="${l}" ${guessed.has(l) \vert{}\vert{} done ? "disabled" : ""}>${l}</button>`
+              `<button class="kb-key ${guessed.has(l) ? (word.includes(l) ? "ok" : "bad") : ""}" data-l="${l}" ${guessed.has(l) || done ? "disabled" : ""}>${l}</button>`,
           ).join("")}
         </div>
       </div>
@@ -84,7 +84,7 @@ function renderHangman(row, { toast, esc, onWin, today }) {
           toast(`Koniec prób! Hasło to: ${word}`);
         }
         draw();
-      })
+      }),
     );
   };
   draw();
@@ -201,7 +201,7 @@ function renderQuote(row, { toast, esc, onWin, today }) {
           toast("To nie ta odpowiedź – sprawdź wyjaśnienie poniżej.");
         }
         draw();
-      })
+      }),
     );
   };
   draw();
@@ -236,7 +236,7 @@ function renderTimeline(row, { toast, esc, onWin, today }) {
                 <button type="button" class="btn" data-up="${pos}" ${pos === 0 || solved ? "disabled" : ""}>↑</button>
                 <button type="button" class="btn" data-dn="${pos}" ${pos === current.length - 1 || solved ? "disabled" : ""}>↓</button>
               </div>
-            </div>`
+            </div>`,
             )
             .join("")}
         </div>
@@ -244,19 +244,21 @@ function renderTimeline(row, { toast, esc, onWin, today }) {
       </div>
     `;
 
-    host.querySelectorAll("[data-up]").forEach((b) =>
-      b.onclick = () => {
-        const p = +b.dataset.up;
-        [current[p - 1], current[p]] = [current[p], current[p - 1]];
-        draw();
-      }
+    host.querySelectorAll("[data-up]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          const p = +b.dataset.up;
+          [current[p - 1], current[p]] = [current[p], current[p - 1]];
+          draw();
+        }),
     );
-    host.querySelectorAll("[data-dn]").forEach((b) =>
-      b.onclick = () => {
-        const p = +b.dataset.dn;
-        [current[p + 1], current[p]] = [current[p], current[p + 1]];
-        draw();
-      }
+    host.querySelectorAll("[data-dn]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          const p = +b.dataset.dn;
+          [current[p + 1], current[p]] = [current[p], current[p + 1]];
+          draw();
+        }),
     );
     host.querySelector("#tl-check").onclick = () => {
       const ok = current.every((it, pos) => it.idx === order[pos]);
