@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ostatnia Ławka – krzyżówki maturalne z lektur</title>
+    <title>Ostatnia Ławka – gry maturalne z lektur</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,7 +18,7 @@
         <div class="bar">
           <div>
             <div class="logo">OSTATNIA<span>ŁAWKA</span></div>
-            <div class="tag">krzyżówki z lektur na maturę</div>
+            <div class="tag">gry z lektur na maturę</div>
           </div>
           <div class="chips">
             <div class="chip" title="Twoja seria dni">
@@ -29,15 +29,19 @@
         </div>
         <nav>
           <button class="nav-tab active" data-tab="game">Krzyżówka</button>
+          <button class="nav-tab" data-tab="hangman">Wisielec</button>
+          <button class="nav-tab" data-tab="wordle">Hasło dnia</button>
+          <button class="nav-tab" data-tab="quote">Kto to powiedział?</button>
+          <button class="nav-tab" data-tab="timeline">Oś czasu</button>
           <button class="nav-tab" data-tab="ranking">Ranking</button>
           <button class="nav-tab" data-tab="account">Konto</button>
         </nav>
       </div>
       <div class="ticker">
         <div>
-          KRZYŻÓWKI * LEKTURY * MATURA * PUNKTY * RANKING * KRZYŻÓWKI * LEKTURY
-          * MATURA * PUNKTY * RANKING * KRZYŻÓWKI * LEKTURY * MATURA * PUNKTY *
-          RANKING * KRZYŻÓWKI * LEKTURY * MATURA * PUNKTY * RANKING *
+          KRZYŻÓWKI * WISIELEC * HASŁO DNIA * CYTATY * OŚ CZASU * LEKTURY *
+          MATURA * RANKING * KRZYŻÓWKI * WISIELEC * HASŁO DNIA * CYTATY * OŚ
+          CZASU * LEKTURY * MATURA * RANKING *
         </div>
       </div>
     </header>
@@ -86,12 +90,17 @@
         </div>
       </section>
 
+      <section id="view-hangman" class="tab-view hidden stack"></section>
+      <section id="view-wordle" class="tab-view hidden stack"></section>
+      <section id="view-quote" class="tab-view hidden stack"></section>
+      <section id="view-timeline" class="tab-view hidden stack"></section>
+
       <section id="view-ranking" class="tab-view hidden">
         <div class="card">
           <div class="row" style="margin-bottom: 12px">
             <div>
               <h2>Ranking</h2>
-              <p class="muted">Wszyscy gracze, wszystkie krzyżówki.</p>
+              <p class="muted">Wszyscy gracze, wszystkie tryby.</p>
             </div>
             <button id="btn-refresh-ranking" class="btn">Odśwież</button>
           </div>
@@ -180,9 +189,7 @@
     <div id="win-modal" class="modal hidden">
       <div class="card">
         <div class="stamp">ZALICZONE</div>
-        <p style="margin: 0">
-          Krzyżówka rozwiązana. Dostajesz <b>+100 pkt</b>.
-        </p>
+        <p style="margin: 0">Zadanie rozwiązane. Dostajesz <b>+100 pkt</b>.</p>
         <div class="actions">
           <button id="btn-share-result" class="btn pri">Udostępnij</button>
           <button id="btn-close-win" class="btn">Zamknij</button>
