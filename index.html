@@ -3,7 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ostatnia Ławka – gry maturalne z lektur</title>
+    <title>Ostatnia Ławka – powtórki bez ziewania</title>
+    <meta
+      name="description"
+      content="Ostatnia Ławka to luźne powtórki do szkoły: krzyżówki, wisielec, cytaty, oś czasu i matematyka na czas. Jedna gra dziennie, ranking i zero wykładu."
+    />
+    <meta
+      name="keywords"
+      content="powtórki, nauka, matura, język polski, matematyka, krzyżówka, gra edukacyjna, ranking"
+    />
+    <meta name="author" content="Ostatnia Ławka" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="theme-color" content="#1a1a1a" />
+    <meta name="color-scheme" content="light" />
+    <meta name="application-name" content="Ostatnia Ławka" />
+    <meta name="apple-mobile-web-app-title" content="Ostatnia Ławka" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="canonical" href="./" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ostatnia Ławka" />
+    <meta property="og:title" content="Ostatnia Ławka – powtórki bez ziewania" />
+    <meta
+      property="og:description"
+      content="Krzyżówki, słówka i matematyka na czas. Krótko, codziennie, z ostatniej ławki."
+    />
+    <meta property="og:url" content="./" />
+    <meta property="og:image" content="favicon.svg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Ostatnia Ławka – powtórki bez ziewania" />
+    <meta
+      name="twitter:description"
+      content="Krzyżówki, słówka i matematyka na czas. Krótko, codziennie, z ostatniej ławki."
+    />
+    <meta name="twitter:image" content="favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Ostatnia Ławka",
+        "description": "Luźne powtórki do szkoły: język polski i matematyka na czas, z rankingiem.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pl",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "PLN"
+        }
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,30 +70,117 @@
         <div class="bar">
           <div>
             <div class="logo">OSTATNIA<span>ŁAWKA</span></div>
-            <div class="tag">gry z lektur na maturę</div>
+            <div class="tag">powtórki, które nie śmierdzą kredą</div>
           </div>
           <div class="chips">
             <div class="chip" title="Twoja seria dni">
               Seria <span id="streak-display">0</span>
             </div>
-            <div class="chip" id="header-user-label">Gość</div>
+            <button
+              type="button"
+              class="chip chip-btn"
+              id="header-user-label"
+              aria-expanded="false"
+              aria-controls="account-pop"
+            >
+              Gość
+            </button>
+            <div id="account-pop" class="account-pop hidden">
+              <div id="auth-card" class="card">
+                <div class="tabs">
+                  <button id="tab-login" class="tab on" type="button">
+                    Logowanie
+                  </button>
+                  <button id="tab-register" class="tab" type="button">
+                    Rejestracja
+                  </button>
+                </div>
+                <form id="auth-form">
+                  <div id="auth-nick-wrapper" class="hidden">
+                    <label for="auth-nick"
+                      >Nick widoczny w rankingu (3–20 znaków)</label
+                    ><input
+                      id="auth-nick"
+                      type="text"
+                      placeholder="np. Janek_Matura"
+                      maxlength="24"
+                    />
+                  </div>
+                  <label for="auth-email">E-mail</label
+                  ><input
+                    id="auth-email"
+                    type="email"
+                    required
+                    placeholder="twoj@email.pl"
+                  />
+                  <label for="auth-password">Hasło</label
+                  ><input
+                    id="auth-password"
+                    type="password"
+                    required
+                    minlength="6"
+                    placeholder="min. 6 znaków"
+                  />
+                  <button id="auth-submit-btn" type="submit" class="btn pri wide">
+                    Zaloguj się
+                  </button>
+                </form>
+              </div>
+              <div id="profile-card" class="card hidden">
+                <div class="who">
+                  <div class="avatar" id="profile-avatar">U</div>
+                  <div>
+                    <h2 id="profile-name" style="font-size: 20px">Uczeń</h2>
+                    <p id="profile-email" class="muted"></p>
+                  </div>
+                </div>
+                <div class="stats">
+                  <div class="stat"><b id="profile-streak">0</b>Seria</div>
+                  <div class="stat"><b id="profile-points">0</b>Punkty</div>
+                  <div class="stat"><b id="profile-solved">0</b>Ukończone</div>
+                </div>
+                <div class="row" style="margin-top: 14px; flex-wrap: nowrap">
+                  <input
+                    id="nick-input"
+                    type="text"
+                    maxlength="20"
+                    placeholder="Nowy nick"
+                    aria-label="Nowy nick"
+                  /><button id="btn-nick" class="btn alt" type="button">
+                    Zmień
+                  </button>
+                </div>
+                <button id="btn-logout" class="btn wide">Wyloguj się</button>
+              </div>
+            </div>
           </div>
         </div>
-        <nav>
+        <div class="subjects" role="tablist" aria-label="Kategoria">
+          <button type="button" class="subj on" data-subject="polski">
+            Język polski
+          </button>
+          <button type="button" class="subj" data-subject="matematyka">
+            Matematyka
+          </button>
+        </div>
+        <nav id="nav-polski">
           <button class="nav-tab active" data-tab="game">Krzyżówka</button>
           <button class="nav-tab" data-tab="hangman">Wisielec</button>
           <button class="nav-tab" data-tab="wordle">Hasło dnia</button>
           <button class="nav-tab" data-tab="quote">Kto to powiedział?</button>
           <button class="nav-tab" data-tab="timeline">Oś czasu</button>
           <button class="nav-tab" data-tab="ranking">Ranking</button>
-          <button class="nav-tab" data-tab="account">Konto</button>
+        </nav>
+        <nav id="nav-math" class="hidden">
+          <button class="nav-tab" data-tab="math">Na czas</button>
+          <button class="nav-tab" data-tab="ranking">Ranking</button>
         </nav>
       </div>
       <div class="ticker">
-        <div>
-          KRZYŻÓWKI * WISIELEC * HASŁO DNIA * CYTATY * OŚ CZASU * LEKTURY *
-          MATURA * RANKING * KRZYŻÓWKI * WISIELEC * HASŁO DNIA * CYTATY * OŚ
-          CZASU * LEKTURY * MATURA * RANKING *
+        <div id="ticker-text">
+          KRZYŻÓWKI * WISIELEC * HASŁO DNIA * CYTATY * OŚ CZASU * POWTÓRKI *
+          RANKING * KRZYŻÓWKI * WISIELEC * HASŁO DNIA * CYTATY * OŚ CZASU *
+          POWTÓRKI * RANKING *
         </div>
       </div>
     </header>
@@ -53,6 +192,7 @@
             <span id="puzzle-badge" class="badge">Zestaw 1</span>
             <h2 id="puzzle-title">Lalka – Bolesław Prus</h2>
             <p id="puzzle-summary" class="muted"></p>
+            <p id="puzzle-lock" class="lock-note hidden"></p>
           </div>
           <select id="puzzle-selector" aria-label="Wybierz krzyżówkę"></select>
         </div>
@@ -94,6 +234,7 @@
       <section id="view-wordle" class="tab-view hidden stack"></section>
       <section id="view-quote" class="tab-view hidden stack"></section>
       <section id="view-timeline" class="tab-view hidden stack"></section>
+      <section id="view-math" class="tab-view hidden stack"></section>
 
       <section id="view-ranking" class="tab-view hidden">
         <div class="card">
@@ -115,72 +256,6 @@
         </div>
       </section>
 
-      <section id="view-account" class="tab-view hidden narrow">
-        <div id="auth-card" class="card">
-          <div class="tabs">
-            <button id="tab-login" class="tab on" type="button">
-              Logowanie
-            </button>
-            <button id="tab-register" class="tab" type="button">
-              Rejestracja
-            </button>
-          </div>
-          <form id="auth-form">
-            <div id="auth-nick-wrapper" class="hidden">
-              <label for="auth-nick"
-                >Nick widoczny w rankingu (3–20 znaków)</label
-              ><input
-                id="auth-nick"
-                type="text"
-                placeholder="np. Janek_Matura"
-                maxlength="24"
-              />
-            </div>
-            <label for="auth-email">E-mail</label
-            ><input
-              id="auth-email"
-              type="email"
-              required
-              placeholder="twoj@email.pl"
-            />
-            <label for="auth-password">Hasło</label
-            ><input
-              id="auth-password"
-              type="password"
-              required
-              minlength="6"
-              placeholder="min. 6 znaków"
-            />
-            <button id="auth-submit-btn" type="submit" class="btn pri wide">
-              Zaloguj się
-            </button>
-          </form>
-        </div>
-        <div id="profile-card" class="card hidden">
-          <div class="who">
-            <div class="avatar" id="profile-avatar">U</div>
-            <div>
-              <h2 id="profile-name" style="font-size: 20px">Uczeń</h2>
-              <p id="profile-email" class="muted"></p>
-            </div>
-          </div>
-          <div class="stats">
-            <div class="stat"><b id="profile-streak">0</b>Seria</div>
-            <div class="stat"><b id="profile-points">0</b>Punkty</div>
-            <div class="stat"><b id="profile-solved">0</b>Ukończone</div>
-          </div>
-          <div class="row" style="margin-top: 14px; flex-wrap: nowrap">
-            <input
-              id="nick-input"
-              type="text"
-              maxlength="20"
-              placeholder="Nowy nick"
-              aria-label="Nowy nick"
-            /><button id="btn-nick" class="btn alt" type="button">Zmień</button>
-          </div>
-          <button id="btn-logout" class="btn wide">Wyloguj się</button>
-        </div>
-      </section>
     </main>
 
     <footer>OSTATNIA ŁAWKA &copy; zrobione na tylnym rzędzie</footer>
@@ -189,7 +264,9 @@
     <div id="win-modal" class="modal hidden">
       <div class="card">
         <div class="stamp">ZALICZONE</div>
-        <p style="margin: 0">Zadanie rozwiązane. Dostajesz <b>+100 pkt</b>.</p>
+        <p id="win-text" style="margin: 0">
+          Zadanie rozwiązane. Dostajesz <b>+100 pkt</b>.
+        </p>
         <div class="actions">
           <button id="btn-share-result" class="btn pri">Udostępnij</button>
           <button id="btn-close-win" class="btn">Zamknij</button>

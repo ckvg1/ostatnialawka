@@ -1,0 +1,19 @@
+{
+  "name": "Ostatnia Ławka",
+  "short_name": "Ławka",
+  "description": "Luźne powtórki do szkoły: język polski i matematyka na czas, z rankingiem.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "pl",
+  "background_color": "#f4ecd8",
+  "theme_color": "#1a1a1a",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

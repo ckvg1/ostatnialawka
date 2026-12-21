@@ -1,5 +1,6 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { initModes } from "./modes.js";
+import { initMath } from "./math.js";
 
 /* =====================================================================
            0. KONFIGURACJA SUPABASE
@@ -178,6 +179,29 @@ function showToast(msg) {
   setTimeout(() => toast.classList.add("opacity-0"), 2800);
 }
 
+const POLISH_TABS = new Set([
+  "game",
+  "hangman",
+  "wordle",
+  "quote",
+  "timeline",
+  "ranking",
+  "admin",
+]);
+const MATH_TABS = new Set(["math", "ranking", "admin"]);
+let subject = "polski";
+
+const TICKER = {
+  polski:
+    "KRZYŻÓWKI * WISIELEC * HASŁO DNIA * CYTATY * OŚ CZASU * POWTÓRKI * RANKING * ",
+  matematyka:
+    "DODAWANIE * ODEJMOWANIE * MNOŻENIE * DZIELENIE * NA CZAS * TRZY ŻYCIA * CORAZ SZYBCIEJ * ",
+};
+
+function hasSolved(id) {
+  return (userProfile.solvedIds || []).map(String).includes(String(id));
+}
+
 function switchTab(tabName) {
   document
     .querySelectorAll(".tab-view")
@@ -186,41 +210,106 @@ function switchTab(tabName) {
   if (target) target.classList.remove("hidden");
 
   document.querySelectorAll(".nav-tab").forEach((btn) => {
-    if (btn.dataset.tab === tabName) {
-      btn.className = "nav-tab active";
-    } else {
-      btn.className = "nav-tab";
-    }
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
   });
+}
+
+function switchSubject(name) {
+  subject = name === "matematyka" ? "matematyka" : "polski";
+  document.body.classList.toggle("theme-math", subject === "matematyka");
+  document
+    .getElementById("nav-polski")
+    .classList.toggle("hidden", subject !== "polski");
+  document
+    .getElementById("nav-math")
+    .classList.toggle("hidden", subject !== "matematyka");
+  document.querySelectorAll(".subj").forEach((btn) => {
+    btn.classList.toggle("on", btn.dataset.subject === subject);
+  });
+  const ticker = document.getElementById("ticker-text");
+  if (ticker) ticker.textContent = TICKER[subject] + TICKER[subject];
+  const theme = document.querySelector('meta[name="theme-color"]');
+  if (theme) theme.content = subject === "matematyka" ? "#10182b" : "#1a1a1a";
+
+  const current = document.querySelector(".tab-view:not(.hidden)");
+  const id = current?.id?.replace("view-", "") || "game";
+  const allowed = subject === "matematyka" ? MATH_TABS : POLISH_TABS;
+  if (!allowed.has(id)) switchTab(subject === "matematyka" ? "math" : "game");
+  else switchTab(id);
 }
 
 /* =====================================================================
            3. INICJALIZACJA APLIKACJI I SUPABASE
         ===================================================================== */
-async function awardModeWin(id, label) {
+function rememberSolve(id, pts) {
+  userProfile.streak = (userProfile.streak || 0) + 1;
+  userProfile.points = (userProfile.points || 0) + pts;
+  userProfile.solvedCount = (userProfile.solvedCount || 0) + 1;
+  userProfile.solvedIds = [...(userProfile.solvedIds || []), String(id)];
+  updateStreakDisplay();
+  updateAuthUI();
+  applyPuzzleMode();
+}
+
+function forgetSolve(id, pts) {
+  userProfile.streak = Math.max(0, (userProfile.streak || 0) - 1);
+  userProfile.points = Math.max(0, (userProfile.points || 0) - pts);
+  userProfile.solvedCount = Math.max(0, (userProfile.solvedCount || 0) - 1);
+  userProfile.solvedIds = (userProfile.solvedIds || []).filter(
+    (x) => String(x) !== String(id),
+  );
+  updateStreakDisplay();
+  updateAuthUI();
+  applyPuzzleMode();
+}
+
+async function awardModeWin(id, label, points = 100) {
+  if (hasSolved(id)) {
+    showToast("To zadanie jest już zaliczone na tym koncie.");
+    return;
+  }
+  const pts = Math.max(10, Math.min(400, Math.round(Number(points) || 100)));
   const winModal = document.getElementById("win-modal");
+  const winText = document.getElementById("win-text");
+  if (winText) {
+    winText.innerHTML = `${esc(label || "Zadanie")} zaliczone. Dostajesz <b>+${pts} pkt</b>.`;
+  }
   if (winModal) {
     winModal.classList.remove("hidden");
     winModal.classList.add("flex");
   }
-  if (!userProfile.solvedIds.includes(id)) {
-    userProfile.streak = (userProfile.streak || 0) + 1;
-    userProfile.points = (userProfile.points || 0) + 100;
-    userProfile.solvedCount = (userProfile.solvedCount || 0) + 1;
-    userProfile.solvedIds = [...(userProfile.solvedIds || []), id];
-    updateStreakDisplay();
-    if (supabaseEnabled && supabase && currentUser) {
-      try {
-        const { error: rpcErr } = await supabase.rpc("record_solve", {
+  rememberSolve(id, pts);
+  if (supabaseEnabled && supabase && currentUser) {
+    try {
+      let { error: rpcErr } = await supabase.rpc("record_solve", {
+        p_puzzle_id: String(id),
+        p_points: pts,
+      });
+      if (rpcErr && pts === 100) {
+        const legacy = await supabase.rpc("record_solve", {
           p_puzzle_id: String(id),
         });
-        if (!rpcErr) await fetchRanking();
-      } catch (err) {
-        console.error("Błąd zapisu wyniku:", err);
+        rpcErr = legacy.error;
       }
+      if (rpcErr) {
+        console.error("Błąd zapisu wyniku:", rpcErr);
+        if (pts !== 100) {
+          forgetSolve(id, pts);
+          winModal?.classList.add("hidden");
+          winModal?.classList.remove("flex");
+          showToast(
+            "Ranking jeszcze nie przyjmuje wyniku z matematyki. W Supabase otwórz SQL Editor, wklej plik supabase/math_points.sql i uruchom go. To podejście możesz powtórzyć.",
+          );
+          return;
+        }
+      } else {
+        await fetchRanking();
+      }
+    } catch (err) {
+      console.error("Błąd zapisu wyniku:", err);
     }
   }
-  if (label) showToast(`${label}: +100 pkt!`);
+  if (label) showToast(`${label}: +${pts} pkt!`);
 }
 
 async function initApp() {
@@ -240,16 +329,14 @@ async function initApp() {
       }
       await fetchPuzzles();
       await fetchRanking();
-      await initModes({
-        supabase,
-        toast: showToast,
-        esc,
-        onWin: awardModeWin,
-        today: warsawToday,
-      });
+      await bootModes();
       updateAuthUI();
 
       supabase.auth.onAuthStateChange(async (_event, session) => {
+        const nextId = session?.user?.id || null;
+        if (nextId === (currentUser?.id || null) && _event !== "SIGNED_OUT") {
+          return;
+        }
         currentUser = session?.user || null;
         if (currentUser) {
           await loadUserProfile(currentUser);
@@ -265,6 +352,8 @@ async function initApp() {
         }
         updateAuthUI();
         renderRanking();
+        loadPuzzle(currentPuzzleIndex);
+        bootModes();
       });
     } catch (err) {
       console.warn("Błąd inicjalizacji Supabase:", err);
@@ -275,6 +364,25 @@ async function initApp() {
     updateAuthUI();
     renderRanking();
   }
+  initMath({
+    esc,
+    onWin: awardModeWin,
+    onPractice: showToast,
+    isSolved: hasSolved,
+  });
+}
+
+async function bootModes() {
+  if (!supabaseEnabled || !supabase) return;
+  await initModes({
+    supabase,
+    toast: showToast,
+    esc,
+    onWin: awardModeWin,
+    onPractice: showToast,
+    isSolved: hasSolved,
+    today: warsawToday,
+  });
 }
 
 async function loadUserProfile(user) {
@@ -438,6 +546,41 @@ function renderPuzzleSelector() {
   sel.value = currentPuzzleIndex;
 }
 
+function puzzleMode() {
+  if (!currentPuzzle) return "practice";
+  if (currentUser && hasSolved(currentPuzzle.id)) return "locked";
+  if (
+    currentPuzzle.publishDate &&
+    currentPuzzle.publishDate === warsawToday()
+  )
+    return "ranked";
+  return "practice";
+}
+
+function applyPuzzleMode() {
+  const note = document.getElementById("puzzle-lock");
+  if (!note || !currentPuzzle) return;
+  const mode = puzzleMode();
+  note.classList.toggle("hidden", mode === "ranked");
+  if (mode === "locked") {
+    note.textContent =
+      "Zaliczone na tym koncie. Jedna krzyżówka dziennie — drugi raz jej nie odpalisz.";
+  } else if (mode === "practice") {
+    note.textContent = currentPuzzle.publishDate
+      ? "To zadanie jest z innego dnia. Możesz je rozwiązać, ale punkty dostajesz tylko w dniu publikacji."
+      : "Zestaw treningowy. Do rankingu wchodzi tylko krzyżówka z dzisiaj.";
+  }
+  const locked = mode === "locked";
+  const check = document.getElementById("btn-check");
+  const hint = document.getElementById("btn-hint");
+  if (check) check.disabled = locked;
+  if (hint) hint.disabled = locked;
+  document
+    .getElementById("onscreen-keyboard")
+    ?.classList.toggle("is-locked", locked);
+  document.getElementById("crossword-grid")?.classList.toggle("is-locked", locked);
+}
+
 function loadPuzzle(index) {
   currentPuzzleIndex = index;
   currentPuzzle = allPuzzles[index] || allPuzzles[0];
@@ -490,6 +633,7 @@ function loadPuzzle(index) {
     activeDir = firstWord.dir;
     highlightSelection();
   }
+  applyPuzzleMode();
 }
 
 function renderGrid() {
@@ -591,6 +735,7 @@ function getActiveWord() {
 }
 
 function handleCellClick(r, c) {
+  if (puzzleMode() === "locked") return;
   if (activeCell.row === r && activeCell.col === c) {
     activeDir = activeDir === "across" ? "down" : "across";
   }
@@ -630,6 +775,7 @@ function highlightSelection() {
 }
 
 function handleLetterInput(letter) {
+  if (puzzleMode() === "locked") return;
   const cell = gridState[activeCell.row]?.[activeCell.col];
   if (!cell || cell.letter === null) return;
 
@@ -648,6 +794,7 @@ function handleLetterInput(letter) {
 }
 
 function handleBackspace() {
+  if (puzzleMode() === "locked") return;
   const cell = gridState[activeCell.row]?.[activeCell.col];
   if (!cell || cell.letter === null) return;
 
@@ -714,8 +861,18 @@ async function checkAnswers() {
     }),
   );
 
+  if (puzzleMode() === "locked") {
+    showToast("Ta krzyżówka jest już zaliczona na tym koncie.");
+    return;
+  }
   if (allCorrect && total > 0) {
-    await awardModeWin(currentPuzzle.id, "Krzyżówka");
+    if (puzzleMode() === "practice") {
+      showToast(
+        "Rozwiązane. Punkty są tylko za dzisiejszą krzyżówkę i tylko za pierwszym razem.",
+      );
+    } else {
+      await awardModeWin(currentPuzzle.id, "Krzyżówka");
+    }
   } else {
     showToast("Są jeszcze błędy lub puste pola. Powodzenia!");
   }
@@ -789,8 +946,29 @@ function renderRanking() {
            6. ZDARZENIA (EVENTS)
         ===================================================================== */
 function bindEvents() {
+  document.querySelectorAll(".subj").forEach((btn) => {
+    btn.addEventListener("click", () => switchSubject(btn.dataset.subject));
+  });
+
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  const accountPop = document.getElementById("account-pop");
+  const accountBtn = document.getElementById("header-user-label");
+  const setAccountOpen = (open) => {
+    accountPop.classList.toggle("hidden", !open);
+    accountBtn.classList.toggle("open", open);
+    accountBtn.setAttribute("aria-expanded", String(open));
+  };
+  accountBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setAccountOpen(accountPop.classList.contains("hidden"));
+  });
+  accountPop.addEventListener("click", (e) => e.stopPropagation());
+  document.addEventListener("click", () => setAccountOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setAccountOpen(false);
   });
 
   document.getElementById("puzzle-selector").addEventListener("change", (e) => {
@@ -975,10 +1153,10 @@ async function syncNick(user) {
   const bad = !cur || cur.includes("@") || cur === def || /^Anonim-/.test(cur);
   if (want && want !== cur && bad && NICK_RE.test(want)) {
     const { data, error } = await supabase.rpc("set_nick", { p_nick: want });
-    if (error) showToast(error.message + " Ustaw nick w zakładce Konto.");
+    if (error) showToast(error.message + " Ustaw nick, klikając swój nick w prawym górnym rogu.");
     else userProfile.displayName = data;
   } else if (cur.includes("@")) {
-    showToast("Ustaw swój nick w zakładce Konto.");
+    showToast("Ustaw swój nick — kliknij go w prawym górnym rogu.");
   }
 }
 

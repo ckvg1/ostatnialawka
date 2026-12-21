@@ -19,8 +19,8 @@ body {
   color: var(--ink);
   background-color: var(--paper);
   background-image:
-    linear-gradient(#9db7d666 1px, transparent 1px),
-    linear-gradient(90deg, #9db7d666 1px, transparent 1px);
+    linear-gradient(var(--grid, #9db7d666) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid, #9db7d666) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 .hidden {
@@ -69,6 +69,67 @@ header {
   display: flex;
   gap: 8px;
   align-items: center;
+  position: relative;
+}
+.chip-btn {
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.chip-btn.open {
+  background: var(--mus);
+  color: var(--ink);
+}
+.account-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(360px, calc(100vw - 28px));
+  max-height: min(78vh, 640px);
+  overflow: auto;
+  z-index: 60;
+  color: var(--ink);
+}
+.account-pop .card {
+  color: var(--ink);
+}
+.account-pop .card + .card {
+  margin-top: 10px;
+}
+.subjects {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 4px;
+}
+.subj {
+  font:
+    700 13px "Space Mono",
+    monospace;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--paper);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.subj.on {
+  color: var(--mus);
+  border-bottom-color: var(--mus);
+}
+body.theme-math {
+  --paper: #d7e6ff;
+  --ink: #10182b;
+  --red: #ff4d6d;
+  --mus: #5ef2d0;
+  --teal: #7c5cff;
+  --blue: #2f6bff;
+  --grid: #7aa2e880;
+}
+body.theme-math .card,
+body.theme-math .account-pop .card {
+  background: #f4f8ff;
 }
 .chip {
   border: 2px solid var(--mus);
@@ -844,4 +905,74 @@ footer {
 .tl-btns .btn {
   padding: 4px 9px;
   box-shadow: none;
+}
+.lock-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--ink);
+  color: var(--mus);
+  padding: 6px 8px;
+}
+.date-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.is-locked {
+  pointer-events: none;
+  opacity: 0.55;
+}
+.math-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.hearts {
+  display: flex;
+  gap: 4px;
+}
+.px-heart {
+  width: 28px;
+  height: 24px;
+  shape-rendering: crispEdges;
+}
+.px-heart.on {
+  fill: #e8452c;
+}
+.px-heart.off {
+  fill: #c8bfb0;
+}
+.math-eq {
+  font-family: Bungee, Impact, sans-serif;
+  font-size: clamp(32px, 8vw, 64px);
+  text-align: center;
+  margin: 18px 0 12px;
+  letter-spacing: 1px;
+}
+.math-bar {
+  height: 16px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  overflow: hidden;
+}
+.math-bar span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--red);
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+.math-form input {
+  font-size: 22px;
+  max-width: 180px;
+}
+body.theme-math .math-bar span {
+  background: var(--teal);
 }
