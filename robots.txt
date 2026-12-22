@@ -6,3 +6,5 @@ Allow: /
 
 User-agent: Bingbot
 Allow: /
+
+Sitemap: https://umiesie.pl/sitemap.xml
