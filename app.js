@@ -1,5 +1,6 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { initModes } from "./modes.js";
+import { initExams } from "./exams.js";
 import { initMath } from "./math.js";
 import { aktualizujLicznik } from "./countdown.js";
 
@@ -198,7 +199,7 @@ const POLISH_TABS = new Set([
   "ranking",
   "admin",
 ]);
-const MATH_TABS = new Set(["math", "ranking", "admin"]);
+const MATH_TABS = new Set(["math", "exams", "ranking", "admin"]);
 
 const TICKER = {
   polski:
@@ -410,6 +411,17 @@ async function initApp() {
 
 async function bootModes() {
   if (!supabaseEnabled || !supabase) return;
+  initExams({
+    supabase,
+    user: currentUser,
+    esc,
+    toast: showToast,
+    onSolved: async () => {
+      await loadUserProfile(currentUser);
+      updateAuthUI();
+      await fetchRanking();
+    },
+  });
   await initModes({
     supabase,
     toast: showToast,
