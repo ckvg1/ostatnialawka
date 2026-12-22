@@ -1,6 +1,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import { initModes } from "./modes.js";
 import { initMath } from "./math.js";
+import { aktualizujLicznik } from "./countdown.js";
 
 /* =====================================================================
    0. KONFIGURACJA SUPABASE
@@ -156,11 +157,20 @@ allPuzzles = [...DEFAULT_PUZZLES];
 /* =====================================================================
    2. STAN GRY
 ===================================================================== */
+let subject = "polski";
 let currentPuzzleIndex = 0;
 let currentPuzzle = allPuzzles[0];
 let gridState = [];
 let activeCell = { row: 0, col: 0 };
 let activeDir = "across";
+let dataMatury = new Date("2027-05-04T09:00:00");
+
+// Pierwsze wywołanie od razu, żeby nie czekać 1 sekundy na pojawienie się tekstu
+aktualizujLicznik(dataMatury);
+
+const interwal = setInterval(() => {
+  aktualizujLicznik(dataMatury, interwal);
+}, 1000);
 
 function esc(s) {
   return String(s ?? "").replace(
@@ -189,7 +199,6 @@ const POLISH_TABS = new Set([
   "admin",
 ]);
 const MATH_TABS = new Set(["math", "ranking", "admin"]);
-let subject = "polski";
 
 const TICKER = {
   polski:
@@ -244,6 +253,15 @@ function switchSubject(name) {
   });
 
   syncTicker();
+  switch (subject) {
+    case "polski":
+      dataMatury = new Date("2027-05-04T09:00:00");
+      break;
+    case "matematyka":
+      dataMatury = new Date("2027-05-05T09:00:00");
+  }
+
+  aktualizujLicznik(dataMatury);
 
   const theme = document.querySelector('meta[name="theme-color"]');
   if (theme) theme.content = subject === "matematyka" ? "#10182b" : "#1a1a1a";

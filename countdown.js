@@ -1,13 +1,14 @@
-//Ten skrypcik tylko miło i ładnie liczy, ile czasu zostało do maturki :)
-const dataDocelowa = new Date("2027-05-04T09:00:00").getTime();
-const elementLicznika = document.getElementsByClassName("remaining-time")[0];
+export function aktualizujLicznik(dataDocelowa, interwalId) {
+  const elementLicznika = document.getElementsByClassName("remaining-time")[0];
 
-function aktualizujLicznik() {
   const teraz = new Date().getTime();
-  const roznica = dataDocelowa - teraz;
+  // Zabezpieczenie na wypadek przekazania obiektu Date zamiast liczby:
+  const cel =
+    dataDocelowa instanceof Date ? dataDocelowa.getTime() : dataDocelowa;
+  const roznica = cel - teraz;
 
   if (roznica <= 0) {
-    clearInterval(interwal);
+    if (interwalId) clearInterval(interwalId);
     elementLicznika.textContent = "MATURA TRWA!";
     return;
   }
@@ -23,6 +24,3 @@ function aktualizujLicznik() {
 
   elementLicznika.textContent = `Czas do matury: ${dni}d ${fmt(godziny)}g ${fmt(minuty)}m ${fmt(sekundy)}s`;
 }
-
-aktualizujLicznik();
-const interwal = setInterval(aktualizujLicznik, 1000);
