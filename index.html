@@ -166,6 +166,9 @@
           <button type="button" class="subj" data-subject="matematyka">
             Matematyka
           </button>
+          <div class="remaining-time">
+            Do matury: 
+          </div>
         </div>
         <nav id="nav-polski">
           <button class="nav-tab active" data-tab="game">Krzyżówka</button>
@@ -179,13 +182,14 @@
           <button class="nav-tab" data-tab="math">Na czas</button>
           <button class="nav-tab" data-tab="ranking">Ranking</button>
         </nav>
+        
       </div>
       <div class="ticker">
-        <div id="ticker-text">
-          KRZYŻÓWKI * WISIELEC * HASŁO DNIA * CYTATY * OŚ CZASU * POWTÓRKI *
-          RANKING * KRZYŻÓWKI * WISIELEC * HASŁO DNIA * CYTATY * OŚ CZASU *
-          POWTÓRKI * RANKING *
+        <div class="ticker-track">
+          <span id="ticker-text"></span>
+          <span class="ticker-copy" aria-hidden="true"></span>
         </div>
+      </div>
       </div>
     </header>
 
@@ -278,5 +282,6 @@
     </div>
 
     <script type="module" src="app.js"></script>
+    <script type="module" src="countdown.js"></script>
   </body>
 </html>

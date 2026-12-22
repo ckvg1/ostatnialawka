@@ -3,8 +3,8 @@ import { initModes } from "./modes.js";
 import { initMath } from "./math.js";
 
 /* =====================================================================
-           0. KONFIGURACJA SUPABASE
-        ===================================================================== */
+   0. KONFIGURACJA SUPABASE
+===================================================================== */
 const SUPABASE_URL = "https://vylogarnwfjresndekej.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_uFcJJW0tv-QozDZzxNbFgw_BWPX2bdL";
 
@@ -36,8 +36,8 @@ try {
 }
 
 /* =====================================================================
-           1. DOMYŚLNE KRZYŻÓWKI (FALLBACK / SEED)
-        ===================================================================== */
+   1. DOMYŚLNE KRZYŻÓWKI (FALLBACK / SEED)
+===================================================================== */
 const DEFAULT_PUZZLES = [
   {
     id: "default-lalka",
@@ -154,8 +154,8 @@ const DEFAULT_PUZZLES = [
 allPuzzles = [...DEFAULT_PUZZLES];
 
 /* =====================================================================
-           2. STAN GRY
-        ===================================================================== */
+   2. STAN GRY
+===================================================================== */
 let currentPuzzleIndex = 0;
 let currentPuzzle = allPuzzles[0];
 let gridState = [];
@@ -198,6 +198,22 @@ const TICKER = {
     "DODAWANIE * ODEJMOWANIE * MNOŻENIE * DZIELENIE * NA CZAS * TRZY ŻYCIA * CORAZ SZYBCIEJ * ",
 };
 
+function syncTicker() {
+  const track = document.querySelector(".ticker-track");
+  if (!track) return;
+  const base = TICKER[subject] || "";
+  const half = base.repeat(4);
+  let spans = track.querySelectorAll("span");
+  if (spans.length < 2) {
+    track.innerHTML =
+      '<span id="ticker-text"></span><span class="ticker-copy" aria-hidden="true"></span>';
+    spans = track.querySelectorAll("span");
+  }
+  spans.forEach((el) => {
+    el.textContent = half;
+  });
+}
+
 function hasSolved(id) {
   return (userProfile.solvedIds || []).map(String).includes(String(id));
 }
@@ -226,8 +242,9 @@ function switchSubject(name) {
   document.querySelectorAll(".subj").forEach((btn) => {
     btn.classList.toggle("on", btn.dataset.subject === subject);
   });
-  const ticker = document.getElementById("ticker-text");
-  if (ticker) ticker.textContent = TICKER[subject] + TICKER[subject];
+
+  syncTicker();
+
   const theme = document.querySelector('meta[name="theme-color"]');
   if (theme) theme.content = subject === "matematyka" ? "#10182b" : "#1a1a1a";
 
@@ -239,8 +256,8 @@ function switchSubject(name) {
 }
 
 /* =====================================================================
-           3. INICJALIZACJA APLIKACJI I SUPABASE
-        ===================================================================== */
+   3. INICJALIZACJA APLIKACJI I SUPABASE
+===================================================================== */
 function rememberSolve(id, pts) {
   userProfile.streak = (userProfile.streak || 0) + 1;
   userProfile.points = (userProfile.points || 0) + pts;
@@ -313,6 +330,7 @@ async function awardModeWin(id, label, points = 100) {
 }
 
 async function initApp() {
+  syncTicker();
   renderOnscreenKeyboard();
   bindEvents();
   renderPuzzleSelector();
@@ -532,8 +550,8 @@ function updateAuthUI() {
 }
 
 /* =====================================================================
-           4. RENDEROWANIE KRZYŻÓWKI
-        ===================================================================== */
+   4. RENDEROWANIE KRZYŻÓWKI
+===================================================================== */
 function renderPuzzleSelector() {
   const sel = document.getElementById("puzzle-selector");
   sel.innerHTML = "";
@@ -549,10 +567,7 @@ function renderPuzzleSelector() {
 function puzzleMode() {
   if (!currentPuzzle) return "practice";
   if (currentUser && hasSolved(currentPuzzle.id)) return "locked";
-  if (
-    currentPuzzle.publishDate &&
-    currentPuzzle.publishDate === warsawToday()
-  )
+  if (currentPuzzle.publishDate && currentPuzzle.publishDate === warsawToday())
     return "ranked";
   return "practice";
 }
@@ -578,7 +593,9 @@ function applyPuzzleMode() {
   document
     .getElementById("onscreen-keyboard")
     ?.classList.toggle("is-locked", locked);
-  document.getElementById("crossword-grid")?.classList.toggle("is-locked", locked);
+  document
+    .getElementById("crossword-grid")
+    ?.classList.toggle("is-locked", locked);
 }
 
 function loadPuzzle(index) {
@@ -906,8 +923,8 @@ function renderOnscreenKeyboard() {
 }
 
 /* =====================================================================
-           5. RANKING
-        ===================================================================== */
+   5. RANKING
+===================================================================== */
 const TIERS = [
   { max: 3, cls: "gold", name: "Kujony" },
   { max: 10, cls: "silver", name: "Prymusi" },
@@ -943,8 +960,8 @@ function renderRanking() {
 }
 
 /* =====================================================================
-           6. ZDARZENIA (EVENTS)
-        ===================================================================== */
+   6. ZDARZENIA (EVENTS)
+===================================================================== */
 function bindEvents() {
   document.querySelectorAll(".subj").forEach((btn) => {
     btn.addEventListener("click", () => switchSubject(btn.dataset.subject));
@@ -1153,7 +1170,10 @@ async function syncNick(user) {
   const bad = !cur || cur.includes("@") || cur === def || /^Anonim-/.test(cur);
   if (want && want !== cur && bad && NICK_RE.test(want)) {
     const { data, error } = await supabase.rpc("set_nick", { p_nick: want });
-    if (error) showToast(error.message + " Ustaw nick, klikając swój nick w prawym górnym rogu.");
+    if (error)
+      showToast(
+        error.message + " Ustaw nick, klikając swój nick w prawym górnym rogu.",
+      );
     else userProfile.displayName = data;
   } else if (cur.includes("@")) {
     showToast("Ustaw swój nick — kliknij go w prawym górnym rogu.");

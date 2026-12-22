@@ -173,18 +173,31 @@ nav {
   white-space: nowrap;
   border-bottom: 3px solid var(--ink);
 }
-.ticker div {
-  display: inline-block;
+
+.ticker-track {
+  display: flex;
+  width: max-content;
   padding: 4px 0;
-  animation: tick 30s linear infinite;
+  animation: tick 35s linear infinite;
+  will-change: transform;
 }
+
+.ticker-track span {
+  flex-shrink: 0;
+  padding-right: 1ch;
+}
+
 @keyframes tick {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-25%, 0, 0);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .ticker div {
+  .ticker-track {
     animation: none;
   }
 }
@@ -975,4 +988,7 @@ footer {
 }
 body.theme-math .math-bar span {
   background: var(--teal);
+}
+.remaining-time {
+  margin-left: auto;
 }
