@@ -1,5 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#1a1a1a"/>
-  <rect x="3" y="6" width="26" height="20" fill="#f5b82e"/>
-  <text x="16" y="21" text-anchor="middle" font-family="Impact, sans-serif" font-size="13" fill="#1a1a1a">OL</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#f5b82e" stroke="#1a1a1a" stroke-width="4" />
+  
+  
+  <rect x="14" y="18" width="36" height="28" rx="3" fill="#fffaf0" stroke="#1a1a1a" stroke-width="3.5" />
+  <line x1="32" y1="18" x2="32" y2="46" stroke="#1a1a1a" stroke-width="3" />
+  
+  
+  <rect x="18" y="23" width="4" height="4" fill="#1a1a1a" />
+  <rect x="24" y="23" width="4" height="4" fill="#f5b82e" stroke="#1a1a1a" stroke-width="1" />
+  <rect x="18" y="29" width="4" height="4" fill="#f5b82e" stroke="#1a1a1a" stroke-width="1" />
+  <rect x="24" y="29" width="4" height="4" fill="#1a1a1a" />
+  <rect x="18" y="35" width="4" height="4" fill="#1a1a1a" />
+  <rect x="24" y="35" width="4" height="4" fill="#f5b82e" stroke="#1a1a1a" stroke-width="1" />
+
+  
+  <line x1="36" y1="25" x2="45" y2="25" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="36" y1="31" x2="45" y2="31" stroke="#e8452c" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="36" y1="37" x2="42" y2="37" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" />
+
+  
+  <g transform="translate(46, 12) rotate(45)">
+    <rect x="-3" y="0" width="6" height="22" fill="#e8452c" stroke="#1a1a1a" stroke-width="2.5" />
+    <polygon points="-3,22 3,22 0,29" fill="#f4ecd8" stroke="#1a1a1a" stroke-width="2" />
+    <polygon points="-1,27 1,27 0,29" fill="#1a1a1a" />
+  </g>
 </svg>
