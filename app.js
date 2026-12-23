@@ -1,4 +1,4 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "@supabase/supabase-js";
 import { initModes } from "./modes.js";
 import { initExams } from "./exams.js";
 import { initMath } from "./math.js";
@@ -352,8 +352,6 @@ async function initApp() {
   syncTicker();
   renderOnscreenKeyboard();
   bindEvents();
-  renderPuzzleSelector();
-  loadPuzzle(0);
 
   if (supabaseEnabled) {
     try {
@@ -361,11 +359,14 @@ async function initApp() {
         data: { session },
       } = await supabase.auth.getSession();
       currentUser = session?.user || null;
-      if (currentUser) {
-        await loadUserProfile(currentUser);
-      }
-      await fetchPuzzles();
-      await fetchRanking();
+      await Promise.all([
+        currentUser ? loadUserProfile(currentUser) : null,
+        fetchPuzzles(),
+      ]);
+      if (!openedToday) loadPuzzle(0);
+      else applyPuzzleMode();
+      renderPuzzleSelector();
+      fetchRanking();
       await bootModes();
       updateAuthUI();
 
@@ -394,10 +395,14 @@ async function initApp() {
       });
     } catch (err) {
       console.warn("Błąd inicjalizacji Supabase:", err);
+      renderPuzzleSelector();
+      loadPuzzle(currentPuzzleIndex);
       updateAuthUI();
       renderRanking();
     }
   } else {
+    renderPuzzleSelector();
+    loadPuzzle(0);
     updateAuthUI();
     renderRanking();
   }
@@ -713,6 +718,7 @@ function renderGrid() {
         input.readOnly = true;
         input.value = cellData.user;
         input.className = "cell-in";
+        input.setAttribute("aria-label", `Wiersz ${r + 1}, kolumna ${c + 1}`);
         div.appendChild(input);
 
         div.addEventListener("click", () => handleCellClick(r, c));

@@ -1,7 +1,7 @@
 :root {
   --paper: #f4ecd8;
   --ink: #1a1a1a;
-  --red: #e8452c;
+  --red: #c73520;
   --mus: #f5b82e;
   --teal: #17897f;
   --blue: #2c3e9e;
@@ -121,7 +121,7 @@ header {
 body.theme-math {
   --paper: #d7e6ff;
   --ink: #10182b;
-  --red: #ff4d6d;
+  --red: #c4123a;
   --mus: #5ef2d0;
   --teal: #7c5cff;
   --blue: #2f6bff;
@@ -991,4 +991,15 @@ body.theme-math .math-bar span {
 }
 .remaining-time {
   margin-left: auto;
+}
+
+/* Rezerwacja miejsca przed załadowaniem danych (CLS) */
+.ticker { min-height: 32px; }
+.subj { white-space: nowrap; }
+#onscreen-keyboard { min-height: 168px; }
+@media (max-width: 600px) {
+  .subjects { flex-wrap: wrap; }
+  .remaining-time { width: 100%; min-height: 20px; font-size: 12px; }
+  #puzzle-title, #puzzle-summary { min-height: 2.6em; }
+  #puzzle-selector { width: 100%; }
 }
