@@ -365,6 +365,9 @@ async function initApp() {
       ]);
       if (!openedToday) loadPuzzle(0);
       else applyPuzzleMode();
+      const zestaw = new URLSearchParams(location.search).get("zestaw");
+      const zi = allPuzzles.findIndex((p) => String(p.id) === zestaw);
+      if (zi >= 0) loadPuzzle(zi);
       renderPuzzleSelector();
       fetchRanking();
       await bootModes();
