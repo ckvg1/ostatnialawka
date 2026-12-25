@@ -1,12 +1,34 @@
-// Do public/ trafia tylko to, co ma być widoczne w internecie (bez .sql!).
+// Katalog dist/ zawiera bundle do lokalnego podglądu. public/ jest gotowym
+// katalogiem wdrożeniowym i zawiera te same pliki oraz statyczne zasoby.
 import { build } from "esbuild";
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 
 rmSync("public", { recursive: true, force: true });
 mkdirSync("public");
-const pliki = ["index.html", "style.css", "favicon.svg", "site.webmanifest",
-  "robots.txt", "sitemap.xml", "og.png", "fonts", "lektury"];
-for (const p of pliki) if (existsSync(p)) cpSync(p, `public/${p}`, { recursive: true });
+const files = [
+  "index.html",
+  "style.css",
+  "favicon.svg",
+  "site.webmanifest",
+  "robots.txt",
+  "sitemap.xml",
+  "og.png",
+  "fonts",
+  "lektury",
+];
+for (const file of files) {
+  if (existsSync(file)) cpSync(file, `public/${file}`, { recursive: true });
+}
 
-await build({ entryPoints: ["app.js"], bundle: true, splitting: true,
-  format: "esm", minify: true, outdir: "public/dist" });
+const bundleOptions = {
+  entryPoints: ["app.js"],
+  bundle: true,
+  splitting: true,
+  format: "esm",
+  minify: true,
+  entryNames: "app",
+  chunkNames: "[name]-[hash]",
+};
+
+await build({ ...bundleOptions, outdir: "dist" });
+cpSync("dist", "public/dist", { recursive: true });

@@ -1019,6 +1019,137 @@ body.theme-math .math-bar span {
 #onscreen-keyboard {
   min-height: 168px;
 }
+
+/* Oficjalne arkusze CKE */
+.cke-papers {
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 100% 0,
+      color-mix(in srgb, var(--mus) 24%, transparent),
+      transparent 34%
+    ),
+    #fffaf0;
+}
+.cke-papers-heading {
+  margin-bottom: 16px;
+}
+.cke-papers-kicker {
+  display: inline-block;
+  margin-bottom: 7px;
+  padding: 3px 8px;
+  background: var(--ink);
+  color: var(--mus);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.cke-papers-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.cke-paper-year {
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.cke-paper-year h3 {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 10px;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font:
+    400 14px Bungee,
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+}
+.cke-paper-year h3 span {
+  padding: 2px 6px;
+  background: var(--mus);
+  font-size: 12px;
+}
+.cke-paper-links {
+  display: grid;
+  gap: 7px;
+}
+#view-exams .cke-paper-link,
+#view-exams .cke-paper-link:visited {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  background: #fffaf0;
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font:
+    700 11px "Space Mono",
+    monospace;
+  line-height: 1.35;
+  text-transform: uppercase;
+  transition:
+    transform 100ms ease,
+    box-shadow 100ms ease,
+    background 100ms ease;
+}
+#view-exams .cke-paper-link:hover {
+  transform: translate(-1px, -1px);
+  background: var(--mus);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+#view-exams .cke-paper-link:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+#view-exams .cke-paper-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.cke-paper-link-advanced .cke-paper-arrow {
+  color: var(--red);
+}
+.cke-paper-arrow {
+  flex: 0 0 auto;
+  font-size: 16px;
+}
+@media (max-width: 700px) {
+  .cke-papers-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .cke-paper-year {
+    display: grid;
+    grid-template-columns: minmax(100px, 0.7fr) 1.3fr;
+    align-items: center;
+    gap: 10px;
+  }
+  .cke-paper-year h3 {
+    margin: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+@media (max-width: 420px) {
+  .cke-paper-year {
+    grid-template-columns: 1fr;
+  }
+  .cke-paper-year h3 {
+    align-items: center;
+    flex-direction: row;
+  }
+}
 @media (max-width: 600px) {
   .subjects {
     flex-wrap: wrap;

@@ -1,4 +1,6 @@
 // Zadania CKE. Odpowiedzi sprawdza Supabase, nie przeglądarka.
+import { ckePapers } from "./arkusze/cke.js";
+
 let ctx,
   tasks = [],
   done = new Map(),
@@ -8,19 +10,27 @@ let ctx,
 export async function initExams(c) {
   ctx = c;
   const { supabase, user } = ctx;
-  const host = document.getElementById("view-exams");
+  if (!supabase) {
+    tasks = [];
+    done = new Map();
+    ctx.taskLoadFailed = false;
+    paint();
+    return;
+  }
   const { data, error } = await supabase
     .from("cke_tasks")
     .select("id,level,category,source,question,options,points,hint")
     .order("sort");
   if (error) {
-    host.innerHTML =
-      '<div class="card">Nie udało się wczytać zadań. Odśwież stronę.</div>';
-    return console.error(error);
+    tasks = [];
+    ctx.taskLoadFailed = true;
+    console.error(error);
+  } else {
+    tasks = data || [];
+    ctx.taskLoadFailed = false;
   }
-  tasks = data;
   done = new Map();
-  if (user) {
+  if (user && !error) {
     const res = await supabase
       .from("cke_attempts")
       .select("task_id,correct,tries");
@@ -39,6 +49,24 @@ function paint() {
     `<button type="button" class="tab ${level === v ? "on" : ""}" data-level="${v}">${name}</button>`;
 
   host.innerHTML = `
+    <section class="card cke-papers" aria-labelledby="cke-papers-title">
+      <div class="cke-papers-heading">
+        <span class="cke-papers-kicker">Materiały do ćwiczeń</span>
+        <h2 id="cke-papers-title">Oficjalne arkusze CKE</h2>
+        <p class="muted">Otwórz arkusz w nowej karcie i sprawdź się na prawdziwym egzaminie.</p>
+      </div>
+      <div class="cke-papers-list">
+        ${ckePapers.map(({ year, basic, advanced }) => `
+          <article class="cke-paper-year">
+            <h3>Matematyka <span>${year}</span></h3>
+            <div class="cke-paper-links">
+              <a class="cke-paper-link" href="${basic}" target="_blank" rel="noopener noreferrer"><span>Poziom podstawowy</span><span class="cke-paper-arrow" aria-hidden="true">↗</span></a>
+              <a class="cke-paper-link cke-paper-link-advanced" href="${advanced}" target="_blank" rel="noopener noreferrer"><span>Poziom rozszerzony</span><span class="cke-paper-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>`).join("")}
+      </div>
+    </section>
+    ${!ctx.supabase || ctx.taskLoadFailed ? '<div class="card muted">Zadania interaktywne są chwilowo niedostępne.</div>' : ""}
     <div class="card">
       <h2>Zadania maturalne</h2>
       <p class="muted">Punkty dostajesz raz za każde zadanie. W zadaniach ABCD masz jedną próbę.</p>

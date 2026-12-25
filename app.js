@@ -3,6 +3,7 @@ import { initModes } from "./modes.js";
 import { initExams } from "./exams.js";
 import { initMath } from "./math.js";
 import { aktualizujLicznik } from "./countdown.js";
+import { createRanking } from "./ranking.js";
 
 /* =====================================================================
    0. KONFIGURACJA SUPABASE
@@ -23,7 +24,11 @@ let userProfile = {
 };
 let authMode = "login";
 let allPuzzles = [];
-let rankingData = [];
+const ranking = createRanking({
+  getSupabase: () => supabase,
+  getUser: () => currentUser,
+  esc,
+});
 
 try {
   if (
@@ -339,7 +344,7 @@ async function awardModeWin(id, label, points = 100) {
           return;
         }
       } else {
-        await fetchRanking();
+        await ranking.fetch();
       }
     } catch (err) {
       console.error("Błąd zapisu wyniku:", err);
@@ -369,7 +374,7 @@ async function initApp() {
       const zi = allPuzzles.findIndex((p) => String(p.id) === zestaw);
       if (zi >= 0) loadPuzzle(zi);
       renderPuzzleSelector();
-      fetchRanking();
+      ranking.fetch();
       await bootModes();
       updateAuthUI();
 
@@ -392,7 +397,7 @@ async function initApp() {
           };
         }
         updateAuthUI();
-        renderRanking();
+        ranking.render();
         loadPuzzle(currentPuzzleIndex);
         bootModes();
       });
@@ -401,13 +406,16 @@ async function initApp() {
       renderPuzzleSelector();
       loadPuzzle(currentPuzzleIndex);
       updateAuthUI();
-      renderRanking();
+      ranking.render();
     }
   } else {
     renderPuzzleSelector();
     loadPuzzle(0);
     updateAuthUI();
-    renderRanking();
+    ranking.render();
+  }
+  if (!supabaseEnabled) {
+    await initExams({ supabase: null, user: null, esc, toast: showToast });
   }
   initMath({
     esc,
@@ -427,7 +435,7 @@ async function bootModes() {
     onSolved: async () => {
       await loadUserProfile(currentUser);
       updateAuthUI();
-      await fetchRanking();
+      await ranking.fetch();
     },
   });
   await initModes({
@@ -525,27 +533,6 @@ async function fetchPuzzles() {
     renderPuzzleSelector();
   } catch (err) {
     console.error("Błąd pobierania krzyżówek:", err);
-  }
-}
-
-let rankingPeriod = "all";
-async function fetchRanking() {
-  if (!supabase) return;
-  try {
-    const { data, error } = await supabase.rpc("get_ranking", {
-      period: rankingPeriod,
-    });
-    if (error) throw error;
-    rankingData = (data || []).map((d) => ({
-      uid: d.id,
-      displayName: d.display_name,
-      streak: d.streak || 0,
-      solvedCount: Number(d.solved_count) || 0,
-      points: Number(d.points) || 0,
-    }));
-    renderRanking();
-  } catch (err) {
-    console.error("Błąd pobierania rankingu:", err);
   }
 }
 
@@ -962,46 +949,10 @@ function renderOnscreenKeyboard() {
 }
 
 /* =====================================================================
-   5. RANKING
-===================================================================== */
-const TIERS = [
-  { max: 3, cls: "gold", name: "Kujony" },
-  { max: 10, cls: "silver", name: "Prymusi" },
-  { max: 20, cls: "bronze", name: "Naukowcy" },
-  { max: 99, cls: "plain", name: "Ławkowicze" },
-];
-function renderRanking() {
-  const box = document.getElementById("ranking-list");
-  box.innerHTML = "";
-  if (!rankingData.length) {
-    box.innerHTML =
-      '<p class="empty">Nikt jeszcze nie zdobył punktów w tym okresie. Bądź pierwszy.</p>';
-    return;
-  }
-  let last = null;
-  rankingData.forEach((p, i) => {
-    const ti = TIERS.findIndex((t) => i < t.max),
-      t = TIERS[ti];
-    if (t !== last) {
-      last = t;
-      const from = (TIERS[ti - 1]?.max || 0) + 1;
-      const h = document.createElement("div");
-      h.className = "tier " + t.cls;
-      h.innerHTML = `${t.name}<small>${t.max >= 99 ? from + "+" : from === t.max ? from : from + "–" + t.max}</small>`;
-      box.appendChild(h);
-    }
-    const r = document.createElement("div");
-    r.className =
-      "rk " + t.cls + (currentUser && p.uid === currentUser.id ? " me" : "");
-    r.innerHTML = `<b class="n">${i + 1}</b><span>${esc(p.displayName)}</span><small>${p.solvedCount} zadań</small><span class="pts">${p.points}</span>`;
-    box.appendChild(r);
-  });
-}
-
-/* =====================================================================
    6. ZDARZENIA (EVENTS)
 ===================================================================== */
 function bindEvents() {
+  ranking.bindEvents();
   document.querySelectorAll(".subj").forEach((btn) => {
     btn.addEventListener("click", () => switchSubject(btn.dataset.subject));
   });
@@ -1078,8 +1029,8 @@ function bindEvents() {
   document
     .getElementById("btn-refresh-ranking")
     .addEventListener("click", async () => {
-      if (supabaseEnabled) await fetchRanking();
-      else renderRanking();
+      if (supabaseEnabled) await ranking.fetch();
+      else ranking.render();
       showToast("Ranking odświeżony!");
     });
 
@@ -1150,16 +1101,6 @@ function warsawToday() {
   return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" });
 }
 
-document.querySelectorAll("#rank-tabs .tab").forEach((b) =>
-  b.addEventListener("click", () => {
-    rankingPeriod = b.dataset.p;
-    document
-      .querySelectorAll("#rank-tabs .tab")
-      .forEach((x) => x.classList.toggle("on", x === b));
-    fetchRanking();
-  }),
-);
-
 let adminMod = null,
   lastUid;
 async function refreshAdmin(user) {
@@ -1228,6 +1169,6 @@ document.getElementById("btn-nick").addEventListener("click", async () => {
   userProfile.displayName = data;
   document.getElementById("nick-input").value = "";
   updateAuthUI();
-  fetchRanking();
+  ranking.fetch();
   showToast("Nick zmieniony.");
 });
