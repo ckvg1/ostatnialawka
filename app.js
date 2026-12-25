@@ -423,6 +423,15 @@ async function initApp() {
     onPractice: showToast,
     isSolved: hasSolved,
   });
+
+  const route = new URLSearchParams(location.search);
+  const requestedSubject = route.get("subject");
+  const requestedTab = route.get("tab");
+  if (["polski", "matematyka"].includes(requestedSubject)) {
+    switchSubject(requestedSubject);
+  }
+  const allowedTabs = subject === "matematyka" ? MATH_TABS : POLISH_TABS;
+  if (allowedTabs.has(requestedTab)) switchTab(requestedTab);
 }
 
 async function bootModes() {

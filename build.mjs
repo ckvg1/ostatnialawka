@@ -15,6 +15,8 @@ const files = [
   "og.png",
   "fonts",
   "lektury",
+  "matura-matematyka",
+  "matura-polski",
 ];
 for (const file of files) {
   if (existsSync(file)) cpSync(file, `public/${file}`, { recursive: true });

@@ -1167,3 +1167,46 @@ body.theme-math .math-bar span {
     width: 100%;
   }
 }
+
+/* Statyczne strony tematyczne i treść opisowa strony głównej */
+.seo-intro {
+  margin-bottom: 32px;
+}
+.seo-intro p,
+.seo-landing p {
+  max-width: 75ch;
+  line-height: 1.7;
+}
+.seo-topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.seo-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  font-size: 12px;
+}
+.seo-breadcrumbs a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.seo-landing h1 {
+  margin: 8px 0 10px;
+  font-family: Bungee, Impact, sans-serif;
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+.seo-landing h2 {
+  margin: 8px 0 10px;
+}
+.seo-landing h3 {
+  margin-top: 14px;
+}
+.seo-landing .actions {
+  margin: 18px 0 12px;
+}
