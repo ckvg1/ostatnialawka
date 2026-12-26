@@ -1083,7 +1083,7 @@ function bindEvents() {
   });
 
   document.getElementById("btn-share-result").addEventListener("click", () => {
-    const text = `Rozwiązałem zadanie na Ostatniej Ławce! Seria: ${userProfile.streak}`;
+    const text = `Rozwiązałem zadanie na umiesie.pl! Seria: ${userProfile.streak}`;
     const el = document.createElement("textarea");
     el.value = text;
     document.body.appendChild(el);
