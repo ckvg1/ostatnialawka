@@ -66,7 +66,7 @@
         }
       }
     </script>
-    <link rel="preload" href="/fonts/bungee-v17-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jersey-15-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/space-mono-v17-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/space-mono-v17-latin_latin-ext-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://vylogarnwfjresndekej.supabase.co" crossorigin />
@@ -76,13 +76,16 @@
     <header>
       <div class="wrap">
         <div class="bar">
-          <div>
-            <h1 class="logo"> <a href="/"> UMIE<span>SIĘ</span></a></h1>
-            <div class="tag"> Darmowe gry i powtórki do matury</div>
+          <div class="brand">
+            <span class="mascot" data-sprite="student"></span>
+            <div>
+              <h1 class="logo"><a href="/">UMIE<span>SIĘ</span></a></h1>
+              <div class="tag">Matura z ostatniej ławki</div>
+            </div>
           </div>
           <div class="chips">
-            <div class="chip" title="Twoja seria dni">
-              Seria <span id="streak-display">0</span>
+            <div class="chip" title="Twoja seria dni" data-sprite="fire">
+              <span class="sr-only">Seria: </span><span id="streak-display">0</span>
             </div>
             <button
               type="button"
@@ -91,7 +94,7 @@
               aria-expanded="false"
               aria-controls="account-pop"
             >
-              Gość
+              Zaloguj
             </button>
             <div id="account-pop" class="account-pop hidden">
               <div id="auth-card" class="card">
@@ -174,72 +177,59 @@
           <button type="button" class="subj" data-subject="matematyka">
             Matematyka
           </button>
-          <button style="color:gray; cursor:not-allowed;" disabled type="button" class="subj" data-subject="angielski">
-            Angielski - wkrótce :)
-          </button>
-          <div class="remaining-time">
-            Czas do matury: --d --g --m --s
-          </div>
+          <div class="remaining-time">Czas do matury: --d --g --m</div>
         </div>
-        <nav id="nav-polski">
-          <button class="nav-tab active" data-tab="game">Krzyżówka</button>
-          <button class="nav-tab" data-tab="hangman">Wisielec</button>
-          <button class="nav-tab" data-tab="wordle">Hasło dnia</button>
-          <button class="nav-tab" data-tab="quote">Kto to powiedział?</button>
-          <button class="nav-tab" data-tab="timeline">Oś czasu</button>
-          <button class="nav-tab" data-tab="ranking">Ranking</button>
+        <nav id="nav-polski" class="tabbar" aria-label="Gry z polskiego">
+          <button type="button" class="nav-tab active" data-tab="game" data-sprite="game">Krzyżówka</button>
+          <button class="nav-tab" data-tab="hangman" data-sprite="hangman">Wisielec</button>
+          <button class="nav-tab" data-tab="wordle" data-sprite="wordle">Hasło dnia</button>
+          <button class="nav-tab" data-tab="quote" data-sprite="quote">Kto to powiedział?</button>
+          <button class="nav-tab" data-tab="timeline" data-sprite="timeline">Oś czasu</button>
+          <button class="nav-tab" data-tab="ranking" data-sprite="ranking">Ranking</button>
         </nav>
-        <nav id="nav-math" class="hidden">
-          <button class="nav-tab" data-tab="math-error">Znajdź błąd</button>
-          <button class="nav-tab" data-tab="math-daily">Zadanie dnia</button>
-          <button class="nav-tab" data-tab="math-estimate">Szacowanie</button>
-          <button class="nav-tab" data-tab="math-solutions">Ile rozwiązań?</button>
-          <button class="nav-tab" data-tab="math">Na czas</button>
-          <button class="nav-tab" data-tab="exams">Arkusze CKE</button>
-          <button class="nav-tab" data-tab="ranking">Ranking</button>
+        <nav id="nav-math" class="tabbar hidden" aria-label="Gry z matematyki">
+          <button class="nav-tab" data-tab="math-error" data-sprite="math-error">Znajdź błąd</button>
+          <button class="nav-tab" data-tab="math-daily" data-sprite="math-daily">Zadanie dnia</button>
+          <button class="nav-tab" data-tab="math-estimate" data-sprite="math-estimate">Szacowanie</button>
+          <button class="nav-tab" data-tab="math-solutions" data-sprite="math-solutions">Ile rozwiązań?</button>
+          <button class="nav-tab" data-tab="math" data-sprite="math">Na czas</button>
+          <button class="nav-tab" data-tab="exams" data-sprite="exams">Arkusze CKE</button>
+          <button class="nav-tab" data-tab="ranking" data-sprite="ranking">Ranking</button>
         </nav>
         
-      </div>
-      <div class="ticker">
-        <div class="ticker-track">
-          <span id="ticker-text"></span>
-          <span class="ticker-copy" aria-hidden="true"></span>
-        </div>
-      </div>
       </div>
     </header>
 
     <main>
       <section id="view-game" class="tab-view stack">
-        <div class="card row">
-          <div>
+        <div class="card puzzle-head">
+          <div class="row">
             <span id="puzzle-badge" class="badge">Zestaw 1</span>
-            <h2 id="puzzle-title">Ładuję…</h2>
-            <p id="puzzle-summary" class="muted"></p>
-            <p id="puzzle-lock" class="lock-note hidden"></p>
+            <select id="puzzle-selector" aria-label="Wybierz krzyżówkę"></select>
           </div>
-          <select id="puzzle-selector" aria-label="Wybierz krzyżówkę"></select>
-        </div>
-
-        <div class="clue-bar">
-          <div>
-            <div id="active-clue-label">Wybierz hasło</div>
-            <p id="active-clue-text">
-              Kliknij dowolne pole w krzyżówce, aby zacząć.
-            </p>
-          </div>
-          <div id="progress-badge">0%</div>
+          <h2 id="puzzle-title">Ładuję…</h2>
+          <p id="puzzle-summary" class="muted"></p>
+          <p id="puzzle-lock" class="lock-note hidden"></p>
         </div>
 
         <div class="game">
           <div class="left">
+            <div class="clue-bar">
+              <button type="button" class="clue-step" id="clue-prev" aria-label="Poprzednie hasło">◀</button>
+              <div class="clue-now" aria-live="polite">
+                <div id="active-clue-label">Wybierz hasło</div>
+                <p id="active-clue-text">Kliknij pole w krzyżówce, aby zacząć.</p>
+              </div>
+              <button type="button" class="clue-step" id="clue-next" aria-label="Następne hasło">▶</button>
+            </div>
+            <div id="progress" role="progressbar" aria-label="Wypełnienie krzyżówki" aria-valuemin="0" aria-valuemax="100"><span></span><b id="progress-badge">0%</b></div>
             <div id="crossword-grid"></div>
+            <div id="onscreen-keyboard"></div>
             <div class="actions">
               <button id="btn-check" class="btn pri">Sprawdź</button>
               <button id="btn-hint" class="btn alt">Podpowiedź</button>
               <button id="btn-clear" class="btn">Wyczyść</button>
             </div>
-            <div id="onscreen-keyboard"></div>
           </div>
           <div class="clues">
             <div class="card">
@@ -302,10 +292,11 @@
     </section>
 
     <footer>UMIE SIĘ &copy; zrobione na tylnym rzędzie</footer>
-    <div id="toast" class="opacity-0"></div>
+    <div id="toast" class="opacity-0" role="status" aria-live="polite"></div>
 
-    <div id="win-modal" class="modal hidden">
+    <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Zadanie zaliczone">
       <div class="card">
+        <span class="mascot mascot-big" data-sprite="student"></span>
         <div class="stamp">ZALICZONE</div>
         <p id="win-text" style="margin: 0">
           Zadanie rozwiązane. Dostajesz <b>+100 pkt</b>.

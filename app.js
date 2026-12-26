@@ -4,6 +4,7 @@ import { initExams } from "./exams.js";
 import { initMath } from "./math.js";
 import { aktualizujLicznik } from "./countdown.js";
 import { createRanking } from "./ranking.js";
+import { paintSprites, confetti } from "./pixel.js";
 
 /* =====================================================================
    0. KONFIGURACJA SUPABASE
@@ -58,14 +59,14 @@ const DEFAULT_PUZZLES = [
       {
         answer: "WOKULSKI",
         clue: "Główny bohater, kupiec zakochany w Izabeli",
-        row: 1,
+        row: 6,
         col: 0,
         dir: "across",
       },
       {
         answer: "IZABELA",
         clue: "Arystokratka z rodu Łęckich",
-        row: 0,
+        row: 1,
         col: 4,
         dir: "down",
       },
@@ -73,8 +74,8 @@ const DEFAULT_PUZZLES = [
         answer: "PARYŻ",
         clue: "Miasto, w którym Stanisław robi interesy i poznaje Geista",
         row: 3,
-        col: 7,
-        dir: "down",
+        col: 3,
+        dir: "across",
       },
     ],
   },
@@ -90,30 +91,30 @@ const DEFAULT_PUZZLES = [
       {
         answer: "KONRAD",
         clue: "Nowe imię Gustawa w celi bazylianów",
-        row: 2,
+        row: 6,
         col: 1,
         dir: "across",
       },
       {
         answer: "PIOTR",
         clue: "Pokorny ksiądz, który miał profetyczne widzenie",
-        row: 0,
+        row: 2,
         col: 4,
         dir: "down",
       },
       {
         answer: "SEN",
         clue: "Widzenie senatora Nowosilcowa",
-        row: 5,
-        col: 2,
-        dir: "across",
+        row: 1,
+        col: 6,
+        dir: "down",
       },
       {
         answer: "WILNO",
         clue: "Miasto, w którym rozgrywa się akcja dramatu",
-        row: 4,
-        col: 6,
-        dir: "down",
+        row: 3,
+        col: 3,
+        dir: "across",
       },
     ],
   },
@@ -129,29 +130,29 @@ const DEFAULT_PUZZLES = [
       {
         answer: "CHOCHOŁ",
         clue: "Słomiana otulina róży, prowadzi finałowy taniec",
-        row: 2,
-        col: 1,
-        dir: "across",
+        row: 1,
+        col: 5,
+        dir: "down",
       },
       {
         answer: "RÓG",
         clue: "Złoty przedmiot, który zgubił Jasiek",
-        row: 4,
-        col: 3,
-        dir: "across",
+        row: 2,
+        col: 2,
+        dir: "down",
       },
       {
         answer: "WERNYHORA",
         clue: "Mityczny wieszcz z Ukrainy",
-        row: 0,
-        col: 5,
-        dir: "down",
+        row: 2,
+        col: 0,
+        dir: "across",
       },
       {
         answer: "POETA",
         clue: "Młodopolski artysta (wzór: Kazimierz Przerwa-Tetmajer)",
         row: 6,
-        col: 1,
+        col: 4,
         dir: "across",
       },
     ],
@@ -188,11 +189,13 @@ function esc(s) {
   );
 }
 
+let toastTimer;
 function showToast(msg) {
   const toast = document.getElementById("toast");
   toast.textContent = msg;
   toast.classList.remove("opacity-0");
-  setTimeout(() => toast.classList.add("opacity-0"), 2800);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.add("opacity-0"), 3200);
 }
 
 const POLISH_TABS = new Set([
@@ -215,29 +218,6 @@ const MATH_TABS = new Set([
   "admin",
 ]);
 
-const TICKER = {
-  polski:
-    "KRZYŻÓWKI * WISIELEC * HASŁO DNIA * CYTATY * OŚ CZASU * POWTÓRKI * RANKING * ",
-  matematyka:
-    "ZNAJDŹ BŁĄD * ZADANIE DNIA * SZACOWANIE * ILE ROZWIĄZAŃ? * NA CZAS * ARKUSZE CKE * ",
-};
-
-function syncTicker() {
-  const track = document.querySelector(".ticker-track");
-  if (!track) return;
-  const base = TICKER[subject] || "";
-  const half = base.repeat(4);
-  let spans = track.querySelectorAll("span");
-  if (spans.length < 2) {
-    track.innerHTML =
-      '<span id="ticker-text"></span><span class="ticker-copy" aria-hidden="true"></span>';
-    spans = track.querySelectorAll("span");
-  }
-  spans.forEach((el) => {
-    el.textContent = half;
-  });
-}
-
 function hasSolved(id) {
   return (userProfile.solvedIds || []).map(String).includes(String(id));
 }
@@ -250,8 +230,20 @@ function switchTab(tabName) {
   if (target) target.classList.remove("hidden");
 
   document.querySelectorAll(".nav-tab").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.tab === tabName);
+    const on = btn.dataset.tab === tabName;
+    btn.classList.toggle("active", on);
+    if (on) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
   });
+}
+
+// Zapamiętuje miejsce w adresie, żeby odświeżenie nie cofało na start.
+function rememberPlace(tab) {
+  if (tab === "admin") return;
+  const url = new URL(location.href);
+  url.searchParams.set("subject", subject);
+  url.searchParams.set("tab", tab);
+  history.replaceState(null, "", url);
 }
 
 function switchSubject(name) {
@@ -267,7 +259,6 @@ function switchSubject(name) {
     btn.classList.toggle("on", btn.dataset.subject === subject);
   });
 
-  syncTicker();
   switch (subject) {
     case "polski":
       dataMatury = new Date("2027-05-04T09:00:00");
@@ -358,6 +349,8 @@ async function awardModeWin(id, label, points = 100) {
   if (winModal) {
     winModal.classList.remove("hidden");
     winModal.classList.add("flex");
+    confetti();
+    document.getElementById("btn-close-win")?.focus();
   }
   rememberSolve(id, pts);
   if (supabaseEnabled && supabase && currentUser) {
@@ -408,7 +401,7 @@ async function awardModeWin(id, label, points = 100) {
 }
 
 async function initApp() {
-  syncTicker();
+  paintSprites();
   renderOnscreenKeyboard();
   bindEvents();
 
@@ -634,7 +627,7 @@ function updateAuthUI() {
     document.getElementById("profile-solved").textContent =
       userProfile.solvedCount || 0;
   } else {
-    headerLabel.textContent = "Gość";
+    headerLabel.textContent = "Zaloguj";
     authCard.classList.remove("hidden");
     profileCard.classList.add("hidden");
   }
@@ -733,6 +726,7 @@ function loadPuzzle(index) {
     }
   });
 
+  restoreProgress();
   renderGrid();
   renderClues();
   updateProgress();
@@ -745,15 +739,92 @@ function loadPuzzle(index) {
   applyPuzzleMode();
 }
 
+const progressKey = () => `umiesie_cw_${currentPuzzle.id}`;
+
+// Wpisane litery przeżywają odświeżenie strony.
+function saveProgress(clear = false) {
+  try {
+    if (clear) localStorage.removeItem(progressKey());
+    else
+      localStorage.setItem(
+        progressKey(),
+        JSON.stringify(gridState.map((row) => row.map((cell) => cell.user))),
+      );
+  } catch {
+    // brak miejsca albo tryb prywatny
+  }
+}
+
+function restoreProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(progressKey()) || "null");
+    gridState.forEach((row, r) =>
+      row.forEach((cell, c) => {
+        if (cell.letter !== null) cell.user = saved?.[r]?.[c] || "";
+      }),
+    );
+  } catch {
+    // uszkodzony zapis ignorujemy
+  }
+}
+
+function selectWord(w) {
+  activeDir = w.dir;
+  activeCell = { row: w.row, col: w.col };
+  // ustaw kursor na pierwszym pustym polu hasła
+  for (let i = 0; i < w.answer.length; i++) {
+    const row = w.dir === "across" ? w.row : w.row + i;
+    const col = w.dir === "across" ? w.col + i : w.col;
+    if (!gridState[row]?.[col]?.user) {
+      activeCell = { row, col };
+      break;
+    }
+  }
+  highlightSelection();
+}
+
+function stepClue(step) {
+  const words = [...(currentPuzzle.words || [])].sort(
+    (a, b) => (a.dir === "down") - (b.dir === "down") || a.number - b.number,
+  );
+  const i = words.indexOf(getActiveWord());
+  if (words.length) selectWord(words[(i + step + words.length) % words.length]);
+}
+
+function moveArrow(dr, dc) {
+  activeDir = dr ? "down" : "across";
+  let row = activeCell.row + dr;
+  let col = activeCell.col + dc;
+  while (gridState[row]?.[col]) {
+    if (gridState[row][col].letter !== null) {
+      activeCell = { row, col };
+      break;
+    }
+    row += dr;
+    col += dc;
+  }
+  highlightSelection();
+}
+
 function renderGrid() {
   const container = document.getElementById("crossword-grid");
   const rows = currentPuzzle.rows || 9;
   const cols = currentPuzzle.cols || 9;
-  container.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+  // przycinamy puste wiersze i kolumny: większe pola, mniej przewijania
+  const used = [];
+  gridState.forEach((row, r) =>
+    row.forEach((cell, c) => cell.letter !== null && used.push([r, c])),
+  );
+  const rs = used.map((u) => u[0]);
+  const cs = used.map((u) => u[1]);
+  const [r0, r1] = used.length ? [Math.min(...rs), Math.max(...rs)] : [0, rows - 1];
+  const [c0, c1] = used.length ? [Math.min(...cs), Math.max(...cs)] : [0, cols - 1];
+  container.style.gridTemplateColumns = `repeat(${c1 - c0 + 1}, minmax(0, 1fr))`;
+  container.style.aspectRatio = `${c1 - c0 + 1} / ${r1 - r0 + 1}`;
   container.innerHTML = "";
 
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
+  for (let r = r0; r <= r1; r++) {
+    for (let c = c0; c <= c1; c++) {
       const cellData = gridState[r][c];
       const div = document.createElement("div");
       div.dataset.row = r;
@@ -795,10 +866,11 @@ function renderClues() {
     const li = document.createElement("li");
     li.className = "clue";
     li.innerHTML = `<b>${w.number}.</b> ${esc(w.clue)}`;
-    li.addEventListener("click", () => {
-      activeCell = { row: w.row, col: w.col };
-      activeDir = w.dir;
-      highlightSelection();
+    li.tabIndex = 0;
+    li.dataset.word = currentPuzzle.words.indexOf(w);
+    li.addEventListener("click", () => selectWord(w));
+    li.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") selectWord(w);
     });
     if (w.dir === "across") acrossEl.appendChild(li);
     else downEl.appendChild(li);
@@ -861,6 +933,9 @@ function highlightSelection() {
   });
 
   const activeWord = getActiveWord();
+  document.querySelectorAll(".clue").forEach((li) => {
+    li.classList.toggle("on", currentPuzzle.words[li.dataset.word] === activeWord);
+  });
   if (activeWord) {
     document.getElementById("active-clue-label").textContent =
       `${activeWord.number}. ${activeWord.dir === "across" ? "Poziomo" : "Pionowo"}`;
@@ -899,6 +974,7 @@ function handleLetterInput(letter) {
     if (input) input.value = cell.user;
   }
 
+  saveProgress();
   moveCursor(1);
   updateProgress();
 }
@@ -920,6 +996,7 @@ function handleBackspace() {
   } else {
     moveCursor(-1);
   }
+  saveProgress();
   updateProgress();
 }
 
@@ -948,6 +1025,17 @@ function updateProgress() {
   );
   const pct = total ? Math.round((filled / total) * 100) : 0;
   document.getElementById("progress-badge").textContent = `${pct}%`;
+  const bar = document.getElementById("progress");
+  bar.setAttribute("aria-valuenow", pct);
+  bar.firstElementChild.style.width = `${pct}%`;
+  // wykreśl hasła wypełnione w całości
+  document.querySelectorAll(".clue").forEach((li) => {
+    const w = currentPuzzle.words[li.dataset.word];
+    const full = [...w.answer].every((_, i) =>
+      gridState[w.dir === "across" ? w.row : w.row + i]?.[w.dir === "across" ? w.col + i : w.col]?.user,
+    );
+    li.classList.toggle("done", full);
+  });
 }
 
 async function checkAnswers() {
@@ -984,7 +1072,10 @@ async function checkAnswers() {
       await awardModeWin(currentPuzzle.id, "Krzyżówka");
     }
   } else {
-    showToast("Są jeszcze błędy lub puste pola. Powodzenia!");
+    const cells = gridState.flat().filter((c) => c.letter !== null);
+    const empty = cells.filter((c) => !c.user).length;
+    const bad = cells.filter((c) => c.user && c.user !== c.letter).length;
+    showToast(`Błędne litery: ${bad} · puste pola: ${empty}`);
   }
 }
 
@@ -1005,6 +1096,10 @@ function renderOnscreenKeyboard() {
       btn.type = "button";
       btn.textContent = key;
       btn.className = "kb-key";
+      if (key === "←") {
+        btn.classList.add("kb-back");
+        btn.setAttribute("aria-label", "Usuń literę");
+      }
       btn.addEventListener("click", () => {
         if (key === "←") handleBackspace();
         else handleLetterInput(key);
@@ -1021,11 +1116,17 @@ function renderOnscreenKeyboard() {
 function bindEvents() {
   ranking.bindEvents();
   document.querySelectorAll(".subj").forEach((btn) => {
-    btn.addEventListener("click", () => switchSubject(btn.dataset.subject));
+    btn.addEventListener("click", () => {
+      switchSubject(btn.dataset.subject);
+      rememberPlace(document.querySelector(".tab-view:not(.hidden)").id.slice(5));
+    });
   });
 
   document.querySelectorAll(".nav-tab").forEach((btn) => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    btn.addEventListener("click", () => {
+      switchTab(btn.dataset.tab);
+      rememberPlace(btn.dataset.tab);
+    });
   });
 
   const accountPop = document.getElementById("account-pop");
@@ -1042,7 +1143,10 @@ function bindEvents() {
   accountPop.addEventListener("click", (e) => e.stopPropagation());
   document.addEventListener("click", () => setAccountOpen(false));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setAccountOpen(false);
+    if (e.key === "Escape") {
+      setAccountOpen(false);
+      document.getElementById("btn-close-win").click();
+    }
   });
 
   document.getElementById("puzzle-selector").addEventListener("change", (e) => {
@@ -1059,15 +1163,38 @@ function bindEvents() {
     }
   });
 
-  document.getElementById("btn-clear").addEventListener("click", () => {
+  let clearArmed = 0;
+  const clearBtn = document.getElementById("btn-clear");
+  const disarm = () => {
+    clearTimeout(clearArmed);
+    clearArmed = 0;
+    clearBtn.textContent = "Wyczyść";
+  };
+  clearBtn.addEventListener("click", () => {
+    if (!clearArmed) {
+      clearBtn.textContent = "Na pewno?";
+      clearArmed = setTimeout(disarm, 3000);
+      return;
+    }
+    disarm();
+    saveProgress(true);
     loadPuzzle(currentPuzzleIndex);
     showToast("Wyczyszczono krzyżówkę.");
   });
+  document.getElementById("clue-prev").addEventListener("click", () => stepClue(-1));
+  document.getElementById("clue-next").addEventListener("click", () => stepClue(1));
 
   document.addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
     if (document.getElementById("view-game").classList.contains("hidden"))
       return;
+    if (e.ctrlKey || e.metaKey) return;
+    const arrows = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
+    if (arrows[e.key]) {
+      e.preventDefault();
+      moveArrow(...arrows[e.key]);
+      return;
+    }
 
     if (e.key === "Backspace") {
       e.preventDefault();
@@ -1082,15 +1209,17 @@ function bindEvents() {
     document.getElementById("win-modal").classList.remove("flex");
   });
 
-  document.getElementById("btn-share-result").addEventListener("click", () => {
+  document.getElementById("btn-share-result").addEventListener("click", async () => {
     const text = `Rozwiązałem zadanie na umiesie.pl! Seria: ${userProfile.streak}`;
-    const el = document.createElement("textarea");
-    el.value = text;
-    document.body.appendChild(el);
-    el.select();
-    document.execCommand("copy");
-    document.body.removeChild(el);
-    showToast("Skopiowano wynik do schowka!");
+    try {
+      if (navigator.share) await navigator.share({ text });
+      else {
+        await navigator.clipboard.writeText(text);
+        showToast("Skopiowano wynik do schowka!");
+      }
+    } catch (err) {
+      if (err.name !== "AbortError") showToast("Nie udało się udostępnić wyniku.");
+    }
   });
 
   document
@@ -1120,7 +1249,7 @@ function bindEvents() {
   document.getElementById("auth-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!supabaseEnabled || !supabase) {
-      showToast("Wklej SUPABASE_URL i SUPABASE_ANON_KEY w kodzie.");
+      showToast("Logowanie jest chwilowo niedostępne.");
       return;
     }
     const email = document.getElementById("auth-email").value.trim();

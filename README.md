@@ -13,6 +13,7 @@ Instrukcja dodawania i edytowania treści jest w [CONTENT_GUIDE.md](CONTENT_GUID
 - `exams.js` — pobieranie zadań maturalnych, filtrowanie i sprawdzanie odpowiedzi.
 - `arkusze/cke.js` — lista oficjalnych linków do arkuszy PDF. Tu dodawaj kolejne lata.
 - `countdown.js` — licznik do matury.
+- `pixel.js` — pikselowe ikonki, maskotka i konfetti (rysunki to siatki znaków, łatwo je edytować).
 - `admin.js` — narzędzia administratora.
 - `build.mjs` — budowanie plików do podglądu i publikacji.
 

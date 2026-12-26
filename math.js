@@ -145,7 +145,8 @@ export function initMath({ esc, onWin, onPractice, isSolved }) {
     } else {
       const a = roll(3, 12);
       const b = roll(3, 9);
-      const c = roll(2, 15);
+      // wynik nie może być ujemny: klawiatura numeryczna na iPhonie nie ma minusa
+      const c = roll(2, Math.min(15, a * b));
       if (Math.random() < 0.5) {
         text = `${a} × ${b} + ${c}`;
         value = a * b + c;
@@ -207,6 +208,7 @@ export function initMath({ esc, onWin, onPractice, isSolved }) {
 
   const miss = () => {
     stopLoop();
+    const missed = `${problemText} = ${answer}`;
     lives -= 1;
     if (lives <= 0) {
       running = false;
@@ -216,7 +218,7 @@ export function initMath({ esc, onWin, onPractice, isSolved }) {
     paint();
     nextProblem();
     const status = host.querySelector("#math-status");
-    if (status) status.textContent = "Pudło. Zostały życia na górze.";
+    if (status) status.textContent = `Pudło. ${missed}. Zostało żyć: ${lives}.`;
     raf = requestAnimationFrame(loop);
   };
 

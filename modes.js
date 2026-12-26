@@ -1,4 +1,21 @@
 // modes.js – Wisielec, Hasło dnia (Wordle), Kto to powiedział?, Oś czasu
+// Jak w Wordle: litera dostaje "near" tylko tyle razy, ile jeszcze występuje w haśle.
+export function scoreGuess(guess, target) {
+  const marks = Array(target.length).fill("miss");
+  const left = {};
+  [...target].forEach((ch, i) => {
+    if (guess[i] === ch) marks[i] = "hit";
+    else left[ch] = (left[ch] || 0) + 1;
+  });
+  [...guess].forEach((ch, i) => {
+    if (marks[i] !== "hit" && left[ch] > 0) {
+      marks[i] = "near";
+      left[ch]--;
+    }
+  });
+  return marks;
+}
+
 const POLISH_ALPHA = "AĄBCĆDEĘFGHIJKLŁMNŃOÓPRSŚTUWYZŹŻ".split("");
 
 export async function initModes({
@@ -154,6 +171,11 @@ function renderHangman(list, ctx) {
         </div>
       `;
       bindDate(host, "hangman-date", pickedRef, draw);
+      document.onkeyup = (e) => {
+        if (host.classList.contains("hidden") || e.ctrlKey || e.metaKey) return;
+        if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+        host.querySelector(`[data-l="${e.key.toUpperCase()}"]`)?.click();
+      };
 
       host.querySelectorAll("[data-l]").forEach((btn) =>
         btn.addEventListener("click", () => {
@@ -179,6 +201,17 @@ function renderHangman(list, ctx) {
     board();
   };
   draw();
+}
+
+function usedLetters(guesses, target) {
+  const rank = { miss: 1, near: 2, hit: 3 };
+  const best = {};
+  guesses.forEach((g) =>
+    scoreGuess(g, target).forEach((mark, i) => {
+      if (!best[g[i]] || rank[mark] > rank[best[g[i]]]) best[g[i]] = mark;
+    }),
+  );
+  return POLISH_ALPHA.map((l) => `<span class="${best[l] || ""}">${l}</span>`).join("");
 }
 
 /* ===== 2. HASŁO DNIA (WORDLE) ===== */
@@ -224,11 +257,7 @@ function renderWordle(list, ctx) {
         const cells = Array.from({ length: len }, (_, c) => {
           const ch = g[c] || "";
           let cls = "wl-cell";
-          if (r < guesses.length) {
-            if (ch === target[c]) cls += " hit";
-            else if (target.includes(ch)) cls += " near";
-            else cls += " miss";
-          }
+          if (r < guesses.length) cls += " " + scoreGuess(g, target)[c];
           return `<div class="${cls}">${esc(ch)}</div>`;
         }).join("");
         return `<div class="wl-row" style="grid-template-columns:repeat(${len},1fr)">${cells}</div>`;
@@ -249,13 +278,16 @@ function renderWordle(list, ctx) {
         </div>
         <div class="card wl-wrap">
           <div class="wl-board">${rowsHtml}</div>
+          <p class="wl-legend"><i class="hit"></i>dobre miejsce <i class="near"></i>inne miejsce <i class="miss"></i>brak</p>
           <form id="wl-form" class="row" style="flex-wrap:nowrap;margin-top:14px">
             <input id="wl-in" type="text" maxlength="${len}" placeholder="Wpisz ${len} liter" ${done ? "disabled" : ""} />
             <button class="btn pri" type="submit" ${done ? "disabled" : ""}>Sprawdź</button>
           </form>
+          <div class="wl-used" aria-label="Sprawdzone litery">${usedLetters(guesses, target)}</div>
         </div>
       `;
       bindDate(host, "wordle-date", pickedRef, draw);
+      if (guesses.length && !done) host.querySelector("#wl-in").focus({ preventScroll: true });
 
       host.querySelector("#wl-form").onsubmit = (e) => {
         e.preventDefault();

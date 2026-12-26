@@ -53,7 +53,7 @@ export function createRanking({ getSupabase, getUser, esc }) {
       const row = document.createElement("div");
       row.className =
         "rk " + tier.cls + (getUser() && player.uid === getUser().id ? " me" : "");
-      row.innerHTML = `<b class="n">${index + 1}</b><span>${esc(player.displayName)}</span><small>${player.solvedCount} zadań</small><span class="pts">${player.points}</span>`;
+      row.innerHTML = `<b class="n">${index + 1}</b><span>${esc(player.displayName)}</span><small>zadania: ${player.solvedCount}</small><span class="pts">${player.points}</span>`;
       box.appendChild(row);
     });
   }

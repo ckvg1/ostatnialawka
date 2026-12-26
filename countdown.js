@@ -22,5 +22,7 @@ export function aktualizujLicznik(dataDocelowa, interwalId) {
 
   const fmt = (n) => String(n).padStart(2, "0");
 
-  elementLicznika.textContent = `Czas do matury: ${dni}d ${fmt(godziny)}g ${fmt(minuty)}m ${fmt(sekundy)}s`;
+  elementLicznika.textContent = window.innerWidth <= 600
+    ? `Matura za ${dni} dni`
+    : `Do matury: ${dni}d ${fmt(godziny)}g ${fmt(minuty)}m ${fmt(sekundy)}s`;
 }
