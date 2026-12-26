@@ -1,5 +1,7 @@
 # UMIE SIĘ
 
+Instrukcja dodawania i edytowania treści jest w [CONTENT_GUIDE.md](CONTENT_GUIDE.md).
+
 ## Gdzie jest kod
 
 - `index.html` — szkielet strony: nagłówek, nawigacja, widoki i formularze.
