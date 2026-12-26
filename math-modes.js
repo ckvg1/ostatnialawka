@@ -102,38 +102,16 @@ function statusBanner({ locked, practice, isLoggedIn }) {
   return `<p class="mm-subnote">Zadanie dnia z bazy · +100 pkt za pierwsze poprawne rozwiązanie dzisiaj.</p>`;
 }
 
-function buildDailyProgressBar(todayStr, isSolved) {
-  const items = MATH_MODE_IDS.map((m) => {
-    const id = `${m.prefix}-${todayStr}`;
-    const ok = Boolean(isSolved(id) || getSavedState(id)?.won);
-    return { ...m, ok };
-  });
-  const doneCount = items.filter((it) => it.ok).length;
-  return `
-    <div class="mm-daily-strip" aria-label="Postęp dzisiejszych wyzwań matematycznych">
-      <div class="mm-daily-label">Dzisiejsze wyzwania: <strong>${doneCount} / 4</strong></div>
-      <div class="mm-daily-dots" aria-hidden="true">
-        ${items
-          .map(
-            (it) =>
-              `<span class="mm-step-mark ${it.ok ? "done" : ""}">${it.ok ? "✓ " : ""}${it.short}</span>`,
-          )
-          .join("")}
-      </div>
-    </div>`;
-}
-
-function renderEmptyCard(host, title, loadError, todayStr, isSolved) {
+function renderEmptyCard(host, title, loadError) {
   if (!host) return;
   host.innerHTML = `
-    ${buildDailyProgressBar(todayStr, isSolved)}
     <div class="card math-mode-card">
       <div class="mm-kicker">Matematyka · Codzienne wyzwanie</div>
       <h2>${title}</h2>
       <p class="muted" style="margin-top:8px">${
         loadError
-          ? "Nie udało się pobrać zadań z bazy danych. Sprawdź połączenie i spróbuj ponownie."
-          : "Brak zadań dla tego trybu na dziś w bazie Supabase. Jeśli jeszcze nie wgrałeś harmonogramu na 30 dni, uruchom plik SQL z supabase/migrations/ w Supabase SQL Editor."
+          ? "Nie udało się pobrać zadań. Sprawdź połączenie i spróbuj ponownie."
+          : "Brak zadania na dziś. Zajrzyj później."
       }</p>
     </div>`;
 }
@@ -142,14 +120,14 @@ function renderEmptyCard(host, title, loadError, todayStr, isSolved) {
    TRYB 1: ZNAJDŹ BŁĄD W DOWODZIE / KROKU (math_error)
 ===================================================================== */
 function mountErrorHunt(list, ctx) {
-  const { esc, toast, onWin, isSolved, today, onProgressChange, loadError } = ctx;
+  const { esc, toast, onWin, isSolved, today, loadError } = ctx;
   const host = document.getElementById("view-math-error");
   if (!host) return { refresh: () => {} };
 
   const todayStr = today();
   if (!list.length) {
-    renderEmptyCard(host, "Błąd w rozwiązaniu", loadError, todayStr, isSolved);
-    return { refresh: () => renderEmptyCard(host, "Błąd w rozwiązaniu", loadError, todayStr, isSolved) };
+    renderEmptyCard(host, "Błąd w rozwiązaniu", loadError);
+    return { refresh: () => renderEmptyCard(host, "Błąd w rozwiązaniu", loadError) };
   }
 
   const pickedRef = {
@@ -173,7 +151,6 @@ function mountErrorHunt(list, ctx) {
       const missedAll = finished && !won;
 
       host.innerHTML = `
-        ${buildDailyProgressBar(todayStr, isSolved)}
         <div class="card math-mode-card">
           <div class="row mm-header">
             <div>
@@ -267,7 +244,6 @@ function mountErrorHunt(list, ctx) {
             } else {
               onWin(id, "Znajdź błąd", 100);
             }
-            onProgressChange?.();
           } else {
             attempts = [...attempts, idx];
             if (attempts.length >= 2) {
@@ -306,14 +282,14 @@ function mountErrorHunt(list, ctx) {
    TRYB 2: ZADANIE DNIA – MIX ABCD i otwarte (math_daily)
 ===================================================================== */
 function mountDailyTask(list, ctx) {
-  const { esc, toast, onWin, isSolved, today, onProgressChange, loadError } = ctx;
+  const { esc, toast, onWin, isSolved, today, loadError } = ctx;
   const host = document.getElementById("view-math-daily");
   if (!host) return { refresh: () => {} };
 
   const todayStr = today();
   if (!list.length) {
-    renderEmptyCard(host, "Zadanie dnia", loadError, todayStr, isSolved);
-    return { refresh: () => renderEmptyCard(host, "Zadanie dnia", loadError, todayStr, isSolved) };
+    renderEmptyCard(host, "Zadanie dnia", loadError);
+    return { refresh: () => renderEmptyCard(host, "Zadanie dnia", loadError) };
   }
 
   const pickedRef = {
@@ -355,7 +331,6 @@ function mountDailyTask(list, ctx) {
         setSavedState(id, { finished: true, won: true, typed, tries, showHint });
         if (isPractice) toast("Dobrze! To zadanie z archiwum (bez punktów).");
         else onWin(id, "Zadanie dnia", 100);
-        onProgressChange?.();
       } else if (tries >= 2) {
         won = false;
         finished = true;
@@ -374,7 +349,6 @@ function mountDailyTask(list, ctx) {
       const kindLabel = isAbcd ? "Zamknięte ABCD" : "Odpowiedź krótka";
 
       host.innerHTML = `
-        ${buildDailyProgressBar(todayStr, isSolved)}
         <div class="card math-mode-card">
           <div class="row mm-header">
             <div>
@@ -510,7 +484,6 @@ function mountDailyTask(list, ctx) {
             if (won) {
               if (isPractice) toast("Dobrze! (archiwum, bez punktów)");
               else onWin(id, "Zadanie dnia", 100);
-              onProgressChange?.();
             } else {
               toast(`Niepoprawna odpowiedź. Zobacz rozwiązanie poniżej.`);
             }
@@ -552,15 +525,15 @@ function mountDailyTask(list, ctx) {
    TRYB 3: SZACOWANIE BEZ KALKULATORA (math_estimate)
 ===================================================================== */
 function mountEstimate(list, ctx) {
-  const { esc, toast, onWin, isSolved, today, onProgressChange, loadError } = ctx;
+  const { esc, toast, onWin, isSolved, today, loadError } = ctx;
   const host = document.getElementById("view-math-estimate");
   if (!host) return { refresh: () => {} };
 
   const todayStr = today();
   if (!list.length) {
-    renderEmptyCard(host, "Oszacuj bez kalkulatora", loadError, todayStr, isSolved);
+    renderEmptyCard(host, "Oszacuj bez kalkulatora", loadError);
     return {
-      refresh: () => renderEmptyCard(host, "Oszacuj bez kalkulatora", loadError, todayStr, isSolved),
+      refresh: () => renderEmptyCard(host, "Oszacuj bez kalkulatora", loadError),
     };
   }
 
@@ -633,7 +606,6 @@ function mountEstimate(list, ctx) {
     const paint = () => {
       const locked = finished && won;
       host.innerHTML = `
-        ${buildDailyProgressBar(todayStr, isSolved)}
         <div class="card math-mode-card">
           <div class="row mm-header">
             <div>
@@ -764,7 +736,6 @@ function mountEstimate(list, ctx) {
           if (won) {
             if (isPractice) toast("Dobry przedział! (archiwum, bez punktów)");
             else onWin(id, "Szacowanie", 100);
-            onProgressChange?.();
           } else {
             toast(`Pudło! Dokładny wynik to ≈ ${fmtPL(task.exact)}.`);
           }
@@ -792,7 +763,6 @@ function mountEstimate(list, ctx) {
           if (won) {
             if (isPractice) toast(`Świetnie! Błąd ${fmtPL(err)} (archiwum, bez punktów).`);
             else onWin(id, "Szacowanie (suwak)", 100);
-            onProgressChange?.();
           } else {
             toast(`Za daleko! Różnica: ${fmtPL(err)}.`);
           }
@@ -829,16 +799,15 @@ const SOL_CHOICES = [
 ];
 
 function mountSolutions(list, ctx) {
-  const { esc, toast, onWin, isSolved, today, onProgressChange, loadError } = ctx;
+  const { esc, toast, onWin, isSolved, today, loadError } = ctx;
   const host = document.getElementById("view-math-solutions");
   if (!host) return { refresh: () => {} };
 
   const todayStr = today();
   if (!list.length) {
-    renderEmptyCard(host, "Ile rozwiązań ma równanie?", loadError, todayStr, isSolved);
+    renderEmptyCard(host, "Ile rozwiązań ma równanie?", loadError);
     return {
-      refresh: () =>
-        renderEmptyCard(host, "Ile rozwiązań ma równanie?", loadError, todayStr, isSolved),
+      refresh: () => renderEmptyCard(host, "Ile rozwiązań ma równanie?", loadError),
     };
   }
 
@@ -869,7 +838,6 @@ function mountSolutions(list, ctx) {
       if (won) {
         if (isPractice) toast("Dobrze! (archiwum, bez punktów)");
         else onWin(id, "Ile rozwiązań?", 100);
-        onProgressChange?.();
       } else {
         const rightLabel = SOL_CHOICES.find((c) => c.key === task.answer)?.big;
         toast(`Niepoprawnie — prawidłowa odpowiedź to ${rightLabel}.`);
@@ -880,7 +848,6 @@ function mountSolutions(list, ctx) {
     const paint = () => {
       const locked = finished && won;
       host.innerHTML = `
-        ${buildDailyProgressBar(todayStr, isSolved)}
         <div class="card math-mode-card">
           <div class="row mm-header">
             <div>
@@ -1001,15 +968,6 @@ function mountSolutions(list, ctx) {
 ===================================================================== */
 let mounted = [];
 
-function updateAllDailyStrips(todayStr, isSolved) {
-  const html = buildDailyProgressBar(todayStr, isSolved);
-  document.querySelectorAll(".mm-daily-strip").forEach((el) => {
-    const tmp = document.createElement("div");
-    tmp.innerHTML = html;
-    if (tmp.firstElementChild) el.replaceWith(tmp.firstElementChild);
-  });
-}
-
 export async function initMathDailyModes(ctx) {
   const todayStr = ctx.today();
   let rows = [];
@@ -1044,7 +1002,6 @@ export async function initMathDailyModes(ctx) {
   const enhancedCtx = {
     ...ctx,
     loadError,
-    onProgressChange: () => updateAllDailyStrips(todayStr, ctx.isSolved),
   };
 
   mounted = [

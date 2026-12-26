@@ -8,7 +8,7 @@ const PORT = 3000;
 const HOST = "0.0.0.0";
 const publicDir = path.join(__dirname, "public");
 
-app.use(express.static(publicDir));
+app.use(express.static(publicDir, { dotfiles: "ignore" }));
 
 // Fallback to main index.html for unmatched GET routes
 app.use((req, res, next) => {

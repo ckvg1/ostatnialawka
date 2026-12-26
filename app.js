@@ -393,7 +393,7 @@ async function awardModeWin(id, label, points = 100) {
           winModal?.classList.add("hidden");
           winModal?.classList.remove("flex");
           showToast(
-            "Ranking jeszcze nie przyjmuje wyniku z matematyki. W Supabase otwórz SQL Editor, wklej plik supabase/math_points.sql i uruchom go. To podejście możesz powtórzyć.",
+            "Nie udało się zapisać wyniku w rankingu. Spróbuj ponownie za chwilę.",
           );
           return;
         }
