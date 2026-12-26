@@ -1,3 +1,24 @@
+@font-face {
+  font-family: "Bungee";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bungee-v17-latin_latin-ext-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/space-mono-v17-latin_latin-ext-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/space-mono-v17-latin_latin-ext-700.woff2") format("woff2");
+}
 :root {
   --paper: #f4ecd8;
   --ink: #1a1a1a;
@@ -1210,3 +1231,546 @@ body.theme-math .math-bar span {
 .seo-landing .actions {
   margin: 18px 0 12px;
 }
+
+/* =====================================================================
+   WYDAJNOŚĆ, STABILNOŚĆ UKŁADU (CLS) I NOWE TRYBY MATEMATYCZNE
+===================================================================== */
+header nav {
+  min-height: 46px;
+}
+.remaining-time,
+#streak-display,
+#math-score,
+.est-value,
+.sol-count,
+.rk .pts,
+.stat b {
+  font-variant-numeric: tabular-nums;
+}
+.remaining-time {
+  min-height: 20px;
+  white-space: nowrap;
+}
+.seo-intro {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+.math-daily-host {
+  min-height: 520px;
+}
+.mm-daily-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border: 3px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+}
+.mm-daily-label strong {
+  color: var(--mus);
+  font-variant-numeric: tabular-nums;
+}
+.mm-daily-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.mm-step-mark {
+  opacity: 0.55;
+  white-space: nowrap;
+}
+.mm-step-mark.done {
+  opacity: 1;
+  color: var(--mus);
+}
+.math-mode-card {
+  min-height: 440px;
+}
+.mm-header {
+  align-items: flex-start;
+}
+.mm-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+.mm-meta-text {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+.mm-subnote {
+  margin: 10px 0 0;
+  font-size: 12px;
+  opacity: 0.75;
+  border-bottom: 2px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+  padding-bottom: 8px;
+}
+.mm-problem-box {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+.mm-problem-box.center {
+  text-align: center;
+}
+.mm-problem-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 6px;
+}
+.mm-problem-math {
+  font-size: clamp(16px, 2.8vw, 22px);
+  font-weight: 700;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.mm-problem-math.big {
+  font-family: Bungee, Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(24px, 5.2vw, 38px);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+.mm-problem-math sup,
+.proof-math sup,
+.mm-fix-line sup {
+  font-size: 0.68em;
+  line-height: 0;
+  vertical-align: super;
+}
+.mm-problem-math sub,
+.proof-math sub,
+.mm-fix-line sub {
+  font-size: 0.68em;
+  line-height: 0;
+  vertical-align: sub;
+}
+
+/* Tryb 1: Znajdź błąd w dowodzie */
+.proof-list {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.proof-step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.12s;
+}
+.proof-step:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  background: color-mix(in srgb, var(--mus) 26%, #fff);
+}
+.proof-step:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+.proof-step:disabled {
+  cursor: default;
+}
+.proof-idx {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--ink);
+  color: var(--mus);
+  font: 400 14px Bungee, Impact, sans-serif;
+}
+.proof-math {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.proof-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.72;
+}
+.proof-step.is-clean {
+  background: #eef2f8;
+  opacity: 0.78;
+  box-shadow: none;
+}
+.proof-step.is-clean .proof-tag {
+  color: var(--ink);
+  opacity: 0.85;
+}
+.proof-step.is-hit {
+  background: #b5f2dc;
+  box-shadow: none;
+}
+.proof-step.is-hit .proof-tag {
+  color: #0b4c39;
+  opacity: 1;
+}
+.proof-step.is-reveal {
+  background: #ffd1ca;
+  box-shadow: none;
+}
+.proof-step.is-reveal .proof-tag {
+  color: #8f1608;
+  opacity: 1;
+}
+
+/* Tryb 2: Zadanie dnia (MIX: ABCD i odpowiedź krótka) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.daily-input-slot {
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.daily-abcd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.daily-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  text-align: left;
+  text-transform: none;
+  font-size: 14px;
+}
+.daily-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  background: var(--ink);
+  color: var(--mus);
+  font: 400 13px Bungee, Impact, sans-serif;
+  flex-shrink: 0;
+}
+.daily-opt-text {
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.daily-open-form {
+  padding: 16px;
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+.daily-open-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.daily-open-row input[type="text"] {
+  flex: 1 1 180px;
+  width: auto;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.daily-unit {
+  font-weight: 700;
+  font-size: 15px;
+}
+.daily-open-meta {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.72;
+}
+.daily-hint-row {
+  min-height: 44px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 600px) {
+  .daily-abcd-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tryb 3: Szacowanie bez kalkulatora */
+.est-tabs {
+  margin: 0 0 14px;
+}
+.est-input-slot {
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.est-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.est-opt {
+  min-height: 58px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.est-slider-box {
+  padding: 14px 16px;
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+.est-slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.est-slider-head label {
+  margin: 0;
+  text-transform: uppercase;
+}
+.est-value {
+  font: 400 26px Bungee, Impact, sans-serif;
+  color: var(--blue);
+}
+.est-range {
+  width: 100%;
+  height: 12px;
+  margin: 8px 0;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.est-bounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+.est-axis-wrap {
+  margin: 26px 0 14px;
+  padding: 0 6px;
+}
+.est-axis {
+  position: relative;
+  height: 14px;
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+.est-span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #b5f2dc;
+}
+.est-span.bad {
+  background: #ffd1ca;
+}
+.est-pin {
+  position: absolute;
+  top: -8px;
+  width: 4px;
+  height: 26px;
+  transform: translateX(-50%);
+  background: var(--ink);
+}
+.est-pin span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 1px 5px;
+  border: 2px solid var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.est-pin.exact {
+  background: #17897f;
+}
+.est-pin.exact span {
+  top: -25px;
+  background: #17897f;
+  color: #fff;
+}
+.est-pin.user {
+  background: var(--red);
+}
+.est-pin.user span {
+  bottom: -26px;
+  background: var(--mus);
+  color: var(--ink);
+}
+.est-ticks {
+  position: relative;
+  height: 18px;
+  margin-top: 6px;
+}
+.est-tick {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+/* Tryb 4: Ile rozwiązań? */
+.sol-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.sol-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 92px;
+  padding: 12px 10px;
+}
+.sol-count {
+  font: 400 clamp(26px, 5vw, 34px) Bungee, Impact, sans-serif;
+  line-height: 1;
+}
+.sol-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.sol-mark {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.7;
+  min-height: 14px;
+}
+
+/* Wspólny obszar odpowiedzi / wyjaśnień (stała minimalna wysokość = brak CLS) */
+.mm-feedback-slot {
+  min-height: 108px;
+  margin-top: 14px;
+  display: flex;
+  align-items: stretch;
+}
+.mm-meta-line {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0.72;
+  border: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.mm-explain {
+  width: 100%;
+  padding: 12px 14px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.mm-explain p {
+  margin: 6px 0 0;
+}
+.mm-explain.ok {
+  background: #e1fbf1;
+}
+.mm-explain.warn {
+  background: #ffece8;
+}
+.mm-explain.hint {
+  background: #fff6d6;
+}
+.mm-fix-line {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 2px dashed color-mix(in srgb, var(--ink) 25%, transparent);
+  font-weight: 700;
+}
+.mm-fix-line span {
+  text-transform: uppercase;
+  font-size: 11px;
+  margin-right: 6px;
+  opacity: 0.7;
+}
+.mm-retry-row {
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .proof-step {
+    grid-template-columns: 28px minmax(0, 1fr);
+    padding: 10px 12px;
+  }
+  .proof-tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .est-grid,
+  .sol-grid {
+    gap: 8px;
+  }
+  .sol-btn {
+    min-height: 84px;
+  }
+  .mm-daily-strip {
+    padding: 9px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof-step,
+  .btn {
+    transition: none;
+  }
+}
+

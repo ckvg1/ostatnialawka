@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UMIE SIĘ – darmowe powtórki do matury 2027 | Polski, matematyka, CKE</title>
+    <title>UMIE SIĘ – darmowe powtórki do matury 2027 | Polski i matematyka</title>
     <meta
       name="description"
-      content="Darmowe powtórki do matury 2027: matematyka, zadania i arkusze CKE, krzyżówki z lektur, wisielec i quizy z języka polskiego. Ucz się bez logowania."
+      content="Darmowe powtórki do matury 2027: znajdź błąd w dowodzie, zadanie dnia, szacowanie, ile rozwiązań, arkusze CKE i krzyżówki z lektur. Bez logowania."
     />
     <meta name="author" content="UMIE SIĘ" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -25,7 +25,7 @@
     <meta property="og:title" content="UMIE SIĘ – darmowe powtórki do matury 2027" />
     <meta
       property="og:description"
-      content="Ćwicz matematykę na maturę, rozwiązuj zadania i arkusze CKE oraz powtarzaj lektury przez krzyżówki i quizy. Bezpłatnie."
+      content="Codzienne gry maturalne z matematyki (znajdź błąd, zadanie dnia, szacowanie, ile rozwiązań), arkusze CKE oraz krzyżówki z lektur."
     />
     <meta property="og:url" content="https://umiesie.pl/" />
     <meta property="og:image" content="https://umiesie.pl/og.png" />
@@ -36,7 +36,7 @@
     <meta name="twitter:title" content="UMIE SIĘ – darmowe powtórki do matury 2027" />
     <meta
       name="twitter:description"
-      content="Ćwicz matematykę i zadania CKE, a polski powtarzaj przez krzyżówki z lektur i quizy. Bezpłatne przygotowanie do matury."
+      content="Codzienne wyzwania z matematyki i zadania CKE, a polski przez krzyżówki z lektur i quizy. Bezpłatnie."
     />
     <meta name="twitter:image" content="https://umiesie.pl/og.png" />
     <script type="application/ld+json">
@@ -45,8 +45,17 @@
         "@type": "WebApplication",
         "name": "UMIE SIĘ",
         "url": "https://umiesie.pl/",
-        "description": "Bezpłatna aplikacja do powtórek przed maturą: zadania i arkusze CKE z matematyki oraz gry i krzyżówki z języka polskiego.",
-        "featureList": ["Matematyka maturalna", "Zadania i arkusze CKE", "Krzyżówki z lektur", "Quizy z języka polskiego"],
+        "description": "Bezpłatna aplikacja do powtórek przed maturą: codzienne gry matematyczne na 30 dni (Znajdź błąd, Zadanie dnia, Szacowanie, Ile rozwiązań?), zadania i arkusze CKE oraz krzyżówki z lektur.",
+        "featureList": [
+          "Znajdź błąd w dowodzie matematycznym",
+          "Zadanie dnia z matematyki",
+          "Szacowanie bez kalkulatora",
+          "Ile rozwiązań ma równanie?",
+          "Matematyka na czas",
+          "Zadania i arkusze CKE",
+          "Krzyżówki z lektur",
+          "Quizy z języka polskiego"
+        ],
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web",
         "inLanguage": "pl",
@@ -57,12 +66,9 @@
         }
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/bungee-v17-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-mono-v17-latin_latin-ext-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-mono-v17-latin_latin-ext-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://vylogarnwfjresndekej.supabase.co" crossorigin />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -172,7 +178,7 @@
             Angielski - wkrótce :)
           </button>
           <div class="remaining-time">
-            Do matury: 
+            Czas do matury: --d --g --m --s
           </div>
         </div>
         <nav id="nav-polski">
@@ -184,8 +190,12 @@
           <button class="nav-tab" data-tab="ranking">Ranking</button>
         </nav>
         <nav id="nav-math" class="hidden">
+          <button class="nav-tab" data-tab="math-error">Znajdź błąd</button>
+          <button class="nav-tab" data-tab="math-daily">Zadanie dnia</button>
+          <button class="nav-tab" data-tab="math-estimate">Szacowanie</button>
+          <button class="nav-tab" data-tab="math-solutions">Ile rozwiązań?</button>
           <button class="nav-tab" data-tab="math">Na czas</button>
-          <button class="nav-tab" data-tab="exams">Zadania i arkusze CKE</button>
+          <button class="nav-tab" data-tab="exams">Arkusze CKE</button>
           <button class="nav-tab" data-tab="ranking">Ranking</button>
         </nav>
         
@@ -248,8 +258,11 @@
       <section id="view-wordle" class="tab-view hidden stack"></section>
       <section id="view-quote" class="tab-view hidden stack"></section>
       <section id="view-timeline" class="tab-view hidden stack"></section>
-      <section id="view-math" class="tab-view hidden stack">
-      </section>
+      <section id="view-math-error" class="tab-view hidden stack math-daily-host"></section>
+      <section id="view-math-daily" class="tab-view hidden stack math-daily-host"></section>
+      <section id="view-math-estimate" class="tab-view hidden stack math-daily-host"></section>
+      <section id="view-math-solutions" class="tab-view hidden stack math-daily-host"></section>
+      <section id="view-math" class="tab-view hidden stack"></section>
       <section id="view-exams" class="tab-view hidden stack"></section>
      
       <section id="view-ranking" class="tab-view hidden">
@@ -276,8 +289,12 @@
     <section class="wrap seo-intro" aria-labelledby="seo-intro-title">
       <div class="card">
         <h2 id="seo-intro-title">Darmowe powtórki do matury 2027</h2>
-        <p>UMIE SIĘ to zestaw krótkich ćwiczeń do matury z matematyki i języka polskiego. Rozwiązuj zadania, sprawdzaj arkusze CKE i powtarzaj lektury przez gry.</p>
+        <p>UMIE SIĘ to zestaw codziennych gier i ćwiczeń do matury z matematyki i języka polskiego. Codziennie czekają nowe wyzwania zaplanowane na 30 dni: wyszukiwanie błędów w dowodach, zadanie dnia z matematyki, szacowanie bez kalkulatora, liczba rozwiązań, arkusze CKE oraz krzyżówki z lektur.</p>
         <nav class="seo-topic-links" aria-label="Materiały do matury">
+          <a class="btn" href="/?subject=matematyka&amp;tab=math-error">Znajdź błąd w dowodzie</a>
+          <a class="btn" href="/?subject=matematyka&amp;tab=math-daily">Zadanie dnia</a>
+          <a class="btn" href="/?subject=matematyka&amp;tab=math-estimate">Szacowanie bez kalkulatora</a>
+          <a class="btn" href="/?subject=matematyka&amp;tab=math-solutions">Ile rozwiązań?</a>
           <a class="btn" href="/matura-matematyka/">Matematyka i arkusze CKE</a>
           <a class="btn" href="/matura-polski/">Język polski i lektury</a>
         </nav>

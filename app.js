@@ -204,13 +204,22 @@ const POLISH_TABS = new Set([
   "ranking",
   "admin",
 ]);
-const MATH_TABS = new Set(["math", "exams", "ranking", "admin"]);
+const MATH_TABS = new Set([
+  "math",
+  "math-error",
+  "math-daily",
+  "math-estimate",
+  "math-solutions",
+  "exams",
+  "ranking",
+  "admin",
+]);
 
 const TICKER = {
   polski:
     "KRZYŻÓWKI * WISIELEC * HASŁO DNIA * CYTATY * OŚ CZASU * POWTÓRKI * RANKING * ",
   matematyka:
-    "DODAWANIE * ODEJMOWANIE * MNOŻENIE * DZIELENIE * NA CZAS * TRZY ŻYCIA * CORAZ SZYBCIEJ * ",
+    "ZNAJDŹ BŁĄD * ZADANIE DNIA * SZACOWANIE * ILE ROZWIĄZAŃ? * NA CZAS * ARKUSZE CKE * ",
 };
 
 function syncTicker() {
@@ -275,8 +284,39 @@ function switchSubject(name) {
   const current = document.querySelector(".tab-view:not(.hidden)");
   const id = current?.id?.replace("view-", "") || "game";
   const allowed = subject === "matematyka" ? MATH_TABS : POLISH_TABS;
-  if (!allowed.has(id)) switchTab(subject === "matematyka" ? "math" : "game");
+  if (subject === "matematyka") {
+    ensureMathDailyModes();
+  }
+  if (!allowed.has(id)) switchTab(subject === "matematyka" ? "math-error" : "game");
   else switchTab(id);
+}
+
+let mathDailyController = null;
+let mathDailyLoading = null;
+async function ensureMathDailyModes() {
+  if (mathDailyController) {
+    return mathDailyController;
+  }
+  if (mathDailyLoading) return mathDailyLoading;
+  mathDailyLoading = import("./math-modes.js")
+    .then(async ({ initMathDailyModes }) => {
+      mathDailyController = await initMathDailyModes({
+        supabase,
+        esc,
+        toast: showToast,
+        onWin: awardModeWin,
+        isSolved: hasSolved,
+        isLoggedIn: () => !!currentUser,
+        today: warsawToday,
+      });
+      return mathDailyController;
+    })
+    .catch((err) => {
+      console.error("Błąd ładowania trybów matematycznych:", err);
+      mathDailyLoading = null;
+      return null;
+    });
+  return mathDailyLoading;
 }
 
 /* =====================================================================
@@ -331,6 +371,20 @@ async function awardModeWin(id, label, points = 100) {
           p_puzzle_id: String(id),
         });
         rpcErr = legacy.error;
+      }
+      if (rpcErr && pts !== 100) {
+        // Starszy schemat bazy może obsługiwać tylko stałe 100 pkt za zadanie
+        const legacy = await supabase.rpc("record_solve", {
+          p_puzzle_id: String(id),
+        });
+        if (!legacy.error) {
+          rpcErr = null;
+          forgetSolve(id, pts);
+          rememberSolve(id, 100);
+          if (winText) {
+            winText.innerHTML = `${esc(label || "Zadanie")} zaliczone. Dostajesz <b>+100 pkt</b>.`;
+          }
+        }
       }
       if (rpcErr) {
         console.error("Błąd zapisu wyniku:", rpcErr);
@@ -399,6 +453,7 @@ async function initApp() {
         updateAuthUI();
         ranking.render();
         loadPuzzle(currentPuzzleIndex);
+        mathDailyController?.refresh?.();
         bootModes();
       });
     } catch (err) {
@@ -432,6 +487,9 @@ async function initApp() {
   }
   const allowedTabs = subject === "matematyka" ? MATH_TABS : POLISH_TABS;
   if (allowedTabs.has(requestedTab)) switchTab(requestedTab);
+  if (subject === "matematyka" || (requestedTab && requestedTab.startsWith("math-"))) {
+    ensureMathDailyModes();
+  }
 }
 
 async function bootModes() {
