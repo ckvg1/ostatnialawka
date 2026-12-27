@@ -204,6 +204,7 @@ const POLISH_TABS = new Set([
   "wordle",
   "quote",
   "timeline",
+  "essay",
   "ranking",
   "admin",
 ]);
@@ -235,6 +236,7 @@ function switchTab(tabName) {
     if (on) btn.setAttribute("aria-current", "page");
     else btn.removeAttribute("aria-current");
   });
+  if (tabName === "essay") ensureEssayMode();
 }
 
 // Zapamiętuje miejsce w adresie, żeby odświeżenie nie cofało na start.
@@ -308,6 +310,38 @@ async function ensureMathDailyModes() {
       return null;
     });
   return mathDailyLoading;
+}
+
+let essayController = null;
+let essayLoading = null;
+async function ensureEssayMode() {
+  if (essayController) return essayController;
+  if (essayLoading) return essayLoading;
+  essayLoading = import("./essay.js")
+    .then(({ initEssay }) => {
+      essayController = initEssay({
+        getAccessToken: async () => {
+          if (!supabase) return null;
+          const {
+            data: { session },
+          } = await supabase.auth.getSession();
+          return session?.access_token || null;
+        },
+        esc,
+        toast: showToast,
+        onWin: awardModeWin,
+        onPractice: showToast,
+        isSolved: hasSolved,
+        today: warsawToday,
+      });
+      return essayController;
+    })
+    .catch((err) => {
+      console.error("Błąd ładowania trybu Akapit dnia:", err);
+      essayLoading = null;
+      return null;
+    });
+  return essayLoading;
 }
 
 /* =====================================================================
@@ -447,6 +481,7 @@ async function initApp() {
         ranking.render();
         loadPuzzle(currentPuzzleIndex);
         mathDailyController?.refresh?.();
+        essayController?.refresh?.();
         bootModes();
       });
     } catch (err) {

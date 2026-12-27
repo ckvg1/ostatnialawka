@@ -1858,10 +1858,10 @@ h3 { font-size: 20px; }
   .subj { padding: 5px 7px; font-size: 18px; }
   .remaining-time { width: auto; font-size: 15px; white-space: nowrap; }
   header nav { min-height: 0; }
-  .tabbar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding-bottom: 8px; }
+  .tabbar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding-bottom: 8px; }
   #nav-math { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tabbar.hidden { display: none; }
-  .nav-tab { flex-direction: row; gap: 5px; min-height: 40px; padding: 4px 3px; font-size: 17px; line-height: .9; }
+  .nav-tab { flex-direction: column; gap: 3px; min-height: 50px; padding: 4px 3px; font-size: 15px; line-height: .9; }
   #nav-math .nav-tab { flex-direction: column; min-height: 50px; gap: 3px; font-size: 15px; }
   .puzzle-head h2, #puzzle-summary { display: none; }
   .puzzle-head { padding: 10px; }
@@ -1872,3 +1872,118 @@ h3 { font-size: 20px; }
 }
 @media (max-width: 400px) { .subj { font-size: 16px; } .remaining-time { font-size: 13px; margin-left: auto; } }
 .card.wl-wrap { margin-inline: auto; width: calc(100% - 6px); }
+
+/* ===== TRYB: AKAPIT DNIA (część wypracowania + ocena AI) ===== */
+.essay-badge-intro { background: var(--teal); color: #fff; }
+.essay-badge-arg { background: var(--red); color: #fff; }
+.essay-badge-end { background: var(--blue); color: #fff; }
+.essay-top { align-items: flex-start; }
+.essay-top-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.essay-chip { color: var(--ink); border-color: var(--ink); background: var(--mus); }
+.essay-topic { margin: 10px 0 14px; font-size: clamp(14px, 2.2vw, 16px); line-height: 1.5; }
+.essay-reqs ul { display: grid; gap: 7px; margin: 6px 0 0; }
+.essay-reqs li { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; line-height: 1.45; }
+.essay-req-box { width: 12px; height: 12px; margin-top: 4px; flex: 0 0 auto; border: 2px solid var(--ink); background: var(--mus); }
+.essay-tip-row { margin-top: 14px; display: grid; gap: 8px; justify-items: start; }
+.essay-small-btn { min-height: 36px; font-size: 18px; padding: 5px 12px; }
+.essay-tip-box { margin: 0; }
+.essay-editor-head { margin-bottom: 10px; align-items: center; }
+.essay-word-pill {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.essay-word-pill.ok { background: #b5e5c6; }
+.essay-word-pill.over { background: #ffb3a5; }
+.essay-textarea {
+  display: block;
+  width: 100%;
+  min-height: 168px;
+  resize: vertical;
+  padding: 12px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 14px/1.6 "Space Mono", monospace;
+}
+.essay-textarea:focus { outline: 3px solid var(--blue); outline-offset: 2px; }
+.essay-textarea:disabled { opacity: 0.65; }
+.essay-privacy { margin: 8px 0 0; font-size: 11px; opacity: 0.68; }
+.essay-error { margin-top: 10px; }
+.essay-actions { margin-top: 14px; justify-content: flex-start; }
+.essay-loading { margin: 12px 0 0; }
+.essay-result-head { align-items: center; margin-bottom: 10px; }
+.essay-verdict {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 3px 10px;
+  border: 3px solid var(--ink);
+  font: 400 22px Jersey, monospace;
+}
+.essay-verdict.ok { background: #b5e5c6; color: #0c3d24; }
+.essay-verdict.warn { background: #ffb3a5; color: #691005; }
+.essay-score-box {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 6px 12px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  font-family: Jersey, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.essay-score-box b { font-size: 36px; line-height: 1; font-weight: 400; }
+.essay-score-box span { font-size: 20px; opacity: 0.7; }
+.essay-score-box.ok { background: #e1fbf1; }
+.essay-score-box.warn { background: #ffece8; }
+.essay-summary { margin: 0 0 14px; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.essay-crit-list { display: grid; gap: 8px; margin-bottom: 14px; }
+.essay-crit {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  font-size: 13px;
+}
+.essay-crit p { margin: 3px 0 0; opacity: 0.85; line-height: 1.45; }
+.essay-crit-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+}
+.essay-crit.met .essay-crit-mark { background: #b5e5c6; color: #0c3d24; }
+.essay-crit.miss .essay-crit-mark { background: #ffb3a5; color: #691005; }
+.essay-notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.essay-note { padding: 10px 12px; border: 2px solid var(--ink); font-size: 13px; line-height: 1.45; }
+.essay-note p { margin: 4px 0 0; }
+.essay-note.ok { background: #e1fbf1; }
+.essay-note.warn { background: #fff6d6; }
+.essay-improved { font-weight: 400; font-size: 13px; line-height: 1.5; }
+.essay-sample-text {
+  margin: 10px 0;
+  padding: 12px 14px;
+  background: #fff;
+  border-left: 6px solid var(--teal);
+  font-size: 14px;
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  .essay-top-side { width: 100%; align-items: stretch; }
+  .essay-chip { justify-content: center; }
+  .essay-notes-grid { grid-template-columns: 1fr; }
+  .essay-actions { justify-content: stretch; }
+  .essay-actions .btn { flex: 1 1 auto; }
+}

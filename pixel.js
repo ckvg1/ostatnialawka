@@ -10,6 +10,7 @@ const SPRITES = {
   wordle: [".........", "kkkkkkkkk", "kttkyykwk", "kttkyykwk", "kkkkkkkkk", "kwkkttkyk", "kwkkttkyk", "kkkkkkkkk", "........."],
   quote: [".kkkkkkk.", "kwwwwwwwk", "kwkwkwkwk", "kwwwwwwwk", ".kkkkkkk.", "...kk....", "..kk.....", ".k.......", "........."],
   timeline: ["kkkkkkk", "kyyyyyk", ".kyyyk.", "..kyk..", "...k...", "..k.k..", ".k.y.k.", "kyyyyyk", "kkkkkkk"],
+  essay: ["kkkkkkk..", "kwwwwwk..", "kwkkkwk.k", "kwwwwwkk.", "kwkkkkk..", "kwwwwwk..", "kwkkwkk..", "kwwwwwk..", "kkkkkkk.."],
   ranking: ["kkkkkkkkk", "kkyyyyykk", "k.kyyyk.k", ".kkyyykk.", "...kyk...", "....k....", "...kkk...", "..kyyyk..", "..kkkkk.."],
   "math-error": [".kkkk....", "kwwwwk...", "kwrwrk...", "kwwrwk...", "kwrwrk...", ".kkkkk...", ".....kk..", "......kk.", ".......kk"],
   "math-daily": [".k.....k.", "kkkkkkkkk", "krrrrrrrk", "kkkkkkkkk", "kwwwwwtwk", "kwwwwtwwk", "kwtwtwwwk", "kwwtwwwwk", "kkkkkkkkk"],
