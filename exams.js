@@ -19,7 +19,7 @@ export async function initExams(c) {
   }
   const { data, error } = await supabase
     .from("cke_tasks")
-    .select("id,level,category,source,question,options,points,hint")
+    .select("id,level,category,source,question,options,points,hint,fields,tip")
     .order("sort");
   if (error) {
     tasks = [];
@@ -97,8 +97,8 @@ function paint() {
     (f) =>
       (f.onsubmit = (e) => {
         e.preventDefault();
-        const value = f.querySelector("input").value.trim();
-        if (value) send(f, value);
+        const values = [...f.querySelectorAll("input")].map((i) => i.value.trim());
+        if (values.every(Boolean)) send(f, values.join(";"));
       }),
   );
 }
@@ -114,11 +114,12 @@ function card(t) {
   else if (closed)
     answer = `<div class="actions" style="justify-content:flex-start;flex-wrap:wrap">${t.options.map((o, i) => `<button type="button" class="btn" data-id="${esc(t.id)}" data-answer="${"ABCD"[i]}">${"ABCD"[i]}. ${esc(o)}</button>`).join("")}</div>`;
   else
-    answer = `<form class="row" data-id="${esc(t.id)}"><input type="text" maxlength="40" aria-label="Twoja odpowiedź" placeholder="${esc(t.hint || "Odpowiedź")}"><button class="btn pri">Sprawdź</button></form>`;
+    answer = `<form class="row" data-id="${esc(t.id)}">${(t.fields || [t.hint || "Odpowiedź"]).map((f) => `<label>${esc(f)} <input type="text" maxlength="40" autocomplete="off" required></label>`).join("")}<button class="btn pri">Sprawdź</button></form>`;
   return `<div class="card">
     <span class="badge">${esc(t.category)}</span> <span class="chip">+${t.points} pkt</span>
     <p style="white-space:pre-line">${esc(t.question)}</p>
     ${answer}
+    ${t.tip ? `<details><summary>Podpowiedź</summary><p>${esc(t.tip)}</p></details>` : ""}
     <p class="muted">${esc(t.source)}</p>
   </div>`;
 }
