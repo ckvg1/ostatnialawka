@@ -35,6 +35,11 @@ export async function initExams(c) {
       .from("cke_attempts")
       .select("task_id,correct,tries");
     (res.data || []).forEach((a) => done.set(a.task_id, a));
+    const review = await supabase.rpc("cke_review");
+    (review.data || []).forEach((v) => {
+      const a = done.get(v.task_id);
+      if (a) Object.assign(a, { choice: v.choice, answer: v.answer });
+    });
   }
   paint();
 }
@@ -56,14 +61,18 @@ function paint() {
         <p class="muted">Otwórz arkusz w nowej karcie i sprawdź się na prawdziwym egzaminie.</p>
       </div>
       <div class="cke-papers-list">
-        ${ckePapers.map(({ year, basic, advanced }) => `
+        ${ckePapers
+          .map(
+            ({ year, basic, advanced }) => `
           <article class="cke-paper-year">
             <h3>Matematyka <span>${year}</span></h3>
             <div class="cke-paper-links">
               <a class="cke-paper-link" href="${basic}" target="_blank" rel="noopener noreferrer"><span>Poziom podstawowy</span><span class="cke-paper-arrow" aria-hidden="true">↗</span></a>
               <a class="cke-paper-link cke-paper-link-advanced" href="${advanced}" target="_blank" rel="noopener noreferrer"><span>Poziom rozszerzony</span><span class="cke-paper-arrow" aria-hidden="true">↗</span></a>
             </div>
-          </article>`).join("")}
+          </article>`,
+          )
+          .join("")}
       </div>
     </section>
     ${!ctx.supabase || ctx.taskLoadFailed ? '<div class="card muted">Zadania interaktywne są chwilowo niedostępne.</div>' : ""}
@@ -97,7 +106,9 @@ function paint() {
     (f) =>
       (f.onsubmit = (e) => {
         e.preventDefault();
-        const values = [...f.querySelectorAll("input")].map((i) => i.value.trim());
+        const values = [...f.querySelectorAll("input")].map((i) =>
+          i.value.trim(),
+        );
         if (values.every(Boolean)) send(f, values.join(";"));
       }),
   );
@@ -109,7 +120,22 @@ function card(t) {
   const closed = !!t.options;
   const locked = a && (a.correct || closed);
   let answer;
-  if (locked)
+  if (locked && closed && a.answer) {
+    const choice = a.choice || (a.correct ? a.answer : "");
+    answer = `<div class="actions" style="justify-content:flex-start;flex-wrap:wrap">${t.options
+      .map((o, i) => {
+        const letter = "abcd"[i];
+        const good = letter === a.answer;
+        const mine = letter === choice;
+        const note = [mine && "Twoja odpowiedź", good && "poprawna"]
+          .filter(Boolean)
+          .join(", ");
+        return `<button type="button" class="btn ${good ? "opt-ok" : mine ? "opt-bad" : ""}" disabled>${good ? "✓ " : mine ? "✗ " : ""}${letter.toUpperCase()}. ${esc(o)}${note ? ` (${note})` : ""}</button>`;
+      })
+      .join(
+        "",
+      )}</div><p class="lock-note">${a.correct ? "Zaliczone." : "Błędna odpowiedź. Próba wykorzystana."}</p>`;
+  } else if (locked)
     answer = `<p class="lock-note">${a.correct ? "Zaliczone." : "Błędna odpowiedź. Próba wykorzystana."}</p>`;
   else if (closed)
     answer = `<div class="actions" style="justify-content:flex-start;flex-wrap:wrap">${t.options.map((o, i) => `<button type="button" class="btn" data-id="${esc(t.id)}" data-answer="${"ABCD"[i]}">${"ABCD"[i]}. ${esc(o)}</button>`).join("")}</div>`;
@@ -134,10 +160,22 @@ async function send(el, answer) {
       p_task: id,
       p_answer: answer,
     });
+    const reveal =
+      !res.error && el.closest(".card").querySelector("[data-answer]")
+        ? (await supabase.rpc("cke_guest_answer", { p_task: id })).data
+        : null;
     buttons.forEach((b) => (b.disabled = false));
     if (res.error) {
       console.error(res.error);
       return toast("Nie udało się sprawdzić odpowiedzi. Spróbuj ponownie.");
+    }
+    if (reveal) {
+      done.set(id, {
+        correct: res.data,
+        choice: answer.toLowerCase(),
+        answer: reveal,
+      });
+      paint();
     }
     return toast(
       res.data
@@ -154,7 +192,14 @@ async function send(el, answer) {
     console.error(error);
     return toast("Nie zapisano odpowiedzi. Spróbuj ponownie.");
   }
-  done.set(id, { correct: data.correct });
+  done.set(id, {
+    correct: data.correct,
+    choice:
+      data.choice !== undefined
+        ? data.choice?.toLowerCase()
+        : answer.toLowerCase(),
+    answer: data.answer,
+  });
   if (!data.correct && el.tagName === "FORM") done.delete(id);
   toast(
     data.correct
