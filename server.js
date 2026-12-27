@@ -1,7 +1,12 @@
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { handleEssayQuota, handleGradeEssay } from "./essay-grader.js";
+import {
+  handleEssayQuota,
+  handleGradeEssay,
+  handleConceptQuota,
+  handleGradeConcept,
+} from "./essay-grader.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -47,6 +52,16 @@ app.get("/api/essay-quota", async (req, res) => {
 
 app.post("/api/grade-essay", async (req, res) => {
   const result = await handleGradeEssay(req, req.body);
+  res.status(result.status).json(result.body);
+});
+
+app.get("/api/concept-quota", async (req, res) => {
+  const result = await handleConceptQuota(req, req.query?.date);
+  res.status(result.status).json(result.body);
+});
+
+app.post("/api/grade-concept", async (req, res) => {
+  const result = await handleGradeConcept(req, req.body);
   res.status(result.status).json(result.body);
 });
 

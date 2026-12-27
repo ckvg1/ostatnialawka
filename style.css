@@ -1987,3 +1987,22 @@ h3 { font-size: 20px; }
   .essay-actions { justify-content: stretch; }
   .essay-actions .btn { flex: 1 1 auto; }
 }
+
+/* ===== TRYB: WYJAŚNIJ (pojęcie dnia + ocena AI) ===== */
+.concept-badge-motive { background: var(--teal); color: #fff; }
+.concept-badge-hero { background: var(--red); color: #fff; }
+.concept-badge-epoch { background: var(--blue); color: #fff; }
+.concept-badge-term { background: var(--ink); color: var(--mus); }
+.concept-term {
+  margin: 8px 0 14px;
+  padding: 14px 16px;
+  background: #fff3c4;
+  border-left: 6px solid var(--teal);
+  font-family: Jersey, monospace;
+  font-weight: 400;
+  font-size: clamp(24px, 5vw, 36px);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+.concept-textarea { min-height: 132px; }
+

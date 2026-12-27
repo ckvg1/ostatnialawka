@@ -6,7 +6,7 @@
     <title>UMIE SIĘ – powtórki do matury 2027 | Polski i matematyka</title>
     <meta
       name="description"
-      content="Darmowe powtórki do matury 2027: Akapit dnia z oceną AI, krzyżówki z lektur, arkusze CKE oraz codzienne gry z matematyki. Ucz się za darmo."
+      content="Darmowe powtórki do matury 2027: Akapit dnia i Wyjaśnij pojęcie z oceną AI, krzyżówki z lektur, arkusze CKE i gry z matematyki."
     />
     <meta name="author" content="UMIE SIĘ" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -25,7 +25,7 @@
     <meta property="og:title" content="UMIE SIĘ – powtórki do matury 2027 | Polski i matematyka" />
     <meta
       property="og:description"
-      content="Codziennie nowe zadania z matematyki, arkusze CKE, krzyżówki z lektur oraz Akapit dnia (wstęp, argument, zakończenie) z oceną AI."
+      content="Codziennie nowe zadania z matematyki, arkusze CKE, krzyżówki z lektur, Akapit dnia oraz Wyjaśnij pojęcie z oceną AI."
     />
     <meta property="og:url" content="https://umiesie.pl/" />
     <meta property="og:image" content="https://umiesie.pl/og.png" />
@@ -36,7 +36,7 @@
     <meta name="twitter:title" content="UMIE SIĘ – powtórki do matury 2027 | Polski i matematyka" />
     <meta
       name="twitter:description"
-      content="Ćwicz wypracowanie w trybie Akapit dnia z oceną AI, powtarzaj lektury przez gry i rozwiązuj codzienne wyzwania z matematyki."
+      content="Ćwicz wypracowanie (Akapit dnia) i definicje lektur (Wyjaśnij) z oceną AI, krzyżówki oraz codzienne gry z matematyki."
     />
     <meta name="twitter:image" content="https://umiesie.pl/og.png" />
     <script type="application/ld+json">
@@ -45,7 +45,7 @@
         "@type": "WebApplication",
         "name": "UMIE SIĘ",
         "url": "https://umiesie.pl/",
-        "description": "Bezpłatna aplikacja do powtórek przed maturą: codzienne gry matematyczne na 30 dni (Znajdź błąd, Zadanie dnia, Szacowanie, Ile rozwiązań?), zadania i arkusze CKE oraz krzyżówki z lektur.",
+        "description": "Bezpłatna aplikacja do powtórek przed maturą 2027: codzienne gry matematyczne, arkusze CKE, krzyżówki z lektur, Akapit dnia oraz Wyjaśnij pojęcie z oceną AI.",
         "featureList": [
           "Znajdź błąd w dowodzie matematycznym",
           "Zadanie dnia z matematyki",
@@ -55,6 +55,7 @@
           "Zadania i arkusze CKE",
           "Krzyżówki z lektur",
           "Akapit dnia z oceną AI",
+          "Wyjaśnij pojęcie maturalne z oceną AI",
           "Quizy z języka polskiego"
         ],
         "applicationCategory": "EducationalApplication",
@@ -187,6 +188,7 @@
           <button class="nav-tab" data-tab="quote" data-sprite="quote">Kto to powiedział?</button>
           <button class="nav-tab" data-tab="timeline" data-sprite="timeline">Oś czasu</button>
           <button class="nav-tab" data-tab="essay" data-sprite="essay">Akapit dnia</button>
+          <button class="nav-tab" data-tab="concept" data-sprite="concept">Wyjaśnij</button>
           <button class="nav-tab" data-tab="ranking" data-sprite="ranking">Ranking</button>
         </nav>
         <nav id="nav-math" class="tabbar hidden" aria-label="Gry z matematyki">
@@ -251,6 +253,7 @@
       <section id="view-quote" class="tab-view hidden stack"></section>
       <section id="view-timeline" class="tab-view hidden stack"></section>
       <section id="view-essay" class="tab-view hidden stack"></section>
+      <section id="view-concept" class="tab-view hidden stack"></section>
       <section id="view-math-error" class="tab-view hidden stack math-daily-host"></section>
       <section id="view-math-daily" class="tab-view hidden stack math-daily-host"></section>
       <section id="view-math-estimate" class="tab-view hidden stack math-daily-host"></section>
@@ -282,13 +285,14 @@
     <section class="wrap seo-intro" aria-labelledby="seo-intro-title">
       <div class="card">
         <h2 id="seo-intro-title">Darmowe powtórki do matury 2027</h2>
-        <p>UMIE SIĘ to zestaw codziennych gier i ćwiczeń do matury z matematyki i języka polskiego. Codziennie czekają nowe wyzwania zaplanowane na 30 dni: wyszukiwanie błędów w dowodach, zadanie dnia z matematyki, szacowanie bez kalkulatora, liczba rozwiązań, arkusze CKE, krzyżówki z lektur oraz Akapit dnia (wstęp, argument, zakończenie) z oceną AI.</p>
+        <p>UMIE SIĘ to zestaw codziennych gier i ćwiczeń do matury z matematyki i języka polskiego. Codziennie czekają nowe wyzwania zaplanowane na ponad 30 dni: wyszukiwanie błędów w dowodach, zadanie dnia z matematyki, szacowanie bez kalkulatora, liczba rozwiązań, arkusze CKE, krzyżówki z lektur, Akapit dnia oraz Wyjaśnij pojęcie (np. motyw vanitas, prometeizm, sarmatyzm) z oceną AI.</p>
         <nav class="seo-topic-links" aria-label="Materiały do matury">
           <a class="btn" href="/?subject=matematyka&amp;tab=math-error">Znajdź błąd w dowodzie</a>
           <a class="btn" href="/?subject=matematyka&amp;tab=math-daily">Zadanie dnia</a>
           <a class="btn" href="/?subject=matematyka&amp;tab=math-estimate">Szacowanie bez kalkulatora</a>
           <a class="btn" href="/?subject=matematyka&amp;tab=math-solutions">Ile rozwiązań?</a>
           <a class="btn" href="/matura-polski/akapit-dnia/">Akapit dnia (AI)</a>
+          <a class="btn" href="/matura-polski/wyjasnij/">Wyjaśnij pojęcie (AI)</a>
           <a class="btn" href="/matura-matematyka/">Matematyka i arkusze CKE</a>
           <a class="btn" href="/matura-polski/">Język polski i lektury</a>
         </nav>

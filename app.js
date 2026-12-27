@@ -205,6 +205,7 @@ const POLISH_TABS = new Set([
   "quote",
   "timeline",
   "essay",
+  "concept",
   "ranking",
   "admin",
 ]);
@@ -237,6 +238,7 @@ function switchTab(tabName) {
     else btn.removeAttribute("aria-current");
   });
   if (tabName === "essay") ensureEssayMode();
+  if (tabName === "concept") ensureConceptMode();
 }
 
 // Zapamiętuje miejsce w adresie, żeby odświeżenie nie cofało na start.
@@ -342,6 +344,38 @@ async function ensureEssayMode() {
       return null;
     });
   return essayLoading;
+}
+
+let conceptController = null;
+let conceptLoading = null;
+async function ensureConceptMode() {
+  if (conceptController) return conceptController;
+  if (conceptLoading) return conceptLoading;
+  conceptLoading = import("./concept.js")
+    .then(({ initConcept }) => {
+      conceptController = initConcept({
+        getAccessToken: async () => {
+          if (!supabase) return null;
+          const {
+            data: { session },
+          } = await supabase.auth.getSession();
+          return session?.access_token || null;
+        },
+        esc,
+        toast: showToast,
+        onWin: awardModeWin,
+        onPractice: showToast,
+        isSolved: hasSolved,
+        today: warsawToday,
+      });
+      return conceptController;
+    })
+    .catch((err) => {
+      console.error("Błąd ładowania trybu Wyjaśnij:", err);
+      conceptLoading = null;
+      return null;
+    });
+  return conceptLoading;
 }
 
 /* =====================================================================
@@ -482,6 +516,7 @@ async function initApp() {
         loadPuzzle(currentPuzzleIndex);
         mathDailyController?.refresh?.();
         essayController?.refresh?.();
+        conceptController?.refresh?.();
         bootModes();
       });
     } catch (err) {
