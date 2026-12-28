@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://umiesie.pl/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://umiesie.pl/matura-matematyka/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://umiesie.pl/matura-polski/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://umiesie.pl/matura-polski/akapit-dnia/</loc>
@@ -23,6 +23,18 @@
   <url>
     <loc>https://umiesie.pl/matura-polski/wyjasnij/</loc>
     <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://umiesie.pl/matura-angielski/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://umiesie.pl/egzamin-osmoklasisty/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://umiesie.pl/zbiory-zadan-cke/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://umiesie.pl/lektury/lalka/</loc>

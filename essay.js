@@ -1,4 +1,4 @@
-// essay.js – Codzienny tryb „Akapit dnia” (wstęp / argument / zakończenie) oceniany przez Gemini na serwerze.
+// essay.js – Codzienny tryb „Akapit dnia” (wstęp / argument / zakończenie).
 import { ESSAY_PROMPTS } from "./essay-data.js";
 
 function countWords(text) {
@@ -43,7 +43,7 @@ function statusNote(locked, practice) {
     return `<p class="lock-note">Zaliczone na tym koncie. Możesz nadal sprawdzić wzór albo podejrzeć swoją ocenę.</p>`;
   }
   if (practice) {
-    return `<p class="lock-note">Archiwum. Możesz poćwiczyć i dostać ocenę AI, ale punkty do rankingu liczą się tylko w dniu publikacji.</p>`;
+    return `<p class="lock-note">Archiwum. Możesz poćwiczyć i sprawdzić pracę, ale punkty do rankingu liczą się tylko w dniu publikacji.</p>`;
   }
   return "";
 }
@@ -115,10 +115,10 @@ export function initEssay({
     if (!chip) return;
     if (!quotaState.aiConfigured) {
       chip.textContent = "Tryb wzoru";
-      chip.title = "Ocena AI chwilowo niedostępna — dostępna checklista i wzór";
+      chip.title = "Automatyczne sprawdzanie chwilowo niedostępne — dostępna checklista i wzór";
     } else {
-      chip.textContent = `Oceny AI: ${quotaState.attemptsLeft}/${quotaState.maxPerTask}`;
-      chip.title = `Pozostało dziś łącznie ocen AI: ${quotaState.dailyLeft}`;
+      chip.textContent = `Sprawdzenia: ${quotaState.attemptsLeft}/${quotaState.maxPerTask}`;
+      chip.title = `Pozostało dziś łącznie sprawdzeń: ${quotaState.dailyLeft}`;
     }
   }
 
@@ -153,7 +153,7 @@ export function initEssay({
       <div class="card essay-result-card">
         <div class="row essay-result-head">
           <div>
-            <div class="mm-kicker">Ocena egzaminatora AI</div>
+            <div class="mm-kicker">Ocena pracy</div>
             <div class="essay-verdict ${verdictCls}">${verdictText}</div>
           </div>
           <div class="essay-score-box ${verdictCls}">
@@ -230,7 +230,7 @@ export function initEssay({
           }
           <div class="chip essay-chip" id="essay-quota-chip">${
             quotaState.aiConfigured
-              ? `Oceny AI: ${quotaState.attemptsLeft}/${quotaState.maxPerTask}`
+              ? `Sprawdzenia: ${quotaState.attemptsLeft}/${quotaState.maxPerTask}`
               : "Tryb wzoru"
           }</div>
         </div>
@@ -264,10 +264,10 @@ export function initEssay({
           placeholder="Napisz tutaj ${esc(row.part)} na podany temat…"
           ${grading ? "disabled" : ""}
         >${esc(draft)}</textarea>
-        <p class="essay-privacy">Nie wpisuj danych osobowych. Tekst jest oceniany wyłącznie jednorazowo (bez zapisywania w historii AI).</p>
+        <p class="essay-privacy">Nie wpisuj danych osobowych. Tekst jest sprawdzany jednorazowo i nie zapisuje się na serwerze.</p>
         ${errorMsg ? `<div class="mm-explain warn essay-error" role="alert">${esc(errorMsg)}</div>` : ""}
         <div class="actions essay-actions">
-          <button id="essay-grade-btn" type="button" class="btn pri" ${grading ? "disabled" : ""}>${grading ? "Oceniam…" : "Oceń z AI"}</button>
+          <button id="essay-grade-btn" type="button" class="btn pri" ${grading ? "disabled" : ""}>${grading ? "Sprawdzam…" : "Sprawdź pracę"}</button>
           <button id="essay-sample-btn" type="button" class="btn alt">${showSample ? "Ukryj wzór" : "Pokaż wzór"}</button>
           <button id="essay-clear-btn" type="button" class="btn" ${grading ? "disabled" : ""}>Wyczyść</button>
         </div>
@@ -345,7 +345,7 @@ export function initEssay({
       const text = (host.querySelector("#essay-input")?.value || "").trim();
       const wc = countWords(text);
       if (text.length < 40 || wc < 15) {
-        errorMsg = "Napisz co najmniej 15 słów (40 znaków), żeby AI mogło rzetelnie ocenić tekst.";
+        errorMsg = "Napisz co najmniej 15 słów (40 znaków), żeby można było rzetelnie ocenić tekst.";
         render();
         return;
       }

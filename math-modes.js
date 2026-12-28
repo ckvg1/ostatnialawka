@@ -53,9 +53,7 @@ function normalizeAnswer(str) {
     .replace(/zł|°/g, "");
 }
 
-/* =====================================================================
-   WSPÓLNE ELEMENTY UI (stałe wysokości = brak przeskakiwania układu)
-===================================================================== */
+/* WSPÓLNE ELEMENTY UI (stałe wysokości = brak przeskakiwania układu) */
 function datesOf(list) {
   return [...new Set(list.map((r) => r.publish_date))];
 }
@@ -116,9 +114,7 @@ function renderEmptyCard(host, title, loadError) {
     </div>`;
 }
 
-/* =====================================================================
-   TRYB 1: ZNAJDŹ BŁĄD W DOWODZIE / KROKU (math_error)
-===================================================================== */
+/* TRYB 1: ZNAJDŹ BŁĄD W DOWODZIE / KROKU (math_error) */
 function mountErrorHunt(list, ctx) {
   const { esc, toast, onWin, isSolved, today, loadError } = ctx;
   const host = document.getElementById("view-math-error");
@@ -278,9 +274,7 @@ function mountErrorHunt(list, ctx) {
   return { refresh: draw };
 }
 
-/* =====================================================================
-   TRYB 2: ZADANIE DNIA – MIX ABCD i otwarte (math_daily)
-===================================================================== */
+/* TRYB 2: ZADANIE DNIA – MIX ABCD i otwarte (math_daily) */
 function mountDailyTask(list, ctx) {
   const { esc, toast, onWin, isSolved, today, loadError } = ctx;
   const host = document.getElementById("view-math-daily");
@@ -521,9 +515,7 @@ function mountDailyTask(list, ctx) {
   return { refresh: draw };
 }
 
-/* =====================================================================
-   TRYB 3: SZACOWANIE BEZ KALKULATORA (math_estimate)
-===================================================================== */
+/* TRYB 3: SZACOWANIE BEZ KALKULATORA (math_estimate) */
 function mountEstimate(list, ctx) {
   const { esc, toast, onWin, isSolved, today, loadError } = ctx;
   const host = document.getElementById("view-math-estimate");
@@ -788,9 +780,7 @@ function mountEstimate(list, ctx) {
   return { refresh: draw };
 }
 
-/* =====================================================================
-   TRYB 4: ILE ROZWIĄZAŃ? (math_solutions)
-===================================================================== */
+/* TRYB 4: ILE ROZWIĄZAŃ? (math_solutions) */
 const SOL_CHOICES = [
   { key: "0", big: "0", label: "brak rozwiązań", shortcut: "1" },
   { key: "1", big: "1", label: "jedno rozwiązanie", shortcut: "2" },
@@ -963,9 +953,7 @@ function mountSolutions(list, ctx) {
   return { refresh: draw };
 }
 
-/* =====================================================================
-   PUNKT WEJŚCIA – ładowanie z tabeli Supabase daily_modes
-===================================================================== */
+/* PUNKT WEJŚCIA – ładowanie z tabeli Supabase daily_modes */
 let mounted = [];
 
 export async function initMathDailyModes(ctx) {

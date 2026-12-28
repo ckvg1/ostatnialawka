@@ -1,24 +1,29 @@
 # UMIE SIĘ
 
-Instrukcja dodawania i edytowania treści jest w [CONTENT_GUIDE.md](CONTENT_GUIDE.md).
+Darmowe powtórki do matury 2027 i egzaminu ósmoklasisty (język polski, matematyka, język angielski).
 
 ## Gdzie jest kod
 
-- `index.html` — szkielet strony: nagłówek, nawigacja, widoki i formularze.
-- `style.css` — wygląd całej strony, w tym responsywny układ arkuszy CKE.
-- `app.js` — start aplikacji i połączenie głównych elementów: konta, krzyżówki, rankingu i nawigacji.
-- `modes.js` — polskie tryby gry: wisielec, hasło dnia, cytaty i oś czasu.
-- `math.js` — matematyka na czas.
+- `index.html` — szkielet strony: przełącznik Matura / Egzamin ósmoklasisty, nawigacja, widoki i formularze.
+- `style.css` — wygląd całej strony i responsywny układ.
+- `app.js` — start aplikacji, routing, konto, krzyżówka, ranking i ładowanie trybów.
+- `modes.js` — polskie tryby gry (matura): wisielec, hasło dnia, cytaty i oś czasu.
+- `essay.js`, `essay-data.js` — Akapit dnia (matura z polskiego).
+- `concept.js`, `concept-data.js` — Wyjaśnij pojęcie (matura z polskiego).
+- `math.js`, `math-modes.js`, `math-data.js` — tryby z matematyki (matura).
+- `english-modes.js`, `english-data.js` — 5 codziennych trybów z języka angielskiego (Matura B1/B1+ i E8 A2/A2+).
+- `e8-modes.js`, `e8-data.js` — tryby dla egzaminu ósmoklasisty (polski, matematyka, terminy i wzory CKE 2027).
 - `ranking.js` — pobieranie, filtrowanie i wyświetlanie rankingu.
-- `exams.js` — pobieranie zadań maturalnych, filtrowanie i sprawdzanie odpowiedzi.
-- `arkusze/cke.js` — lista oficjalnych linków do arkuszy PDF. Tu dodawaj kolejne lata.
-- `countdown.js` — licznik do matury.
-- `pixel.js` — pikselowe ikonki, maskotka i konfetti (rysunki to siatki znaków, łatwo je edytować).
+- `exams.js` — pobieranie zadań maturalnych i sprawdzanie odpowiedzi.
+- `arkusze/cke.js` — lista oficjalnych linków do arkuszy PDF.
+- `countdown.js` — licznik do matury i egzaminu ósmoklasisty.
+- `pixel.js` — ikonki pikselowe, maskotka i konfetti.
 - `admin.js` — narzędzia administratora.
-- `build.mjs` — budowanie plików do podglądu i publikacji.
+- `essay-grader.js`, `api/` — serwerowe sprawdzanie wypowiedzi pisemnych (Akapit, Wyjaśnij, E-mail).
+- `build.mjs` — budowanie plików do `dist/` i `public/`.
 
 ## Pliki generowane
 
-`dist/app.js` jest zbudowanym bundłem JavaScript. Przeglądarka ładuje go z `index.html`, ale nie należy edytować go ręcznie — po buildzie zmiany zostałyby nadpisane. Edytuj pliki źródłowe wymienione wyżej.
+`dist/app.js` jest zbudowanym bundlem JavaScript. Nie edytuj go ręcznie — po buildzie zmiany zostaną nadpisane.
 
-Uruchom `npm run build`, aby odświeżyć `dist/` oraz przygotować kompletną stronę w `public/`. Katalog `public/` jest gotowy do wdrożenia.
+Uruchom `npm run build`, aby odświeżyć `dist/` oraz przygotować kompletną stronę w `public/`.

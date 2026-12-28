@@ -1,7 +1,7 @@
 {
   "name": "UMIE SIĘ",
   "short_name": "umiesie",
-  "description": "Luźne powtórki do szkoły: język polski i matematyka na czas, z rankingiem.",
+  "description": "Darmowe powtórki do matury 2027 i egzaminu ósmoklasisty: polski, matematyka i angielski z rankingiem.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,4 +1,4 @@
-// concept.js – Codzienny tryb „Wyjaśnij” (pojęcia, motywy, bohaterowie i epoki na maturę) oceniany przez Gemini na serwerze.
+// concept.js – Codzienny tryb „Wyjaśnij” (pojęcia, motywy, bohaterowie i epoki na maturę).
 import { CONCEPT_PROMPTS } from "./concept-data.js";
 
 const MIN_TARGET_WORDS = 25;
@@ -46,7 +46,7 @@ function statusNote(locked, practice) {
     return `<p class="lock-note">Zaliczone na tym koncie. Możesz nadal sprawdzić wzór albo podejrzeć swoją ocenę.</p>`;
   }
   if (practice) {
-    return `<p class="lock-note">Archiwum. Możesz poćwiczyć i dostać ocenę AI, ale punkty do rankingu liczą się tylko w dniu publikacji.</p>`;
+    return `<p class="lock-note">Archiwum. Możesz poćwiczyć i sprawdzić odpowiedź, ale punkty do rankingu liczą się tylko w dniu publikacji.</p>`;
   }
   return "";
 }
@@ -125,10 +125,10 @@ export function initConcept({
     if (!chip) return;
     if (!quotaState.aiConfigured) {
       chip.textContent = "Tryb wzoru";
-      chip.title = "Ocena AI chwilowo niedostępna — dostępna checklista i wzór";
+      chip.title = "Automatyczne sprawdzanie chwilowo niedostępne — dostępna checklista i wzór";
     } else {
-      chip.textContent = `Oceny AI: ${quotaState.attemptsLeft}/${quotaState.maxPerTask}`;
-      chip.title = `Pozostało dziś łącznie ocen AI (Akapit + Wyjaśnij): ${quotaState.dailyLeft}/${quotaState.maxPerDay}`;
+      chip.textContent = `Sprawdzenia: ${quotaState.attemptsLeft}/${quotaState.maxPerTask}`;
+      chip.title = `Pozostało dziś łącznie sprawdzeń (zadania pisemne): ${quotaState.dailyLeft}/${quotaState.maxPerDay}`;
     }
   }
 
@@ -163,7 +163,7 @@ export function initConcept({
       <div class="card essay-result-card">
         <div class="row essay-result-head">
           <div>
-            <div class="mm-kicker">Ocena egzaminatora AI</div>
+            <div class="mm-kicker">Ocena odpowiedzi</div>
             <div class="essay-verdict ${verdictCls}">${verdictText}</div>
           </div>
           <div class="essay-score-box ${verdictCls}">
@@ -240,7 +240,7 @@ export function initConcept({
           }
           <div class="chip essay-chip" id="concept-quota-chip">${
             quotaState.aiConfigured
-              ? `Oceny AI: ${quotaState.attemptsLeft}/${quotaState.maxPerTask}`
+              ? `Sprawdzenia: ${quotaState.attemptsLeft}/${quotaState.maxPerTask}`
               : "Tryb wzoru"
           }</div>
         </div>
@@ -274,10 +274,10 @@ export function initConcept({
           placeholder="Wyjaśnij własnymi słowami, co oznacza „${esc(row.term)}” i podaj krótki przykład…"
           ${grading ? "disabled" : ""}
         >${esc(draft)}</textarea>
-        <p class="essay-privacy">Nie wpisuj danych osobowych. Limit ocen AI jest wspólny dla trybów Akapit dnia i Wyjaśnij (${quotaState.maxPerDay} dziennie).</p>
+        <p class="essay-privacy">Nie wpisuj danych osobowych. Limit automatycznych sprawdzeń jest wspólny dla zadań pisemnych (${quotaState.maxPerDay} dziennie).</p>
         ${errorMsg ? `<div class="mm-explain warn essay-error" role="alert">${esc(errorMsg)}</div>` : ""}
         <div class="actions essay-actions">
-          <button id="concept-grade-btn" type="button" class="btn pri" ${grading ? "disabled" : ""}>${grading ? "Sprawdzam…" : "Sprawdź z AI"}</button>
+          <button id="concept-grade-btn" type="button" class="btn pri" ${grading ? "disabled" : ""}>${grading ? "Sprawdzam…" : "Sprawdź odpowiedź"}</button>
           <button id="concept-sample-btn" type="button" class="btn alt">${showSample ? "Ukryj wzór" : "Pokaż wzór"}</button>
           <button id="concept-clear-btn" type="button" class="btn" ${grading ? "disabled" : ""}>Wyczyść</button>
         </div>
@@ -354,7 +354,7 @@ export function initConcept({
       const text = (host.querySelector("#concept-input")?.value || "").trim();
       const wc = countWords(text);
       if (text.length < MIN_SUBMIT_CHARS || wc < MIN_SUBMIT_WORDS) {
-        errorMsg = `Napisz co najmniej ${MIN_SUBMIT_WORDS} słów (${MIN_SUBMIT_CHARS} znaków), żeby AI mogło ocenić wyjaśnienie.`;
+        errorMsg = `Napisz co najmniej ${MIN_SUBMIT_WORDS} słów (${MIN_SUBMIT_CHARS} znaków), żeby można było ocenić wyjaśnienie.`;
         render();
         return;
       }

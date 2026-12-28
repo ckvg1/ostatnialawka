@@ -91,7 +91,7 @@ function statusNote(locked, practice) {
   return "";
 }
 
-/* ===== 1. WISIELEC NA SZKOLNEJ TABLICY ===== */
+/* 1. WISIELEC NA SZKOLNEJ TABLICY */
 function renderHangman(list, ctx) {
   const { toast, esc, onWin, onPractice, isSolved, today } = ctx;
   const host = document.getElementById("view-hangman");
@@ -137,16 +137,16 @@ function renderHangman(list, ctx) {
         .join(" ");
 
       host.innerHTML = `
-        <div class="card row">
+        <div class="card row essay-top">
           <div>
             <span class="badge">${esc(category || "Wisielec")}</span>
             <h2>Wisielec lektur</h2>
             <p class="muted">${esc(clue)}</p>
             ${statusNote(false, practice)}
           </div>
-          <div>
+          <div class="essay-top-side">
             ${dateBar(list, row.publish_date, today(), "hangman-date")}
-            <div class="chip">Błędy: ${wrong}/${maxWrong}</div>
+            <div class="chip essay-chip">Błędy: ${wrong}/${maxWrong}</div>
           </div>
         </div>
         <div class="chalkboard">
@@ -214,7 +214,7 @@ function usedLetters(guesses, target) {
   return POLISH_ALPHA.map((l) => `<span class="${best[l] || ""}">${l}</span>`).join("");
 }
 
-/* ===== 2. HASŁO DNIA (WORDLE) ===== */
+/* 2. HASŁO DNIA (WORDLE) */
 function renderWordle(list, ctx) {
   const { toast, esc, onWin, onPractice, isSolved, today } = ctx;
   const host = document.getElementById("view-wordle");
@@ -314,7 +314,7 @@ function renderWordle(list, ctx) {
   draw();
 }
 
-/* ===== 3. KTO TO POWIEDZIAŁ? ===== */
+/* 3. KTO TO POWIEDZIAŁ? */
 function renderQuote(list, ctx) {
   const { toast, esc, onWin, onPractice, isSolved, today } = ctx;
   const host = document.getElementById("view-quote");
@@ -396,7 +396,7 @@ function renderQuote(list, ctx) {
   draw();
 }
 
-/* ===== 4. OŚ CZASU ===== */
+/* 4. OŚ CZASU */
 function renderTimeline(list, ctx) {
   const { toast, esc, onWin, onPractice, isSolved, today } = ctx;
   const host = document.getElementById("view-timeline");

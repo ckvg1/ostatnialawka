@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UMIE SIĘ – powtórki do matury 2027 | Polski i matematyka</title>
+    <title>UMIE SIĘ – Matura 2027 i Egzamin ósmoklasisty | Polski, Matematyka, Angielski</title>
     <meta
       name="description"
-      content="Darmowe powtórki do matury 2027: Akapit dnia i Wyjaśnij pojęcie z oceną AI, krzyżówki z lektur, arkusze CKE i gry z matematyki."
+      content="Darmowe powtórki do matury 2027 i egzaminu ósmoklasisty: polski, matematyka i angielski. Codzienne zadania, arkusze CKE, słówko dnia i sprawdzanie prac."
     />
     <meta name="author" content="UMIE SIĘ" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -22,21 +22,21 @@
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UMIE SIĘ" />
-    <meta property="og:title" content="UMIE SIĘ – powtórki do matury 2027 | Polski i matematyka" />
+    <meta property="og:title" content="UMIE SIĘ – Matura 2027 i Egzamin ósmoklasisty" />
     <meta
       property="og:description"
-      content="Codziennie nowe zadania z matematyki, arkusze CKE, krzyżówki z lektur, Akapit dnia oraz Wyjaśnij pojęcie z oceną AI."
+      content="Codzienne zadania z języka polskiego, matematyki i angielskiego na maturę 2027 oraz egzamin ósmoklasisty CKE."
     />
     <meta property="og:url" content="https://umiesie.pl/" />
     <meta property="og:image" content="https://umiesie.pl/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="UMIE SIĘ – gry i powtórki do matury" />
+    <meta property="og:image:alt" content="UMIE SIĘ – powtórki do matury i egzaminu ósmoklasisty" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="UMIE SIĘ – powtórki do matury 2027 | Polski i matematyka" />
+    <meta name="twitter:title" content="UMIE SIĘ – Matura 2027 i Egzamin ósmoklasisty" />
     <meta
       name="twitter:description"
-      content="Ćwicz wypracowanie (Akapit dnia) i definicje lektur (Wyjaśnij) z oceną AI, krzyżówki oraz codzienne gry z matematyki."
+      content="Ćwicz polski, matematykę i angielski do matury oraz egzaminu ósmoklasisty: krzyżówki, tłumaczenia, przyimki, czasy i e-mail dnia."
     />
     <meta name="twitter:image" content="https://umiesie.pl/og.png" />
     <script type="application/ld+json">
@@ -45,18 +45,14 @@
         "@type": "WebApplication",
         "name": "UMIE SIĘ",
         "url": "https://umiesie.pl/",
-        "description": "Bezpłatna aplikacja do powtórek przed maturą 2027: codzienne gry matematyczne, arkusze CKE, krzyżówki z lektur, Akapit dnia oraz Wyjaśnij pojęcie z oceną AI.",
+        "description": "Bezpłatna strona do codziennych powtórek przed maturą 2027 i egzaminem ósmoklasisty z języka polskiego, matematyki i języka angielskiego.",
         "featureList": [
-          "Znajdź błąd w dowodzie matematycznym",
-          "Zadanie dnia z matematyki",
-          "Szacowanie bez kalkulatora",
-          "Ile rozwiązań ma równanie?",
-          "Matematyka na czas",
-          "Zadania i arkusze CKE",
-          "Krzyżówki z lektur",
-          "Akapit dnia z oceną AI",
-          "Wyjaśnij pojęcie maturalne z oceną AI",
-          "Quizy z języka polskiego"
+          "Krzyżówki z lektur, wisielec, hasło dnia, cytaty i oś czasu",
+          "Akapit dnia i Wyjaśnij pojęcie z automatycznym sprawdzaniem",
+          "Matematyka: znajdź błąd, zadanie dnia, szacowanie, ile rozwiązań, arkusze CKE",
+          "Angielski: tłumaczenie fragmentów, przyimki, znajdź błąd, czasy, e-mail dnia",
+          "Egzamin ósmoklasisty 2027: polski, matematyka i angielski zgodnie z wymaganiami CKE",
+          "Zbiory zadań CKE ze źródłami dla wszystkich trzech przedmiotów (Matura i E8)"
         ],
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web",
@@ -172,6 +168,14 @@
             </div>
           </div>
         </div>
+        <div class="exam-switch" role="tablist" aria-label="Wybierz egzamin">
+          <button type="button" class="exam-btn on" role="tab" aria-selected="true" data-exam="matura">
+            Matura 2027
+          </button>
+          <button type="button" class="exam-btn" role="tab" aria-selected="false" data-exam="e8">
+            Egzamin ósmoklasisty 2027
+          </button>
+        </div>
         <div class="subjects" role="group" aria-label="Kategoria">
           <button type="button" class="subj on" data-subject="polski">
             Język polski
@@ -179,9 +183,12 @@
           <button type="button" class="subj" data-subject="matematyka">
             Matematyka
           </button>
+          <button type="button" class="subj" data-subject="angielski">
+            Język angielski
+          </button>
           <div class="remaining-time">Czas do matury: --d --g --m</div>
         </div>
-        <nav id="nav-polski" class="tabbar" aria-label="Gry z polskiego">
+        <nav id="nav-polski" class="tabbar" aria-label="Gry z polskiego (Matura)">
           <button type="button" class="nav-tab active" data-tab="game" data-sprite="game">Krzyżówka</button>
           <button class="nav-tab" data-tab="hangman" data-sprite="hangman">Wisielec</button>
           <button class="nav-tab" data-tab="wordle" data-sprite="wordle">Hasło dnia</button>
@@ -189,16 +196,53 @@
           <button class="nav-tab" data-tab="timeline" data-sprite="timeline">Oś czasu</button>
           <button class="nav-tab" data-tab="essay" data-sprite="essay">Akapit dnia</button>
           <button class="nav-tab" data-tab="concept" data-sprite="concept">Wyjaśnij</button>
+          <button type="button" class="nav-tab" data-tab="col-mat-pl" data-sprite="exams">Zbiór CKE</button>
           <button class="nav-tab" data-tab="ranking" data-sprite="ranking">Ranking</button>
         </nav>
-        <nav id="nav-math" class="tabbar hidden" aria-label="Gry z matematyki">
+        <nav id="nav-math" class="tabbar hidden" aria-label="Gry z matematyki (Matura)">
           <button class="nav-tab" data-tab="math-error" data-sprite="math-error">Znajdź błąd</button>
           <button class="nav-tab" data-tab="math-daily" data-sprite="math-daily">Zadanie dnia</button>
           <button class="nav-tab" data-tab="math-estimate" data-sprite="math-estimate">Szacowanie</button>
           <button class="nav-tab" data-tab="math-solutions" data-sprite="math-solutions">Ile rozwiązań?</button>
           <button class="nav-tab" data-tab="math" data-sprite="math">Na czas</button>
           <button class="nav-tab" data-tab="exams" data-sprite="exams">Arkusze CKE</button>
+          <button type="button" class="nav-tab" data-tab="col-mat-ma" data-sprite="exams">Zbiór CKE</button>
           <button class="nav-tab" data-tab="ranking" data-sprite="ranking">Ranking</button>
+        </nav>
+        <nav id="nav-english" class="tabbar hidden" aria-label="Gry z angielskiego (Matura)">
+          <button type="button" class="nav-tab" data-tab="en-translate" data-sprite="translate">Tłumaczenie</button>
+          <button type="button" class="nav-tab" data-tab="en-prep" data-sprite="prepositions">Przyimki</button>
+          <button type="button" class="nav-tab" data-tab="en-error" data-sprite="en-error">Znajdź błąd</button>
+          <button type="button" class="nav-tab" data-tab="en-tenses" data-sprite="tenses">Czasy</button>
+          <button type="button" class="nav-tab" data-tab="en-email" data-sprite="email">E-mail</button>
+          <button type="button" class="nav-tab" data-tab="col-mat-en" data-sprite="exams">Zbiór CKE</button>
+          <button type="button" class="nav-tab" data-tab="ranking" data-sprite="ranking">Ranking</button>
+        </nav>
+        <nav id="nav-e8-polski" class="tabbar hidden" aria-label="Gry z polskiego (Egzamin ósmoklasisty)">
+          <button type="button" class="nav-tab" data-tab="e8-pl-hangman" data-sprite="hangman">Wisielec</button>
+          <button type="button" class="nav-tab" data-tab="e8-pl-wordle" data-sprite="wordle">Hasło dnia</button>
+          <button type="button" class="nav-tab" data-tab="e8-pl-quote" data-sprite="quote">Cytaty</button>
+          <button type="button" class="nav-tab" data-tab="e8-pl-study" data-sprite="concept">Pojęcie i tekst</button>
+          <button type="button" class="nav-tab" data-tab="col-e8-pl" data-sprite="exams">Zbiór CKE</button>
+          <button type="button" class="nav-tab" data-tab="ranking" data-sprite="ranking">Ranking</button>
+        </nav>
+        <nav id="nav-e8-math" class="tabbar hidden" aria-label="Gry z matematyki (Egzamin ósmoklasisty)">
+          <button type="button" class="nav-tab" data-tab="e8-math-error" data-sprite="math-error">Znajdź błąd</button>
+          <button type="button" class="nav-tab" data-tab="e8-math-daily" data-sprite="math-daily">Zadanie dnia</button>
+          <button type="button" class="nav-tab" data-tab="e8-math-estimate" data-sprite="math-estimate">Szacowanie</button>
+          <button type="button" class="nav-tab" data-tab="e8-math-speed" data-sprite="math">Na czas</button>
+          <button type="button" class="nav-tab" data-tab="e8-info" data-sprite="e8-info">Wzory i daty</button>
+          <button type="button" class="nav-tab" data-tab="col-e8-ma" data-sprite="exams">Zbiór CKE</button>
+          <button type="button" class="nav-tab" data-tab="ranking" data-sprite="ranking">Ranking</button>
+        </nav>
+        <nav id="nav-e8-english" class="tabbar hidden" aria-label="Gry z angielskiego (Egzamin ósmoklasisty)">
+          <button type="button" class="nav-tab" data-tab="e8-en-translate" data-sprite="translate">Tłumaczenie</button>
+          <button type="button" class="nav-tab" data-tab="e8-en-prep" data-sprite="prepositions">Przyimki</button>
+          <button type="button" class="nav-tab" data-tab="e8-en-error" data-sprite="en-error">Znajdź błąd</button>
+          <button type="button" class="nav-tab" data-tab="e8-en-tenses" data-sprite="tenses">Czasy</button>
+          <button type="button" class="nav-tab" data-tab="e8-en-email" data-sprite="email">E-mail</button>
+          <button type="button" class="nav-tab" data-tab="col-e8-en" data-sprite="exams">Zbiór CKE</button>
+          <button type="button" class="nav-tab" data-tab="ranking" data-sprite="ranking">Ranking</button>
         </nav>
         
       </div>
@@ -260,6 +304,32 @@
       <section id="view-math-solutions" class="tab-view hidden stack math-daily-host"></section>
       <section id="view-math" class="tab-view hidden stack"></section>
       <section id="view-exams" class="tab-view hidden stack"></section>
+      <section id="view-en-translate" class="tab-view hidden stack"></section>
+      <section id="view-en-prep" class="tab-view hidden stack"></section>
+      <section id="view-en-error" class="tab-view hidden stack"></section>
+      <section id="view-en-tenses" class="tab-view hidden stack"></section>
+      <section id="view-en-email" class="tab-view hidden stack"></section>
+
+      <section id="view-e8-pl-hangman" class="tab-view hidden stack"></section>
+      <section id="view-e8-pl-wordle" class="tab-view hidden stack"></section>
+      <section id="view-e8-pl-quote" class="tab-view hidden stack"></section>
+      <section id="view-e8-pl-study" class="tab-view hidden stack"></section>
+      <section id="view-e8-math-error" class="tab-view hidden stack"></section>
+      <section id="view-e8-math-daily" class="tab-view hidden stack"></section>
+      <section id="view-e8-math-estimate" class="tab-view hidden stack"></section>
+      <section id="view-e8-math-speed" class="tab-view hidden stack"></section>
+      <section id="view-e8-info" class="tab-view hidden stack"></section>
+      <section id="view-e8-en-translate" class="tab-view hidden stack"></section>
+      <section id="view-e8-en-prep" class="tab-view hidden stack"></section>
+      <section id="view-e8-en-error" class="tab-view hidden stack"></section>
+      <section id="view-e8-en-tenses" class="tab-view hidden stack"></section>
+      <section id="view-e8-en-email" class="tab-view hidden stack"></section>
+      <section id="view-col-mat-pl" class="tab-view hidden stack"></section>
+      <section id="view-col-mat-ma" class="tab-view hidden stack"></section>
+      <section id="view-col-mat-en" class="tab-view hidden stack"></section>
+      <section id="view-col-e8-pl" class="tab-view hidden stack"></section>
+      <section id="view-col-e8-ma" class="tab-view hidden stack"></section>
+      <section id="view-col-e8-en" class="tab-view hidden stack"></section>
      
       <section id="view-ranking" class="tab-view hidden">
         <div class="card">
@@ -284,17 +354,16 @@
 
     <section class="wrap seo-intro" aria-labelledby="seo-intro-title">
       <div class="card">
-        <h2 id="seo-intro-title">Darmowe powtórki do matury 2027</h2>
-        <p>UMIE SIĘ to zestaw codziennych gier i ćwiczeń do matury z matematyki i języka polskiego. Codziennie czekają nowe wyzwania zaplanowane na ponad 30 dni: wyszukiwanie błędów w dowodach, zadanie dnia z matematyki, szacowanie bez kalkulatora, liczba rozwiązań, arkusze CKE, krzyżówki z lektur, Akapit dnia oraz Wyjaśnij pojęcie (np. motyw vanitas, prometeizm, sarmatyzm) z oceną AI.</p>
-        <nav class="seo-topic-links" aria-label="Materiały do matury">
-          <a class="btn" href="/?subject=matematyka&amp;tab=math-error">Znajdź błąd w dowodzie</a>
-          <a class="btn" href="/?subject=matematyka&amp;tab=math-daily">Zadanie dnia</a>
-          <a class="btn" href="/?subject=matematyka&amp;tab=math-estimate">Szacowanie bez kalkulatora</a>
-          <a class="btn" href="/?subject=matematyka&amp;tab=math-solutions">Ile rozwiązań?</a>
-          <a class="btn" href="/matura-polski/akapit-dnia/">Akapit dnia (AI)</a>
-          <a class="btn" href="/matura-polski/wyjasnij/">Wyjaśnij pojęcie (AI)</a>
-          <a class="btn" href="/matura-matematyka/">Matematyka i arkusze CKE</a>
-          <a class="btn" href="/matura-polski/">Język polski i lektury</a>
+        <h2 id="seo-intro-title">Darmowe powtórki: Matura 2027 i Egzamin ósmoklasisty</h2>
+        <p>UMIE SIĘ to zestaw codziennych gier i ćwiczeń do matury 2027 oraz egzaminu ósmoklasisty z języka polskiego, matematyki i języka angielskiego. Wszystkie zestawy są ułożone pod wymagania CKE i zaplanowane na ponad 30 dni do przodu: krzyżówki z lektur, Akapit dnia, Wyjaśnij pojęcie, znajdź błąd w dowodzie, zadanie dnia, szacowanie bez kalkulatora, arkusze CKE oraz pięć trybów z angielskiego (tłumaczenie fragmentów, przyimki, znajdź błąd, czasy i e-mail).</p>
+        <nav class="seo-topic-links" aria-label="Materiały do egzaminów">
+          <a class="btn" href="/matura-polski/">Matura: Język polski</a>
+          <a class="btn" href="/matura-matematyka/">Matura: Matematyka i CKE</a>
+          <a class="btn" href="/matura-angielski/">Matura: Język angielski</a>
+          <a class="btn" href="/egzamin-osmoklasisty/">Egzamin ósmoklasisty 2027</a>
+          <a class="btn" href="/zbiory-zadan-cke/">Zbiory zadań CKE</a>
+          <a class="btn" href="/matura-polski/akapit-dnia/">Akapit dnia</a>
+          <a class="btn" href="/matura-polski/wyjasnij/">Wyjaśnij pojęcie</a>
         </nav>
       </div>
     </section>

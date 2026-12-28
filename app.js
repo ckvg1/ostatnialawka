@@ -6,9 +6,7 @@ import { aktualizujLicznik } from "./countdown.js";
 import { createRanking } from "./ranking.js";
 import { paintSprites, confetti } from "./pixel.js";
 
-/* =====================================================================
-   0. KONFIGURACJA SUPABASE
-===================================================================== */
+/* 0. KONFIGURACJA SUPABASE */
 const SUPABASE_URL = "https://vylogarnwfjresndekej.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_uFcJJW0tv-QozDZzxNbFgw_BWPX2bdL";
 
@@ -43,9 +41,7 @@ try {
   console.warn("Supabase niedostępny, działam w trybie lokalnym:", err);
 }
 
-/* =====================================================================
-   1. DOMYŚLNE KRZYŻÓWKI (FALLBACK / SEED)
-===================================================================== */
+/* 1. DOMYŚLNE KRZYŻÓWKI (FALLBACK / SEED) */
 const DEFAULT_PUZZLES = [
   {
     id: "default-lalka",
@@ -161,9 +157,8 @@ const DEFAULT_PUZZLES = [
 
 allPuzzles = [...DEFAULT_PUZZLES];
 
-/* =====================================================================
-   2. STAN GRY
-===================================================================== */
+/* 2. STAN GRY */
+let exam = "matura";
 let subject = "polski";
 let currentPuzzleIndex = 0;
 let currentPuzzle = allPuzzles[0];
@@ -173,10 +168,10 @@ let activeDir = "across";
 let dataMatury = new Date("2027-05-04T09:00:00");
 
 // Pierwsze wywołanie od razu, żeby nie czekać 1 sekundy na pojawienie się tekstu
-aktualizujLicznik(dataMatury);
+aktualizujLicznik(dataMatury, null, exam);
 
 const interwal = setInterval(() => {
-  aktualizujLicznik(dataMatury, interwal);
+  aktualizujLicznik(dataMatury, interwal, exam);
 }, 1000);
 
 function esc(s) {
@@ -206,6 +201,7 @@ const POLISH_TABS = new Set([
   "timeline",
   "essay",
   "concept",
+  "col-mat-pl",
   "ranking",
   "admin",
 ]);
@@ -216,9 +212,71 @@ const MATH_TABS = new Set([
   "math-estimate",
   "math-solutions",
   "exams",
+  "col-mat-ma",
   "ranking",
   "admin",
 ]);
+const ENGLISH_TABS = new Set([
+  "en-translate",
+  "en-prep",
+  "en-error",
+  "en-tenses",
+  "en-email",
+  "col-mat-en",
+  "ranking",
+  "admin",
+]);
+const E8_POLISH_TABS = new Set([
+  "e8-pl-hangman",
+  "e8-pl-wordle",
+  "e8-pl-quote",
+  "e8-pl-study",
+  "col-e8-pl",
+  "ranking",
+  "admin",
+]);
+const E8_MATH_TABS = new Set([
+  "e8-math-error",
+  "e8-math-daily",
+  "e8-math-estimate",
+  "e8-math-speed",
+  "e8-info",
+  "col-e8-ma",
+  "ranking",
+  "admin",
+]);
+const E8_ENGLISH_TABS = new Set([
+  "e8-en-translate",
+  "e8-en-prep",
+  "e8-en-error",
+  "e8-en-tenses",
+  "e8-en-email",
+  "col-e8-en",
+  "ranking",
+  "admin",
+]);
+
+function getTabsForSubject(name, currentExam = exam) {
+  if (currentExam === "e8") {
+    if (name === "matematyka") return E8_MATH_TABS;
+    if (name === "angielski") return E8_ENGLISH_TABS;
+    return E8_POLISH_TABS;
+  }
+  if (name === "matematyka") return MATH_TABS;
+  if (name === "angielski") return ENGLISH_TABS;
+  return POLISH_TABS;
+}
+
+function getDefaultTabForSubject(name, currentExam = exam) {
+  if (currentExam === "e8") {
+    if (name === "matematyka") return "e8-math-error";
+    if (name === "angielski") return "e8-en-translate";
+    return "e8-pl-hangman";
+  }
+  if (name === "matematyka") return "math-error";
+  if (name === "angielski") return "en-translate";
+  return "game";
+}
 
 function hasSolved(id) {
   return (userProfile.solvedIds || []).map(String).includes(String(id));
@@ -239,50 +297,104 @@ function switchTab(tabName) {
   });
   if (tabName === "essay") ensureEssayMode();
   if (tabName === "concept") ensureConceptMode();
+  if (tabName.startsWith("en-")) ensureEnglishModes("matura");
+  if (tabName.startsWith("e8-en-")) ensureEnglishModes("e8");
+  if (tabName.startsWith("e8-pl-") || tabName.startsWith("e8-math-") || tabName === "e8-info") {
+    ensureE8Modes();
+  }
+  if (tabName.startsWith("col-")) ensureCkeCollection(tabName);
 }
 
 // Zapamiętuje miejsce w adresie, żeby odświeżenie nie cofało na start.
 function rememberPlace(tab) {
   if (tab === "admin") return;
   const url = new URL(location.href);
+  url.searchParams.set("exam", exam);
   url.searchParams.set("subject", subject);
   url.searchParams.set("tab", tab);
   history.replaceState(null, "", url);
 }
 
+function switchExam(name) {
+  exam = name === "e8" ? "e8" : "matura";
+  document.body.classList.toggle("theme-e8", exam === "e8");
+  const tagEl = document.querySelector(".brand .tag");
+  if (tagEl) {
+    tagEl.textContent =
+      exam === "e8"
+        ? "Egzamin ósmoklasisty z ostatniej ławki"
+        : "Matura z ostatniej ławki";
+  }
+  document.querySelectorAll(".exam-btn").forEach((btn) => {
+    const on = btn.dataset.exam === exam;
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-selected", String(on));
+  });
+  switchSubject(subject);
+}
+
 function switchSubject(name) {
-  subject = name === "matematyka" ? "matematyka" : "polski";
+  subject =
+    name === "matematyka"
+      ? "matematyka"
+      : name === "angielski"
+        ? "angielski"
+        : "polski";
   document.body.classList.toggle("theme-math", subject === "matematyka");
-  document
-    .getElementById("nav-polski")
-    .classList.toggle("hidden", subject !== "polski");
-  document
-    .getElementById("nav-math")
-    .classList.toggle("hidden", subject !== "matematyka");
+  document.body.classList.toggle("theme-english", subject === "angielski");
+  document.body.classList.toggle("theme-e8", exam === "e8");
+
+  const navMap = {
+    "nav-polski": exam === "matura" && subject === "polski",
+    "nav-math": exam === "matura" && subject === "matematyka",
+    "nav-english": exam === "matura" && subject === "angielski",
+    "nav-e8-polski": exam === "e8" && subject === "polski",
+    "nav-e8-math": exam === "e8" && subject === "matematyka",
+    "nav-e8-english": exam === "e8" && subject === "angielski",
+  };
+  Object.entries(navMap).forEach(([id, show]) => {
+    document.getElementById(id)?.classList.toggle("hidden", !show);
+  });
+
   document.querySelectorAll(".subj").forEach((btn) => {
     btn.classList.toggle("on", btn.dataset.subject === subject);
   });
 
-  switch (subject) {
-    case "polski":
-      dataMatury = new Date("2027-05-04T09:00:00");
-      break;
-    case "matematyka":
-      dataMatury = new Date("2027-05-05T09:00:00");
-  }
-
-  aktualizujLicznik(dataMatury);
+  const dateMap =
+    exam === "e8"
+      ? {
+          polski: "2027-05-10T09:00:00",
+          matematyka: "2027-05-11T09:00:00",
+          angielski: "2027-05-12T09:00:00",
+        }
+      : {
+          polski: "2027-05-04T09:00:00",
+          matematyka: "2027-05-05T09:00:00",
+          angielski: "2027-05-06T09:00:00",
+        };
+  dataMatury = new Date(dateMap[subject]);
+  aktualizujLicznik(dataMatury, null, exam);
 
   const theme = document.querySelector('meta[name="theme-color"]');
-  if (theme) theme.content = subject === "matematyka" ? "#10182b" : "#1a1a1a";
+  if (theme) {
+    theme.content =
+      subject === "matematyka"
+        ? "#10182b"
+        : subject === "angielski"
+          ? "#171e2b"
+          : exam === "e8"
+            ? "#1e2e24"
+            : "#1a1a1a";
+  }
 
   const current = document.querySelector(".tab-view:not(.hidden)");
-  const id = current?.id?.replace("view-", "") || "game";
-  const allowed = subject === "matematyka" ? MATH_TABS : POLISH_TABS;
-  if (subject === "matematyka") {
-    ensureMathDailyModes();
-  }
-  if (!allowed.has(id)) switchTab(subject === "matematyka" ? "math-error" : "game");
+  const id = current?.id?.replace("view-", "") || getDefaultTabForSubject(subject);
+  const allowed = getTabsForSubject(subject);
+  if (exam === "matura" && subject === "matematyka") ensureMathDailyModes();
+  if (exam === "matura" && subject === "angielski") ensureEnglishModes("matura");
+  if (exam === "e8" && subject === "angielski") ensureEnglishModes("e8");
+  if (exam === "e8" && subject !== "angielski") ensureE8Modes();
+  if (!allowed.has(id)) switchTab(getDefaultTabForSubject(subject));
   else switchTab(id);
 }
 
@@ -378,9 +490,115 @@ async function ensureConceptMode() {
   return conceptLoading;
 }
 
-/* =====================================================================
-   3. INICJALIZACJA APLIKACJI I SUPABASE
-===================================================================== */
+const englishControllers = { matura: null, e8: null };
+const englishLoadings = { matura: null, e8: null };
+async function ensureEnglishModes(level = "matura") {
+  const key = level === "e8" ? "e8" : "matura";
+  if (englishControllers[key]) return englishControllers[key];
+  if (englishLoadings[key]) return englishLoadings[key];
+  const prefix = key === "e8" ? "view-e8-en-" : "view-en-";
+  englishLoadings[key] = import("./english-modes.js")
+    .then(async ({ initEnglishModes }) => {
+      englishControllers[key] = await initEnglishModes({
+        level: key,
+        supabase,
+        hosts: {
+          translate: document.getElementById(`${prefix}translate`),
+          prepositions: document.getElementById(`${prefix}prep`),
+          error: document.getElementById(`${prefix}error`),
+          tenses: document.getElementById(`${prefix}tenses`),
+          email: document.getElementById(`${prefix}email`),
+        },
+        getAccessToken: async () => {
+          if (!supabase) return null;
+          const {
+            data: { session },
+          } = await supabase.auth.getSession();
+          return session?.access_token || null;
+        },
+        esc,
+        toast: showToast,
+        onWin: awardModeWin,
+        onPractice: showToast,
+        isSolved: hasSolved,
+        today: warsawToday,
+      });
+      return englishControllers[key];
+    })
+    .catch((err) => {
+      console.error("Błąd ładowania trybów angielskiego:", err);
+      englishLoadings[key] = null;
+      return null;
+    });
+  return englishLoadings[key];
+}
+
+let e8Controller = null;
+let e8Loading = null;
+async function ensureE8Modes() {
+  if (e8Controller) return e8Controller;
+  if (e8Loading) return e8Loading;
+  e8Loading = import("./e8-modes.js")
+    .then(async ({ initE8Modes }) => {
+      e8Controller = await initE8Modes({
+        supabase,
+        esc,
+        toast: showToast,
+        onWin: awardModeWin,
+        onPractice: showToast,
+        isSolved: hasSolved,
+        today: warsawToday,
+      });
+      return e8Controller;
+    })
+    .catch((err) => {
+      console.error("Błąd ładowania trybów E8:", err);
+      e8Loading = null;
+      return null;
+    });
+  return e8Loading;
+}
+
+const COLLECTION_META = {
+  "col-mat-pl": { exam: "matura", subject: "polski" },
+  "col-mat-ma": { exam: "matura", subject: "matematyka" },
+  "col-mat-en": { exam: "matura", subject: "angielski" },
+  "col-e8-pl": { exam: "e8", subject: "polski" },
+  "col-e8-ma": { exam: "e8", subject: "matematyka" },
+  "col-e8-en": { exam: "e8", subject: "angielski" },
+};
+const collectionControllers = {};
+const collectionLoadings = {};
+async function ensureCkeCollection(tabName) {
+  const meta = COLLECTION_META[tabName];
+  if (!meta) return null;
+  if (collectionControllers[tabName]) return collectionControllers[tabName];
+  if (collectionLoadings[tabName]) return collectionLoadings[tabName];
+  collectionLoadings[tabName] = import("./cke-collections.js")
+    .then(async ({ mountCkeCollection }) => {
+      collectionControllers[tabName] = await mountCkeCollection(
+        document.getElementById(`view-${tabName}`),
+        {
+          supabase,
+          exam: meta.exam,
+          subject: meta.subject,
+          esc,
+          toast: showToast,
+          onWin: awardModeWin,
+          isSolved: hasSolved,
+        },
+      );
+      return collectionControllers[tabName];
+    })
+    .catch((err) => {
+      console.error("Błąd ładowania zbioru zadań CKE:", err);
+      collectionLoadings[tabName] = null;
+      return null;
+    });
+  return collectionLoadings[tabName];
+}
+
+// Inicjalizacja aplikacji i Supabase
 function rememberSolve(id, pts) {
   userProfile.streak = (userProfile.streak || 0) + 1;
   userProfile.points = (userProfile.points || 0) + pts;
@@ -517,6 +735,10 @@ async function initApp() {
         mathDailyController?.refresh?.();
         essayController?.refresh?.();
         conceptController?.refresh?.();
+        englishControllers.matura?.refresh?.();
+        englishControllers.e8?.refresh?.();
+        e8Controller?.refresh?.();
+        Object.values(collectionControllers).forEach((c) => c?.refresh?.());
         bootModes();
       });
     } catch (err) {
@@ -543,16 +765,16 @@ async function initApp() {
   });
 
   const route = new URLSearchParams(location.search);
+  const requestedExam = route.get("exam");
   const requestedSubject = route.get("subject");
   const requestedTab = route.get("tab");
-  if (["polski", "matematyka"].includes(requestedSubject)) {
-    switchSubject(requestedSubject);
+  if (requestedExam === "e8") exam = "e8";
+  if (["polski", "matematyka", "angielski"].includes(requestedSubject)) {
+    subject = requestedSubject;
   }
-  const allowedTabs = subject === "matematyka" ? MATH_TABS : POLISH_TABS;
+  switchExam(exam);
+  const allowedTabs = getTabsForSubject(subject, exam);
   if (allowedTabs.has(requestedTab)) switchTab(requestedTab);
-  if (subject === "matematyka" || (requestedTab && requestedTab.startsWith("math-"))) {
-    ensureMathDailyModes();
-  }
 }
 
 async function bootModes() {
@@ -704,9 +926,7 @@ function updateAuthUI() {
   updateStreakDisplay();
 }
 
-/* =====================================================================
-   4. RENDEROWANIE KRZYŻÓWKI
-===================================================================== */
+/* 4. RENDEROWANIE KRZYŻÓWKI */
 function renderPuzzleSelector() {
   const sel = document.getElementById("puzzle-selector");
   sel.innerHTML = "";
@@ -1180,11 +1400,15 @@ function renderOnscreenKeyboard() {
   });
 }
 
-/* =====================================================================
-   6. ZDARZENIA (EVENTS)
-===================================================================== */
+/* 6. ZDARZENIA (EVENTS) */
 function bindEvents() {
   ranking.bindEvents();
+  document.querySelectorAll(".exam-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      switchExam(btn.dataset.exam);
+      rememberPlace(document.querySelector(".tab-view:not(.hidden)").id.slice(5));
+    });
+  });
   document.querySelectorAll(".subj").forEach((btn) => {
     btn.addEventListener("click", () => {
       switchSubject(btn.dataset.subject);
@@ -1362,7 +1586,7 @@ function bindEvents() {
 
 window.onload = initApp;
 
-/* ===== Okresy rankingu, zakładka admina ===== */
+/* Okresy rankingu, zakładka admina */
 function warsawToday() {
   return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" });
 }
@@ -1405,7 +1629,7 @@ if (supabase)
     setTimeout(() => refreshAdmin(session?.user), 0),
   );
 
-/* ===== Nick ===== */
+/* Nick */
 const NICK_RE = /^[A-Za-z0-9ĄĆĘŁŃÓŚŹŻąćęłńóśźż_.-]{3,20}$/;
 let openedToday = false;
 
