@@ -1,19 +1,71 @@
 {
-  "name": "UMIE SIĘ",
-  "short_name": "umiesie",
-  "description": "Darmowe powtórki do matury 2027 i egzaminu ósmoklasisty: polski, matematyka i angielski z rankingiem.",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/",
+  "name": "UMIE SIĘ – Matura 2027 i Egzamin ósmoklasisty",
+  "short_name": "UMIE SIĘ",
+  "description": "Darmowe powtórki do matury 2027 i egzaminu ósmoklasisty: polski, matematyka i angielski z codziennymi zadaniami, zbiorami CKE i rankingiem.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "lang": "pl",
+  "dir": "ltr",
+  "categories": ["education"],
   "background_color": "#f4ecd8",
   "theme_color": "#1a1a1a",
   "icons": [
     {
-      "src": "favicon.svg",
+      "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "/icons/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Matura: Język polski",
+      "short_name": "Polski",
+      "description": "Krzyżówki, wisielec i zadania maturalne",
+      "url": "/?exam=matura&subject=polski&tab=game",
+      "icons": [{ "src": "/icons/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Matura: Matematyka",
+      "short_name": "Matematyka",
+      "description": "Znajdź błąd, zadanie dnia i arkusze CKE",
+      "url": "/?exam=matura&subject=matematyka&tab=math-error",
+      "icons": [{ "src": "/icons/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Egzamin ósmoklasisty",
+      "short_name": "E8 2027",
+      "description": "Wisielec lektur i zadania E8",
+      "url": "/?exam=e8&subject=polski&tab=e8-pl-hangman",
+      "icons": [{ "src": "/icons/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Zbiory zadań CKE",
+      "short_name": "Zbiór CKE",
+      "description": "Zadania maturalne i E8 zawsze pod ręką",
+      "url": "/zbiory-zadan-cke/",
+      "icons": [{ "src": "/icons/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

@@ -2,11 +2,11 @@
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>UMIE SIĘ – Matura 2027 i Egzamin ósmoklasisty | Polski, Matematyka, Angielski</title>
     <meta
       name="description"
-      content="Darmowe powtórki do matury 2027 i egzaminu ósmoklasisty: polski, matematyka i angielski. Codzienne zadania, arkusze CKE, słówko dnia i sprawdzanie prac."
+      content="Darmowe powtórki do matury 2027 i egzaminu ósmoklasisty: polski, matematyka i angielski. Codzienne zadania, arkusze CKE i aplikacja PWA na telefon."
     />
     <meta name="author" content="UMIE SIĘ" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -14,11 +14,15 @@
     <meta name="theme-color" content="#1a1a1a" />
     <meta name="color-scheme" content="light" />
     <meta name="application-name" content="UMIE SIĘ" />
-    <meta name="apple-mobile-web-app-title" content="UMIE SIĘ" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="UMIE SIĘ" />
     <link rel="canonical" href="https://umiesie.pl/" />
-    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
-    <link rel="manifest" href="site.webmanifest" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UMIE SIĘ" />
@@ -52,10 +56,12 @@
           "Matematyka: znajdź błąd, zadanie dnia, szacowanie, ile rozwiązań, arkusze CKE",
           "Angielski: tłumaczenie fragmentów, przyimki, znajdź błąd, czasy, e-mail dnia",
           "Egzamin ósmoklasisty 2027: polski, matematyka i angielski zgodnie z wymaganiami CKE",
-          "Zbiory zadań CKE ze źródłami dla wszystkich trzech przedmiotów (Matura i E8)"
+          "Zbiory zadań CKE ze źródłami dla wszystkich trzech przedmiotów (Matura i E8)",
+          "Instalacja jako aplikacja na telefonie (PWA) i powtórki offline"
         ],
         "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web",
+        "operatingSystem": "Web, Android, iOS",
+        "browserRequirements": "Wymaga przeglądarki z obsługą JavaScript; obsługuje instalację PWA i podstawowy tryb offline.",
         "inLanguage": "pl",
         "offers": {
           "@type": "Offer",
@@ -364,11 +370,15 @@
           <a class="btn" href="/zbiory-zadan-cke/">Zbiory zadań CKE</a>
           <a class="btn" href="/matura-polski/akapit-dnia/">Akapit dnia</a>
           <a class="btn" href="/matura-polski/wyjasnij/">Wyjaśnij pojęcie</a>
+          <button type="button" class="btn alt" data-pwa-install>Dodaj na pulpit</button>
         </nav>
       </div>
     </section>
 
-    <footer>UMIE SIĘ &copy; zrobione na tylnym rzędzie</footer>
+    <footer>
+      <span>UMIE SIĘ &copy; zrobione na tylnym rzędzie</span>
+      <button type="button" class="footer-install-link" data-pwa-install>Zainstaluj na telefonie</button>
+    </footer>
     <div id="toast" class="opacity-0" role="status" aria-live="polite"></div>
 
     <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Zadanie zaliczone">

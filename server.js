@@ -35,6 +35,8 @@ app.use((_req, res, next) => {
       "font-src 'self'",
       "img-src 'self' data:",
       "connect-src 'self' https://vylogarnwfjresndekej.supabase.co wss://vylogarnwfjresndekej.supabase.co",
+      "manifest-src 'self'",
+      "worker-src 'self'",
       "form-action 'self'",
     ].join("; "),
   );
@@ -126,7 +128,13 @@ app.use(
   express.static(publicDir, {
     dotfiles: "ignore",
     setHeaders(res, filePath) {
-      if (filePath.includes(`${path.sep}fonts${path.sep}`)) {
+      if (path.basename(filePath) === "sw.js") {
+        res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+        res.setHeader("Service-Worker-Allowed", "/");
+      } else if (path.basename(filePath) === "site.webmanifest") {
+        res.setHeader("Content-Type", "application/manifest+json; charset=utf-8");
+        res.setHeader("Cache-Control", "public, max-age=3600");
+      } else if (filePath.includes(`${path.sep}fonts${path.sep}`)) {
         res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
       } else if (/-[A-Za-z0-9]{8}\.js$/.test(filePath)) {
         res.setHeader("Cache-Control", "public, max-age=31536000, immutable");

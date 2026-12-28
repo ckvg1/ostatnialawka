@@ -5,6 +5,7 @@ import { initMath } from "./math.js";
 import { aktualizujLicznik } from "./countdown.js";
 import { createRanking } from "./ranking.js";
 import { paintSprites, confetti } from "./pixel.js";
+import { initPWA } from "./pwa.js";
 
 /* 0. KONFIGURACJA SUPABASE */
 const SUPABASE_URL = "https://vylogarnwfjresndekej.supabase.co";
@@ -690,6 +691,7 @@ async function initApp() {
   paintSprites();
   renderOnscreenKeyboard();
   bindEvents();
+  initPWA({ toast: showToast });
 
   if (supabaseEnabled) {
     try {

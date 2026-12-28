@@ -2,7 +2,15 @@
 // katalogiem wdrożeniowym i zawiera te same pliki oraz statyczne zasoby.
 import { build } from "esbuild";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 
 rmSync("public", { recursive: true, force: true });
 mkdirSync("public");
@@ -10,6 +18,8 @@ const files = [
   "index.html",
   "style.css",
   "favicon.svg",
+  "apple-touch-icon.png",
+  "icons",
   "site.webmanifest",
   "robots.txt",
   "sitemap.xml",
@@ -46,3 +56,35 @@ const html = readFileSync("public/index.html", "utf8")
   .replace('href="style.css"', `href="style.css?v=${cssVer}"`)
   .replace('src="dist/app.js"', `src="dist/app.js?v=${jsVer}"`);
 writeFileSync("public/index.html", html, "utf8");
+
+if (existsSync("sw.js")) {
+  const buildVer = createHash("sha256")
+    .update(cssVer + jsVer + html)
+    .digest("hex")
+    .slice(0, 8);
+  const distChunks = readdirSync("public/dist")
+    .filter((f) => f.endsWith(".js") && f !== "app.js" && !f.startsWith("admin-"))
+    .map((f) => `/dist/${f}`);
+  const fontFiles = existsSync("public/fonts")
+    ? readdirSync("public/fonts")
+        .filter((f) => f.endsWith(".woff2"))
+        .map((f) => `/fonts/${f}`)
+    : [];
+  const precacheUrls = [
+    "/",
+    `/style.css?v=${cssVer}`,
+    `/dist/app.js?v=${jsVer}`,
+    "/site.webmanifest",
+    "/favicon.svg?v=2",
+    "/apple-touch-icon.png",
+    "/icons/pwa-192x192.png",
+    "/icons/pwa-512x512.png",
+    "/icons/pwa-maskable-512x512.png",
+    ...distChunks,
+    ...fontFiles,
+  ];
+  const swSrc = readFileSync("sw.js", "utf8")
+    .replace("__UMIESIE_CACHE_NAME__", `umiesie-v${buildVer}`)
+    .replace("__UMIESIE_PRECACHE_URLS__", JSON.stringify(precacheUrls));
+  writeFileSync("public/sw.js", swSrc, "utf8");
+}

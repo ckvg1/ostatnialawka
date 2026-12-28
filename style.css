@@ -2525,3 +2525,191 @@ html {
     flex: 1 1 100%;
   }
 }
+
+/* PWA: instalacja na ekran główny, tryb standalone, safe-area i offline */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+header {
+  padding-top: env(safe-area-inset-top);
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+.footer-install-link {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+.footer-install-link:hover {
+  opacity: 0.78;
+}
+
+@media (display-mode: standalone) {
+  body {
+    overscroll-behavior-y: contain;
+  }
+}
+
+.pwa-banner {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(460px, calc(100vw - 20px));
+  z-index: 44;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto 32px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 12px;
+  background: #fffaf0;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.pwa-banner-icon {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ink);
+  background: var(--mus);
+  display: block;
+}
+.pwa-banner-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.2;
+}
+.pwa-banner-text strong {
+  font: 400 20px Jersey, monospace;
+  letter-spacing: 0.01em;
+}
+.pwa-banner-text span {
+  font-size: 11px;
+  opacity: 0.78;
+}
+.pwa-banner-btn {
+  min-height: 38px;
+  padding: 4px 12px;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.pwa-banner-close {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 700 20px/1 "Space Mono", monospace;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.pwa-banner-close:active {
+  background: var(--mus);
+}
+
+.pwa-modal-card {
+  text-align: left;
+  background: #fffaf0 !important;
+  max-width: 400px;
+}
+.pwa-modal-card h2 {
+  margin-top: 4px;
+}
+.pwa-steps {
+  list-style: none;
+  margin: 14px 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.pwa-steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+.pwa-step-num {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: var(--mus);
+  border: 2px solid var(--ink);
+  font: 400 20px Jersey, monospace;
+}
+.pwa-share-svg {
+  width: 17px;
+  height: 17px;
+  vertical-align: -3px;
+  color: var(--blue);
+  margin: 0 2px;
+}
+.pwa-modal-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0.78;
+}
+
+.pwa-offline-bar {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 65;
+  background: var(--ink);
+  color: var(--mus);
+  border: 2px solid var(--mus);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 380px) {
+  .pwa-banner {
+    grid-template-columns: 36px minmax(0, 1fr) auto 28px;
+    gap: 7px;
+    padding: 8px;
+  }
+  .pwa-banner-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .pwa-banner-text strong {
+    font-size: 18px;
+  }
+  .pwa-banner-btn {
+    font-size: 16px;
+    padding: 4px 10px;
+  }
+  .pwa-banner-close {
+    width: 28px;
+    height: 28px;
+  }
+}
