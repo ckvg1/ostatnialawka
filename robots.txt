@@ -10,4 +10,4 @@ User-agent: Bingbot
 Allow: /
 Disallow: /api/
 
-Sitemap: https://umiesie.pl/sitemap.xml
+Sitemap: https://www.umiesie.pl/sitemap.xml

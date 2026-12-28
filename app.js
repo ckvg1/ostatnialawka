@@ -1506,7 +1506,7 @@ function bindEvents() {
   });
 
   document.getElementById("btn-share-result").addEventListener("click", async () => {
-    const text = `Rozwiązałem zadanie na umiesie.pl! Seria: ${userProfile.streak}`;
+    const text = `Rozwiązałem zadanie na https://www.umiesie.pl! Seria: ${userProfile.streak}`;
     try {
       if (navigator.share) await navigator.share({ text });
       else {
