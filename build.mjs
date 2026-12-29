@@ -22,6 +22,7 @@ const files = [
   "icons",
   "site.webmanifest",
   "robots.txt",
+  "llms.txt",
   "sitemap.xml",
   "og.png",
   "fonts",

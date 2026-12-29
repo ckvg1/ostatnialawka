@@ -1,0 +1,38 @@
+# UMIE SIĘ
+
+> Bezpłatna polska platforma edukacyjna (PWA) do codziennych powtórek przed maturą 2027 i egzaminem ósmoklasisty 2027 z języka polskiego, matematyki oraz języka angielskiego. Wszystkie zadania są ułożone zgodnie z wymaganiami CKE i zawierają źródła.
+
+## Najważniejsze informacje
+- Adres główny: https://www.umiesie.pl/
+- Cena: 100% darmowa (bez płatnych abonamentów)
+- Język: polski
+- Egzaminy: Matura 2027 oraz Egzamin ósmoklasisty 2027 (E8)
+- Przedmioty: Język polski, Matematyka, Język angielski
+- Urządzenia: przeglądarka na komputerze i telefonie, instalacja jako aplikacja PWA (Android i iOS) z obsługą podstawowych trybów offline
+- Ranking: wspólny ranking wszystkich graczy z serią dni i punktami (wymaga darmowego konta do zapisu wyników)
+
+## Podstrony i działy
+- [Strona główna – wszystkie gry i tryby](https://www.umiesie.pl/): codzienne krzyżówki, wisielec, hasło dnia, cytaty, oś czasu, zadania matematyczne, angielski oraz zbiory CKE.
+- [Matura: Język polski](https://www.umiesie.pl/matura-polski/): krzyżówki z lektur, wisielec lektur, hasło dnia, kto to powiedział, oś czasu, Akapit dnia, Wyjaśnij pojęcie oraz zbiór zadań CKE.
+- [Akapit dnia (Matura, polski)](https://www.umiesie.pl/matura-polski/akapit-dnia/): codzienne ćwiczenie krótkiej wypowiedzi argumentacyjnej (wstęp, argument, zakończenie) z automatycznym sprawdzaniem.
+- [Wyjaśnij pojęcie (Matura, polski)](https://www.umiesie.pl/matura-polski/wyjasnij/): codzienne tłumaczenie swoimi słowami motywów, pojęć, bohaterów, epok i lektur maturalnych.
+- [Matura: Matematyka i arkusze CKE](https://www.umiesie.pl/matura-matematyka/): znajdź błąd w dowodzie, zadanie dnia, szacowanie bez kalkulatora, ile rozwiązań, matematyka na czas oraz linki do oficjalnych arkuszy CKE.
+- [Gry matematyczne do matury](https://www.umiesie.pl/matura-matematyka/gry/): przegląd codziennych trybów z matematyki bez kalkulatora.
+- [Matura: Język angielski](https://www.umiesie.pl/matura-angielski/): 5 codziennych trybów — tłumaczenie fragmentów, przyimki, znajdź błąd, czasy i e-mail dnia.
+- [Egzamin ósmoklasisty 2027 (E8)](https://www.umiesie.pl/egzamin-osmoklasisty/): osobna sekcja dla klasy 8 z języka polskiego, matematyki i angielskiego zgodna z wymaganiami CKE.
+- [Zbiory zadań CKE (Matura i E8)](https://www.umiesie.pl/zbiory-zadan-cke/): 72 zadania dostępne cały czas (po 12 dla każdego z 6 zestawów: Matura/E8 × polski, matematyka, angielski) wraz z podanym źródłem CKE i linkami do oficjalnych informatorów i arkuszy.
+- [Lektura: Lalka – Bolesław Prus (Matura)](https://www.umiesie.pl/lektury/lalka/): szczegółowe streszczenie, plan wydarzeń, bohaterowie, motywy do rozprawki, podwójna narracja, znaczenie tytułu, pułapki i pytania sprawdzające.
+- [Lektura: Pan Tadeusz – Adam Mickiewicz (Matura i E8)](https://www.umiesie.pl/lektury/pan-tadeusz/): streszczenie, mapa 12 ksiąg, bohaterowie, cechy epopei narodowej, motywy, pułapki i pytania sprawdzające.
+- [Lektura: Dziady cz. III – Adam Mickiewicz (Matura)](https://www.umiesie.pl/lektury/dziady-cz-3/): omówienie scen I–IX, zestawienie Konrada i ks. Piotra, mesjanizm, Salon Warszawski, cechy dramatu romantycznego i quiz.
+- [Lektura: Wesele – Stanisław Wyspiański (Matura)](https://www.umiesie.pl/lektury/wesele/): budowa 3 aktów, tabela wszystkich zjaw (Chochoł, Stańczyk, Wernyhora i inne), symbole, konflikt inteligencji z chłopstwem i pułapki.
+- [Lektura: Kamienie na szaniec – Aleksander Kamiński (E8)](https://www.umiesie.pl/lektury/kamienie-na-szaniec/): streszczenie, Alek, Rudy i Zośka, Mały Sabotaż vs Dywersja, Akcja pod Arsenałem, motywy na egzamin ósmoklasisty i quiz.
+- [Lektura: Mały Książę – Antoine de Saint-Exupéry (E8)](https://www.umiesie.pl/lektury/maly-ksiaze/): streszczenie, tabela 6 planet, symbolika róży, lisa, baobabów i żmii, motywy do rozprawki na E8 i pytania sprawdzające.
+
+## Oficjalne profile
+- TikTok: https://www.tiktok.com/@umiesie.pl
+- Facebook: https://www.facebook.com/profile.php?id=61598225008574
+- Instagram: https://www.instagram.com/umiesiepl/
+
+## Zasoby techniczne
+- Mapa witryny: https://www.umiesie.pl/sitemap.xml
+- Reguły dla robotów: https://www.umiesie.pl/robots.txt

@@ -134,6 +134,9 @@ app.use(
       } else if (path.basename(filePath) === "site.webmanifest") {
         res.setHeader("Content-Type", "application/manifest+json; charset=utf-8");
         res.setHeader("Cache-Control", "public, max-age=3600");
+      } else if (path.basename(filePath) === "llms.txt") {
+        res.setHeader("Content-Type", "text/plain; charset=utf-8");
+        res.setHeader("Cache-Control", "public, max-age=3600");
       } else if (filePath.includes(`${path.sep}fonts${path.sep}`)) {
         res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
       } else if (/-[A-Za-z0-9]{8}\.js$/.test(filePath)) {

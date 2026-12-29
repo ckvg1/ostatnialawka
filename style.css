@@ -1207,6 +1207,317 @@ body.theme-math .math-bar span {
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 14px;
+  padding-bottom: 4px;
+  overflow: visible;
+}
+.seo-readings {
+  display: block;
+  overflow: visible;
+  margin-top: 20px;
+  padding: 16px 0 0;
+  border-top: 2px dashed rgba(26, 26, 26, 0.22);
+}
+.seo-readings h3 {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--ink);
+  color: var(--mus);
+}
+.seo-readings .seo-topic-links {
+  margin-top: 0;
+}
+.seo-faq {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 2px dashed rgba(26, 26, 26, 0.22);
+}
+.seo-faq h3 {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--ink);
+  color: var(--mus);
+}
+.seo-faq details {
+  border: 2px solid var(--ink);
+  background: #fffdf7;
+  margin-bottom: 8px;
+}
+.seo-faq details:last-child {
+  margin-bottom: 0;
+}
+.seo-faq summary {
+  cursor: pointer;
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.4;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.seo-faq summary::-webkit-details-marker {
+  display: none;
+}
+.seo-faq summary::after {
+  content: "+";
+  font-size: 16px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.seo-faq details[open] summary {
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+}
+.seo-faq details[open] summary::after {
+  content: "−";
+}
+.seo-faq details p {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  max-width: 75ch;
+}
+.seo-faq summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+/* Podstrony opracowań lektur (/lektury/*) */
+.lektura-article {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  line-height: 1.7;
+}
+.lektura-article h1 {
+  margin: 8px 0 10px;
+  font-family: Jersey, monospace;
+  font-weight: 400;
+  font-size: clamp(28px, 6vw, 42px);
+  line-height: 1.15;
+}
+.lektura-article h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.lektura-article h3 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+}
+.lektura-article p {
+  margin: 0 0 12px;
+  max-width: 72ch;
+}
+.lektura-article p:last-child {
+  margin-bottom: 0;
+}
+.lektura-article ul,
+.lektura-article ol {
+  list-style: revert;
+  padding-left: 22px;
+  margin: 8px 0 0;
+}
+.lektura-article li {
+  margin-bottom: 8px;
+}
+.lektura-article li:last-child {
+  margin-bottom: 0;
+}
+.lektura-lead {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.lektura-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 12px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+.lektura-meta div {
+  font-size: 12px;
+  line-height: 1.45;
+}
+.lektura-meta b {
+  display: block;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  margin-bottom: 2px;
+}
+.lektura-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-bottom: 0;
+  overflow: visible;
+}
+.lektura-toc a:link,
+.lektura-toc a:visited {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fffdf7;
+  border: 2px solid var(--ink);
+  padding: 5px 9px;
+  text-decoration: none;
+}
+.lektura-toc a:hover,
+.lektura-toc a:focus-visible {
+  background: var(--mus);
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.lektura-characters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.lektura-char {
+  border: 2px solid var(--ink);
+  background: #fffdf7;
+  padding: 12px;
+}
+.lektura-char h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.lektura-char p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+.lektura-trap {
+  border-left: 5px solid var(--red);
+  background: #fff4f1;
+  padding: 10px 14px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.lektura-quote {
+  border-left: 5px solid var(--teal);
+  background: #f1f8f7;
+  padding: 10px 14px;
+  margin: 10px 0 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-style: italic;
+}
+.lektura-quote cite {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12px;
+}
+.lektura-check details {
+  border: 2px solid var(--ink);
+  background: #fffdf7;
+  margin-bottom: 8px;
+}
+.lektura-check details:last-child {
+  margin-bottom: 0;
+}
+.lektura-check summary {
+  cursor: pointer;
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.45;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lektura-check summary::-webkit-details-marker {
+  display: none;
+}
+.lektura-check summary::after {
+  content: "+";
+  font-size: 16px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.lektura-check details[open] summary {
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+}
+.lektura-check details[open] summary::after {
+  content: "−";
+}
+.lektura-check details p {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.lektura-table-wrap {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+.lektura-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 480px;
+}
+.lektura-table th,
+.lektura-table td {
+  border: 2px solid var(--ink);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.lektura-table th {
+  background: var(--paper);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.lektura-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.lektura-article .btn {
+  display: inline-block;
+  text-decoration: none;
+}
+@media (max-width: 520px) {
+  .lektura-article h2 {
+    font-size: 17px;
+  }
+  .lektura-meta {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 .seo-breadcrumbs {
   display: flex;
@@ -2554,6 +2865,40 @@ footer {
 }
 .footer-install-link:hover {
   opacity: 0.78;
+}
+footer .footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  padding: 0;
+  min-height: 0;
+  overflow: visible;
+}
+footer .footer-social a:link,
+footer .footer-social a:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px 2px;
+  white-space: nowrap;
+}
+footer .footer-social a:hover,
+footer .footer-social a:focus-visible {
+  opacity: 0.72;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+footer .footer-social svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
 }
 
 @media (display-mode: standalone) {
