@@ -331,6 +331,9 @@ function switchExam(name) {
     btn.classList.toggle("on", on);
     btn.setAttribute("aria-selected", String(on));
   });
+  document.querySelectorAll("[data-exam-only]").forEach((el) => {
+    el.classList.toggle("hidden", el.dataset.examOnly !== exam);
+  });
   switchSubject(subject);
 }
 
@@ -1419,6 +1422,7 @@ function bindEvents() {
   });
 
   document.querySelectorAll(".nav-tab").forEach((btn) => {
+    if (!btn.dataset.tab) return;
     btn.addEventListener("click", () => {
       switchTab(btn.dataset.tab);
       rememberPlace(btn.dataset.tab);

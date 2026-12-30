@@ -49,11 +49,16 @@
     <header>
       <div class="wrap">
         <div class="bar">
-          <div>
-            <div class="logo"><a href="/">UMIE<span>SIĘ</span></a></div>
-            <div class="tag">Matura z ostatniej ławki</div>
+          <div class="sub-brand">
+            <img class="sub-brand-icon" src="/favicon.svg?v=2" alt="" width="34" height="34" />
+            <div>
+              <div class="logo"><a href="/">UMIE<span>SIĘ</span></a></div>
+              <div class="tag">Matura z ostatniej ławki</div>
+            </div>
           </div>
+          <a class="sub-home-btn" href="/">← Gry</a>
         </div>
+        <nav class="sub-nav" aria-label="Nawigacja działów"><a href="/matura-polski/" class="on" aria-current="page">Polski</a><a href="/epoki/">Epoki</a><a href="/matura-polski/#lektury">Lektury</a><a href="/matura-polski/#plansze">Plansze A4</a><a href="/matura-matematyka/">Matematyka</a><a href="/matura-angielski/">Angielski</a><a href="/zbiory-zadan-cke/">CKE</a></nav>
       </div>
     </header>
     <main class="stack">
@@ -76,7 +81,7 @@
         </div>
         <p class="muted">Ćwiczenia są bezpłatne i dostępne w przeglądarce.</p>
       </article>
-      <aside class="card">
+      <aside class="card" id="lektury">
         <h2>Opracowania lektur maturalnych</h2>
         <p>Konkretne streszczenia, bohaterowie, motywy do rozprawki, najczęstsze pułapki i pytania sprawdzające.</p>
         <div class="actions">
@@ -84,6 +89,16 @@
           <a class="btn" href="/lektury/pan-tadeusz/">Pan Tadeusz</a>
           <a class="btn" href="/lektury/dziady-cz-3/">Dziady cz. III</a>
           <a class="btn" href="/lektury/wesele/">Wesele</a>
+          <a class="btn alt" href="/epoki/">Epoki literackie</a>
+        </div>
+      </aside>
+      <aside class="card" id="plansze">
+        <h2>Plansze A4 do druku (PDF)</h2>
+        <p>Jednostronicowe ściągawki w formacie A4 z najważniejszych epok maturalnych — gotowe do wydruku lub zapisu jako PDF.</p>
+        <div class="actions">
+          <a class="btn pri" href="/plansze/romantyzm/">Romantyzm A4</a>
+          <a class="btn pri" href="/plansze/pozytywizm/">Pozytywizm A4</a>
+          <a class="btn pri" href="/plansze/mloda-polska/">Młoda Polska A4</a>
         </div>
       </aside>
       <aside class="card">

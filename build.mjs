@@ -27,6 +27,8 @@ const files = [
   "og.png",
   "fonts",
   "lektury",
+  "epoki",
+  "plansze",
   "matura-matematyka",
   "matura-polski",
   "matura-angielski",

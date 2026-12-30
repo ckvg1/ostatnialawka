@@ -256,6 +256,7 @@
           <button class="nav-tab" data-tab="essay" data-sprite="essay">Akapit dnia</button>
           <button class="nav-tab" data-tab="concept" data-sprite="concept">Wyjaśnij</button>
           <button type="button" class="nav-tab" data-tab="col-mat-pl" data-sprite="exams">Zbiór CKE</button>
+          <a class="nav-tab" href="/epoki/" data-sprite="timeline">Epoki</a>
           <button class="nav-tab" data-tab="ranking" data-sprite="ranking">Ranking</button>
         </nav>
         <nav id="nav-math" class="tabbar hidden" aria-label="Gry z matematyki (Matura)">
@@ -283,6 +284,7 @@
           <button type="button" class="nav-tab" data-tab="e8-pl-quote" data-sprite="quote">Cytaty</button>
           <button type="button" class="nav-tab" data-tab="e8-pl-study" data-sprite="concept">Pojęcie i tekst</button>
           <button type="button" class="nav-tab" data-tab="col-e8-pl" data-sprite="exams">Zbiór CKE</button>
+          <a class="nav-tab" href="/egzamin-osmoklasisty/epoki/" data-sprite="timeline">Epoki</a>
           <button type="button" class="nav-tab" data-tab="ranking" data-sprite="ranking">Ranking</button>
         </nav>
         <nav id="nav-e8-math" class="tabbar hidden" aria-label="Gry z matematyki (Egzamin ósmoklasisty)">
@@ -416,24 +418,48 @@
         <h2 id="seo-intro-title">Darmowe powtórki: Matura 2027 i Egzamin ósmoklasisty</h2>
         <p>UMIE SIĘ to zestaw codziennych gier i ćwiczeń do matury 2027 oraz egzaminu ósmoklasisty z języka polskiego, matematyki i języka angielskiego. Wszystkie zestawy są ułożone pod wymagania CKE i zaplanowane na ponad 30 dni do przodu: krzyżówki z lektur, Akapit dnia, Wyjaśnij pojęcie, znajdź błąd w dowodzie, zadanie dnia, szacowanie bez kalkulatora, arkusze CKE oraz pięć trybów z angielskiego (tłumaczenie fragmentów, przyimki, znajdź błąd, czasy i e-mail).</p>
         <nav class="seo-topic-links" aria-label="Materiały do egzaminów">
-          <a class="btn" href="/matura-polski/">Matura: Język polski</a>
-          <a class="btn" href="/matura-matematyka/">Matura: Matematyka i CKE</a>
-          <a class="btn" href="/matura-angielski/">Matura: Język angielski</a>
-          <a class="btn" href="/egzamin-osmoklasisty/">Egzamin ósmoklasisty 2027</a>
+          <a class="btn" data-exam-only="matura" href="/matura-polski/">Matura: Język polski</a>
+          <a class="btn" data-exam-only="matura" href="/matura-matematyka/">Matura: Matematyka i CKE</a>
+          <a class="btn" data-exam-only="matura" href="/matura-angielski/">Matura: Język angielski</a>
+          <a class="btn" data-exam-only="matura" href="/matura-polski/akapit-dnia/">Akapit dnia</a>
+          <a class="btn" data-exam-only="matura" href="/matura-polski/wyjasnij/">Wyjaśnij pojęcie</a>
+          <a class="btn" data-exam-only="matura" href="/epoki/">Epoki literackie</a>
+          <a class="btn" data-exam-only="e8" href="/egzamin-osmoklasisty/">Egzamin ósmoklasisty 2027</a>
+          <a class="btn" data-exam-only="e8" href="/egzamin-osmoklasisty/epoki/">Epoki i lektury w czasie</a>
           <a class="btn" href="/zbiory-zadan-cke/">Zbiory zadań CKE</a>
-          <a class="btn" href="/matura-polski/akapit-dnia/">Akapit dnia</a>
-          <a class="btn" href="/matura-polski/wyjasnij/">Wyjaśnij pojęcie</a>
           <button type="button" class="btn alt" data-pwa-install>Dodaj na pulpit</button>
         </nav>
-        <div class="seo-readings" aria-labelledby="seo-readings-title">
-          <h3 id="seo-readings-title">Opracowania lektur</h3>
-          <nav class="seo-topic-links" aria-label="Opracowania lektur">
+        <div class="seo-readings" data-exam-only="matura" aria-labelledby="seo-readings-matura-title">
+          <h3 id="seo-readings-matura-title">Opracowania lektur (Matura)</h3>
+          <nav class="seo-topic-links" aria-label="Opracowania lektur maturalnych">
             <a class="btn" href="/lektury/lalka/">Lalka</a>
             <a class="btn" href="/lektury/pan-tadeusz/">Pan Tadeusz</a>
             <a class="btn" href="/lektury/dziady-cz-3/">Dziady cz. III</a>
             <a class="btn" href="/lektury/wesele/">Wesele</a>
-            <a class="btn" href="/lektury/kamienie-na-szaniec/">Kamienie na szaniec (E8)</a>
-            <a class="btn" href="/lektury/maly-ksiaze/">Mały Książę (E8)</a>
+          </nav>
+        </div>
+        <div class="seo-readings" data-exam-only="e8" aria-labelledby="seo-readings-e8-title">
+          <h3 id="seo-readings-e8-title">Opracowania lektur (Egzamin ósmoklasisty)</h3>
+          <nav class="seo-topic-links" aria-label="Opracowania lektur na egzamin ósmoklasisty">
+            <a class="btn" href="/lektury/pan-tadeusz/">Pan Tadeusz</a>
+            <a class="btn" href="/lektury/kamienie-na-szaniec/">Kamienie na szaniec</a>
+            <a class="btn" href="/lektury/maly-ksiaze/">Mały Książę</a>
+          </nav>
+        </div>
+        <div class="seo-readings" data-exam-only="matura" aria-labelledby="seo-boards-matura-title">
+          <h3 id="seo-boards-matura-title">Plansze A4 do druku (Matura)</h3>
+          <nav class="seo-topic-links" aria-label="Plansze maturalne A4 do druku">
+            <a class="btn pri" href="/plansze/romantyzm/">Romantyzm A4</a>
+            <a class="btn pri" href="/plansze/pozytywizm/">Pozytywizm A4</a>
+            <a class="btn pri" href="/plansze/mloda-polska/">Młoda Polska A4</a>
+          </nav>
+        </div>
+        <div class="seo-readings" data-exam-only="e8" aria-labelledby="seo-boards-e8-title">
+          <h3 id="seo-boards-e8-title">Plansze A4 do druku (Egzamin ósmoklasisty)</h3>
+          <nav class="seo-topic-links" aria-label="Plansze A4 na egzamin ósmoklasisty do druku">
+            <a class="btn pri" href="/plansze/e8-formy-wypowiedzi/">Formy wypowiedzi A4</a>
+            <a class="btn pri" href="/plansze/e8-bank-motywow/">Bank motywów A4</a>
+            <a class="btn pri" href="/plansze/e8-gramatyka-srodki/">Środki i gramatyka A4</a>
           </nav>
         </div>
         <div class="seo-faq" aria-labelledby="seo-faq-title">

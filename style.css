@@ -1511,6 +1511,26 @@ body.theme-math .math-bar span {
   display: inline-block;
   text-decoration: none;
 }
+.epoka-card h2 {
+  margin-top: 8px;
+}
+.epoka-card ul {
+  margin-top: 6px;
+}
+.lektura-table a:link,
+.lektura-table a:visited {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 700;
+}
+.epoka-card a:link,
+.epoka-card a:visited {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 700;
+}
 @media (max-width: 520px) {
   .lektura-article h2 {
     font-size: 17px;
@@ -2097,6 +2117,27 @@ header::after {
 .nav-tab .px { --ink: #f4ecd8; }
 .nav-tab.active .px { --ink: #1a1a1a; }
 .nav-tab:hover:not(.active) { border-color: var(--mus); }
+header nav a.nav-tab:link,
+header nav a.nav-tab:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 12px;
+  font: 400 20px Jersey, monospace;
+  color: var(--paper);
+  background: transparent;
+  border: 2px solid color-mix(in srgb, var(--paper) 35%, transparent);
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+header nav a.nav-tab:hover,
+header nav a.nav-tab:focus-visible {
+  border-color: var(--mus);
+  outline: none;
+}
 
 /* Przyciski */
 .btn { font: 400 21px Jersey, monospace; min-height: 44px; box-shadow: inset -3px -3px 0 color-mix(in srgb, var(--ink) 22%, transparent), 3px 3px 0 var(--ink); }
@@ -2684,6 +2725,8 @@ html {
   #nav-e8-english {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  #nav-polski .nav-tab:last-child,
+  #nav-e8-polski .nav-tab:last-child,
   #nav-e8-math .nav-tab:last-child,
   #nav-english .nav-tab:last-child,
   #nav-e8-english .nav-tab:last-child {
@@ -3058,3 +3101,100 @@ footer .footer-social svg {
     height: 28px;
   }
 }
+
+/* Lightweight shared header navigation for static subpages */
+.sub-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sub-brand-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border: 2px solid var(--mus);
+  background: var(--ink);
+  image-rendering: pixelated;
+}
+header .bar a.sub-home-btn:link,
+header .bar a.sub-home-btn:visited {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 2px solid var(--mus);
+  background: var(--mus);
+  color: var(--ink);
+  font: 700 12px "Space Mono", monospace;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 rgba(245, 184, 46, 0.35);
+}
+header .bar a.sub-home-btn:hover,
+header .bar a.sub-home-btn:focus-visible {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+header nav.sub-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+header nav.sub-nav::-webkit-scrollbar {
+  display: none;
+}
+header nav.sub-nav a:link,
+header nav.sub-nav a:visited {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border: 2px solid rgba(244, 236, 216, 0.32);
+  background: transparent;
+  color: var(--paper);
+  font: 700 12px "Space Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+header nav.sub-nav a:hover,
+header nav.sub-nav a:focus-visible {
+  border-color: var(--mus);
+  color: var(--mus);
+  background: rgba(245, 184, 46, 0.08);
+}
+header nav.sub-nav a.on:link,
+header nav.sub-nav a.on:visited,
+header nav.sub-nav a.on:hover,
+header nav.sub-nav a.on:focus-visible {
+  background: var(--mus);
+  border-color: var(--mus);
+  color: var(--ink);
+}
+@media (max-width: 520px) {
+  .sub-brand-icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+  header .bar a.sub-home-btn:link,
+  header .bar a.sub-home-btn:visited {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+  header nav.sub-nav a:link,
+  header nav.sub-nav a:visited {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+}
+
