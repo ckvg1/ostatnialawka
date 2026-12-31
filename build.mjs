@@ -78,7 +78,7 @@ if (existsSync("sw.js")) {
     `/style.css?v=${cssVer}`,
     `/dist/app.js?v=${jsVer}`,
     "/site.webmanifest",
-    "/favicon.svg?v=2",
+    "/favicon.svg?v=3",
     "/apple-touch-icon.png",
     "/icons/pwa-192x192.png",
     "/icons/pwa-512x512.png",
