@@ -1,5 +1,6 @@
 // Zadania CKE. Odpowiedzi sprawdza Supabase, nie przeglądarka.
 import { ckePapers } from "./arkusze/cke.js";
+import { getArkuszGroups, getArkuszCount } from "./arkusze/catalog.js";
 
 let ctx,
   tasks = [],
@@ -74,6 +75,31 @@ function paint() {
           )
           .join("")}
       </div>
+      <details class="cke-archive-box">
+        <summary>Wszystkie arkusze 2022–2026 — podstawa, rozszerzenie, próbne i poprawkowe (${getArkuszCount("matura", "matematyka")} linków)</summary>
+        <div class="cke-archive-groups">
+          ${getArkuszGroups("matura", "matematyka")
+            .map(
+              (g) => `
+            <div class="cke-archive-group">
+              <h4>${esc(g.group)}</h4>
+              <div class="cke-archive-links">
+                ${g.items
+                  .map(
+                    (a) => `
+                  <a class="cke-archive-link" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">
+                    <span class="badge">${esc(a.tag)}</span>
+                    <span class="cke-archive-title">${esc(a.title)}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>`,
+                  )
+                  .join("")}
+              </div>
+            </div>`,
+            )
+            .join("")}
+        </div>
+      </details>
     </section>
     ${!ctx.supabase || ctx.taskLoadFailed ? '<div class="card muted">Zadania interaktywne są chwilowo niedostępne.</div>' : ""}
     <div class="card">

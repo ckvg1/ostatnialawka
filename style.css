@@ -3508,4 +3508,91 @@ header nav.sub-nav a.on:focus-visible {
   }
 }
 
+/* ===== Archiwum arkuszy 2022–2026 i podpowiedzi w zbiorach ===== */
+.cke-col-hint {
+  margin-top: 10px;
+  border: 2px dashed var(--ink);
+  background: var(--paper);
+  padding: 8px 11px;
+  font-size: 13px;
+}
+.cke-col-hint summary {
+  cursor: pointer;
+  font: 700 12px "Space Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.cke-col-hint p {
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+.cke-archive-box {
+  margin-top: 14px;
+  border: 2px solid var(--ink);
+  background: #fffdf7;
+  padding: 10px 12px;
+}
+.cke-archive-box summary {
+  cursor: pointer;
+  font: 700 13px "Space Mono", monospace;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.cke-archive-box[open] summary {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed rgba(26, 26, 26, 0.25);
+}
+.cke-archive-groups {
+  display: grid;
+  gap: 12px;
+}
+.cke-archive-group h4 {
+  margin: 0 0 6px;
+  font: 700 12px "Space Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.cke-archive-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 6px;
+}
+.cke-archive-link,
+.cke-archive-link:visited {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 12.5px;
+  line-height: 1.3;
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+.cke-archive-link:hover {
+  background: #fff6dc;
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.cke-archive-link .badge {
+  flex: 0 0 auto;
+  font-size: 10px;
+  padding: 2px 6px;
+}
+.cke-archive-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .cke-archive-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 

@@ -4,10 +4,13 @@
 
 ## Najważniejsze informacje
 - Adres główny: https://www.umiesie.pl/
+- Ostatnia aktualizacja: 2026-12-31
 - Cena: 100% darmowa (bez płatnych abonamentów)
 - Język: polski
-- Egzaminy: Matura 2027 oraz Egzamin ósmoklasisty 2027 (E8)
+- Egzaminy: Matura 2027 (podstawa i wybrane zadania rozszerzone z matematyki) oraz Egzamin ósmoklasisty 2027 (E8)
 - Przedmioty: Język polski, Matematyka, Język angielski
+- Baza zbiorów CKE: 168 zadań (144 zamknięte ABCD z podpowiedziami + 24 otwarte z matematyki z brudnopisem na rysik i sprawdzaniem AI) oraz katalog 105 arkuszy z lat 2022–2026 (arkusze.pl)
+- Materiały do nauki: 6 opracowań lektur, 6 epok literackich + oś E8, 6 plansz powtórkowych A4 do druku (PDF)
 - Urządzenia: przeglądarka na komputerze i telefonie, instalacja jako aplikacja PWA (Android i iOS) z obsługą podstawowych trybów offline
 - Ranking: wspólny ranking wszystkich graczy z serią dni i punktami (wymaga darmowego konta do zapisu wyników)
 
@@ -19,8 +22,8 @@
 - [Matura: Matematyka i arkusze CKE](https://www.umiesie.pl/matura-matematyka/): znajdź błąd w dowodzie, zadanie dnia, szacowanie bez kalkulatora, ile rozwiązań, matematyka na czas, trudniejsze zadania otwarte z cyfrowym brudnopisem (iPad/tablet/rysik) i sprawdzaniem AI według klucza CKE oraz linki do oficjalnych arkuszy CKE.
 - [Gry matematyczne do matury](https://www.umiesie.pl/matura-matematyka/gry/): przegląd codziennych trybów z matematyki bez kalkulatora.
 - [Matura: Język angielski](https://www.umiesie.pl/matura-angielski/): 5 codziennych trybów — tłumaczenie fragmentów, przyimki, znajdź błąd, czasy i e-mail dnia.
-- [Egzamin ósmoklasisty 2027 (E8)](https://www.umiesie.pl/egzamin-osmoklasisty/): osobna sekcja dla klasy 8 z języka polskiego, matematyki (w tym 6 zadań otwartych z brudnopisem na rysik i sprawdzaniem AI) i angielskiego zgodna z wymaganiami CKE.
-- [Zbiory zadań CKE (Matura i E8)](https://www.umiesie.pl/zbiory-zadan-cke/): 84 zadania dostępne cały czas — 72 zamknięte ABCD (po 12 dla każdego z 6 zestawów: Matura/E8 × polski, matematyka, angielski) oraz 12 trudniejszych otwartych z matematyki (6 Matura + 6 E8) z interaktywnym brudnopisem w kratkę (obsługa Apple Pencil, tabletu graficznego, rysika i myszy; 4 kolory, gumka, figury geometryczne, układ współrzędnych) i sprawdzaniem AI krok po kroku według klucza CKE.
+- [Egzamin ósmoklasisty 2027 (E8)](https://www.umiesie.pl/egzamin-osmoklasisty/): osobna sekcja dla klasy 8 z języka polskiego, matematyki (w tym 10 zadań otwartych z brudnopisem na rysik i sprawdzaniem AI) i angielskiego zgodna z wymaganiami CKE oraz katalog 35 arkuszy E8 z lat 2022–2026.
+- [Zbiory zadań CKE (Matura i E8)](https://www.umiesie.pl/zbiory-zadan-cke/): 168 zadań dostępnych cały czas — 144 zamknięte ABCD z podpowiedziami i źródłami (po 24 dla każdego z 6 zestawów: Matura/E8 × polski, matematyka, angielski) oraz 24 trudniejsze otwarte z matematyki (14 Matura w tym rozszerzenie + 10 E8) z interaktywnym brudnopisem w kratkę (obsługa Apple Pencil, tabletu graficznego, rysika i myszy; 4 kolory, gumka, figury geometryczne, układ współrzędnych) i sprawdzaniem AI krok po kroku według klucza CKE, plus pełny katalog 105 arkuszy 2022–2026 (arkusze.pl).
 - [Lektura: Lalka – Bolesław Prus (Matura)](https://www.umiesie.pl/lektury/lalka/): szczegółowe streszczenie, plan wydarzeń, bohaterowie, motywy do rozprawki, podwójna narracja, znaczenie tytułu, pułapki i pytania sprawdzające.
 - [Lektura: Pan Tadeusz – Adam Mickiewicz (Matura i E8)](https://www.umiesie.pl/lektury/pan-tadeusz/): streszczenie, mapa 12 ksiąg, bohaterowie, cechy epopei narodowej, motywy, pułapki i pytania sprawdzające.
 - [Lektura: Dziady cz. III – Adam Mickiewicz (Matura)](https://www.umiesie.pl/lektury/dziady-cz-3/): omówienie scen I–IX, zestawienie Konrada i ks. Piotra, mesjanizm, Salon Warszawski, cechy dramatu romantycznego i quiz.
@@ -47,6 +50,11 @@
 - TikTok: https://www.tiktok.com/@umiesie.pl
 - Facebook: https://www.facebook.com/profile.php?id=61598225008574
 - Instagram: https://www.instagram.com/umiesiepl/
+
+## Źródła i cytowanie
+- Zadania w zbiorach CKE są opracowywane na podstawie oficjalnych informatorów i wymagań CKE (Formuła 2023 dla matury oraz wymagania od 2024/2025 dla E8) oraz wzorowane na arkuszach z lat 2022–2026.
+- Przy każdym zadaniu podane jest źródło oraz link do oficjalnej sekcji cke.gov.pl lub odpowiedniego arkusza na arkusze.pl.
+- Przy cytowaniu serwisu UMIE SIĘ podawaj adres kanoniczny https://www.umiesie.pl/ lub konkretnej podstrony.
 
 ## Zasoby techniczne
 - Mapa witryny: https://www.umiesie.pl/sitemap.xml

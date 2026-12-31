@@ -1,6 +1,7 @@
 import { getCkeLinks, getLocalCkeItems } from "./cke-collections-data.js";
 import { getMathOpenTasks } from "./math-open-data.js";
 import { mountScratchpad } from "./scratchpad.js";
+import { getArkuszGroups, getArkuszCount } from "./arkusze/catalog.js";
 
 function readStore(key, fallback = null) {
   try {
@@ -43,10 +44,51 @@ function normalizeRow(r) {
     question: r.question,
     options: Array.isArray(r.options) ? r.options : [],
     answerIndex: typeof r.answer_index === "number" ? r.answer_index : r.answerIndex,
+    hint: r.hint || "",
     explanation: r.explanation || "",
     points: Number(r.points) || 20,
     sortOrder: Number(r.sort_order ?? r.sortOrder) || 0,
   };
+}
+
+function sourceLinkLabel(url) {
+  if (!url) return "";
+  if (url.includes("arkusze.pl")) return "arkusze.pl ↗";
+  if (url.includes("cke.gov.pl")) return "cke.gov.pl ↗";
+  return "źródło ↗";
+}
+
+function renderArchiveBox(exam, subject, esc) {
+  const groups = getArkuszGroups(exam, subject);
+  if (!groups.length) return "";
+  const total = getArkuszCount(exam, subject);
+  return `
+    <details class="cke-archive-box">
+      <summary>Pełna lista arkuszy 2022–2026 z arkusze.pl (${total} linków)</summary>
+      <div class="cke-archive-groups">
+        ${groups
+          .map(
+            (g) => `
+          <div class="cke-archive-group">
+            <h4>${esc(g.group)}</h4>
+            <div class="cke-archive-links">
+              ${g.items
+                .map(
+                  (a) => `
+                <a class="cke-archive-link" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">
+                  <span class="badge">${esc(a.tag)}</span>
+                  <span class="cke-archive-title">${esc(a.title)}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>`,
+                )
+                .join("")}
+            </div>
+          </div>`,
+          )
+          .join("")}
+      </div>
+    </details>
+  `;
 }
 
 function verdictMeta(verdict, passed) {
@@ -75,14 +117,28 @@ export async function mountCkeCollection(host, ctx) {
 
   if (supabase) {
     try {
-      const { data, error } = await supabase
+      let queryRes = await supabase
         .from("cke_collection_items")
-        .select("id,exam,subject,category,level_label,source,source_url,question,options,answer_index,explanation,points,sort_order")
+        .select("id,exam,subject,category,level_label,source,source_url,question,options,answer_index,hint,explanation,points,sort_order")
         .eq("exam", exam)
         .eq("subject", subject)
         .order("sort_order", { ascending: true });
-      if (!error && Array.isArray(data) && data.length > 0) {
-        items = data.map(normalizeRow);
+      // Jeśli kolumna hint nie została jeszcze dodana w Supabase, pobierz bezpiecznie bez niej.
+      if (queryRes.error && /hint/i.test(queryRes.error.message || "")) {
+        queryRes = await supabase
+          .from("cke_collection_items")
+          .select("id,exam,subject,category,level_label,source,source_url,question,options,answer_index,explanation,points,sort_order")
+          .eq("exam", exam)
+          .eq("subject", subject)
+          .order("sort_order", { ascending: true });
+      }
+      if (!queryRes.error && Array.isArray(queryRes.data) && queryRes.data.length > 0) {
+        const merged = new Map(items.map((it) => [it.id, it]));
+        queryRes.data.map(normalizeRow).forEach((row) => {
+          const prev = merged.get(row.id);
+          merged.set(row.id, { ...prev, ...row, hint: row.hint || prev?.hint || "" });
+        });
+        items = [...merged.values()].sort((a, b) => a.sortOrder - b.sortOrder);
         fromDb = true;
       }
     } catch {
@@ -320,7 +376,7 @@ export async function mountCkeCollection(host, ctx) {
                 <p class="cke-source-line">
                   Źródło: ${esc(t.source)}${
                     t.sourceUrl
-                      ? ` · <a href="${esc(t.sourceUrl)}" target="_blank" rel="noopener noreferrer">cke.gov.pl ↗</a>`
+                      ? ` · <a href="${esc(t.sourceUrl)}" target="_blank" rel="noopener noreferrer">${sourceLinkLabel(t.sourceUrl)}</a>`
                       : ""
                   }
                 </p>
@@ -383,6 +439,11 @@ export async function mountCkeCollection(host, ctx) {
                   .join("")}
               </div>
               ${
+                it.hint
+                  ? `<details class="cke-col-hint"><summary>Podpowiedź</summary><p>${esc(it.hint)}</p></details>`
+                  : ""
+              }
+              ${
                 answered
                   ? `<div class="mm-explain ${ok ? "ok" : "warn"}" style="margin-top:10px"><strong>${ok ? "Dobrze!" : "Poprawna odpowiedź: " + "ABCD"[it.answerIndex] + "."}</strong> ${esc(it.explanation)}</div>`
                   : ""
@@ -390,7 +451,7 @@ export async function mountCkeCollection(host, ctx) {
               <p class="cke-source-line">
                 Źródło: ${esc(it.source)}${
                   it.sourceUrl
-                    ? ` · <a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer">cke.gov.pl ↗</a>`
+                    ? ` · <a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener noreferrer">${sourceLinkLabel(it.sourceUrl)}</a>`
                     : ""
                 }
               </p>
@@ -421,6 +482,7 @@ export async function mountCkeCollection(host, ctx) {
             )
             .join("")}
         </div>
+        ${renderArchiveBox(exam, subject, esc)}
       </section>
 
       ${

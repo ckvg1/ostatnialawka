@@ -1,5 +1,6 @@
-// Zbiory zadań oparte na oficjalnych informatorach i wymaganiach egzaminacyjnych CKE.
-// Każde zadanie zawiera jawne źródło wymagania oraz link do oficjalnej sekcji CKE.
+// Zbiory zadań oparte na oficjalnych informatorach i wymaganiach egzaminacyjnych CKE oraz arkuszach 2022–2026 (arkusze.pl).
+// Każde zadanie zawiera jawne źródło wymagania oraz link do oficjalnej sekcji CKE lub arkusze.pl.
+import { CKE_COLLECTION_EXTRA } from "./cke-collections-extra.js";
 
 export const CKE_OFFICIAL_LINKS = {
   matura: {
@@ -1314,12 +1315,14 @@ export const CKE_COLLECTION_ITEMS = [
   },
 ];
 
+export const ALL_CKE_COLLECTION_ITEMS = [...CKE_COLLECTION_ITEMS, ...CKE_COLLECTION_EXTRA];
+
 export function getCkeLinks(exam, subject) {
   return CKE_OFFICIAL_LINKS[exam]?.[subject] || [];
 }
 
 export function getLocalCkeItems(exam, subject) {
-  return CKE_COLLECTION_ITEMS.filter((item) => item.exam === exam && item.subject === subject).sort(
+  return ALL_CKE_COLLECTION_ITEMS.filter((item) => item.exam === exam && item.subject === subject).sort(
     (a, b) => a.sortOrder - b.sortOrder,
   );
 }
