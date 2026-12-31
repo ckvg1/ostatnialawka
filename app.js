@@ -586,6 +586,13 @@ async function ensureCkeCollection(tabName) {
           supabase,
           exam: meta.exam,
           subject: meta.subject,
+          getAccessToken: async () => {
+            if (!supabase) return null;
+            const {
+              data: { session },
+            } = await supabase.auth.getSession();
+            return session?.access_token || null;
+          },
           esc,
           toast: showToast,
           onWin: awardModeWin,

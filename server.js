@@ -10,6 +10,7 @@ import {
   handleEmailQuota,
   handleGradeEmail,
 } from "./essay-grader.js";
+import { handleMathQuota, handleGradeMath } from "./math-grader.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -88,6 +89,11 @@ app.use("/api", (_req, res, next) => {
   res.setHeader("Cache-Control", "no-store");
   next();
 });
+// Scoped larger JSON limit exclusively for base64 scratchpad canvas uploads
+app.post("/api/grade-math", express.json({ limit: "1.5mb" }), async (req, res) => {
+  const result = await handleGradeMath(req, req.body);
+  res.status(result.status).json(result.body);
+});
 app.use("/api", express.json({ limit: "16kb" }));
 
 app.get("/api/essay-quota", async (req, res) => {
@@ -117,6 +123,11 @@ app.get("/api/email-quota", async (req, res) => {
 
 app.post("/api/grade-email", async (req, res) => {
   const result = await handleGradeEmail(req, req.body);
+  res.status(result.status).json(result.body);
+});
+
+app.get("/api/math-quota", async (req, res) => {
+  const result = await handleMathQuota(req, req.query?.taskId);
   res.status(result.status).json(result.body);
 });
 

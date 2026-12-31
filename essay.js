@@ -1,5 +1,6 @@
 // essay.js – Codzienny tryb „Akapit dnia” (wstęp / argument / zakończenie).
 import { ESSAY_PROMPTS } from "./essay-data.js";
+import { mountScratchpad } from "./scratchpad.js";
 
 function countWords(text) {
   return String(text || "")
@@ -76,6 +77,8 @@ export function initEssay({
   let grading = false;
   let showTip = false;
   let showSample = false;
+  let showPad = false;
+  let essayPad = null;
   let errorMsg = "";
   let clearArmed = 0;
 
@@ -268,9 +271,11 @@ export function initEssay({
         ${errorMsg ? `<div class="mm-explain warn essay-error" role="alert">${esc(errorMsg)}</div>` : ""}
         <div class="actions essay-actions">
           <button id="essay-grade-btn" type="button" class="btn pri" ${grading ? "disabled" : ""}>${grading ? "Sprawdzam…" : "Sprawdź pracę"}</button>
+          <button id="essay-pad-btn" type="button" class="btn">${showPad ? "Ukryj brudnopis" : "Brudnopis (linie)"}</button>
           <button id="essay-sample-btn" type="button" class="btn alt">${showSample ? "Ukryj wzór" : "Pokaż wzór"}</button>
           <button id="essay-clear-btn" type="button" class="btn" ${grading ? "disabled" : ""}>Wyczyść</button>
         </div>
+        ${showPad ? `<div id="essay-pad-host" class="essay-pad-host"></div>` : ""}
         ${grading ? `<p class="mm-explain hint essay-loading" aria-live="polite">Sprawdzam Twoją wypowiedź według kryteriów maturalnych…</p>` : ""}
       </div>
 
@@ -315,6 +320,30 @@ export function initEssay({
 
     host.querySelector("#essay-sample-btn")?.addEventListener("click", () => {
       showSample = !showSample;
+      render();
+    });
+
+    if (essayPad) {
+      try {
+        essayPad.destroy();
+      } catch {
+        // ignore
+      }
+      essayPad = null;
+    }
+    if (showPad) {
+      const padHost = host.querySelector("#essay-pad-host");
+      if (padHost) {
+        essayPad = mountScratchpad(padHost, {
+          storageKey: `essay_${row.publish_date}`,
+          paper: "lines",
+          label: `Brudnopis do akapitu dnia ${row.publish_date}`,
+        });
+      }
+    }
+
+    host.querySelector("#essay-pad-btn")?.addEventListener("click", () => {
+      showPad = !showPad;
       render();
     });
 

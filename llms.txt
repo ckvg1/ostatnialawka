@@ -13,14 +13,14 @@
 
 ## Podstrony i działy
 - [Strona główna – wszystkie gry i tryby](https://www.umiesie.pl/): codzienne krzyżówki, wisielec, hasło dnia, cytaty, oś czasu, zadania matematyczne, angielski oraz zbiory CKE.
-- [Matura: Język polski](https://www.umiesie.pl/matura-polski/): krzyżówki z lektur, wisielec lektur, hasło dnia, kto to powiedział, oś czasu, Akapit dnia, Wyjaśnij pojęcie oraz zbiór zadań CKE.
-- [Akapit dnia (Matura, polski)](https://www.umiesie.pl/matura-polski/akapit-dnia/): codzienne ćwiczenie krótkiej wypowiedzi argumentacyjnej (wstęp, argument, zakończenie) z automatycznym sprawdzaniem.
+- [Matura: Język polski](https://www.umiesie.pl/matura-polski/): krzyżówki z lektur, wisielec lektur, hasło dnia, kto to powiedział, oś czasu, Akapit dnia (z brudnopisem w linie), Wyjaśnij pojęcie oraz zbiór zadań CKE.
+- [Akapit dnia (Matura, polski)](https://www.umiesie.pl/matura-polski/akapit-dnia/): codzienne ćwiczenie krótkiej wypowiedzi argumentacyjnej (wstęp, argument, zakończenie) z opcjonalnym brudnopisem w linie i automatycznym sprawdzaniem.
 - [Wyjaśnij pojęcie (Matura, polski)](https://www.umiesie.pl/matura-polski/wyjasnij/): codzienne tłumaczenie swoimi słowami motywów, pojęć, bohaterów, epok i lektur maturalnych.
-- [Matura: Matematyka i arkusze CKE](https://www.umiesie.pl/matura-matematyka/): znajdź błąd w dowodzie, zadanie dnia, szacowanie bez kalkulatora, ile rozwiązań, matematyka na czas oraz linki do oficjalnych arkuszy CKE.
+- [Matura: Matematyka i arkusze CKE](https://www.umiesie.pl/matura-matematyka/): znajdź błąd w dowodzie, zadanie dnia, szacowanie bez kalkulatora, ile rozwiązań, matematyka na czas, trudniejsze zadania otwarte z cyfrowym brudnopisem (iPad/tablet/rysik) i sprawdzaniem AI według klucza CKE oraz linki do oficjalnych arkuszy CKE.
 - [Gry matematyczne do matury](https://www.umiesie.pl/matura-matematyka/gry/): przegląd codziennych trybów z matematyki bez kalkulatora.
 - [Matura: Język angielski](https://www.umiesie.pl/matura-angielski/): 5 codziennych trybów — tłumaczenie fragmentów, przyimki, znajdź błąd, czasy i e-mail dnia.
-- [Egzamin ósmoklasisty 2027 (E8)](https://www.umiesie.pl/egzamin-osmoklasisty/): osobna sekcja dla klasy 8 z języka polskiego, matematyki i angielskiego zgodna z wymaganiami CKE.
-- [Zbiory zadań CKE (Matura i E8)](https://www.umiesie.pl/zbiory-zadan-cke/): 72 zadania dostępne cały czas (po 12 dla każdego z 6 zestawów: Matura/E8 × polski, matematyka, angielski) wraz z podanym źródłem CKE i linkami do oficjalnych informatorów i arkuszy.
+- [Egzamin ósmoklasisty 2027 (E8)](https://www.umiesie.pl/egzamin-osmoklasisty/): osobna sekcja dla klasy 8 z języka polskiego, matematyki (w tym 6 zadań otwartych z brudnopisem na rysik i sprawdzaniem AI) i angielskiego zgodna z wymaganiami CKE.
+- [Zbiory zadań CKE (Matura i E8)](https://www.umiesie.pl/zbiory-zadan-cke/): 84 zadania dostępne cały czas — 72 zamknięte ABCD (po 12 dla każdego z 6 zestawów: Matura/E8 × polski, matematyka, angielski) oraz 12 trudniejszych otwartych z matematyki (6 Matura + 6 E8) z interaktywnym brudnopisem w kratkę (obsługa Apple Pencil, tabletu graficznego, rysika i myszy; 4 kolory, gumka, figury geometryczne, układ współrzędnych) i sprawdzaniem AI krok po kroku według klucza CKE.
 - [Lektura: Lalka – Bolesław Prus (Matura)](https://www.umiesie.pl/lektury/lalka/): szczegółowe streszczenie, plan wydarzeń, bohaterowie, motywy do rozprawki, podwójna narracja, znaczenie tytułu, pułapki i pytania sprawdzające.
 - [Lektura: Pan Tadeusz – Adam Mickiewicz (Matura i E8)](https://www.umiesie.pl/lektury/pan-tadeusz/): streszczenie, mapa 12 ksiąg, bohaterowie, cechy epopei narodowej, motywy, pułapki i pytania sprawdzające.
 - [Lektura: Dziady cz. III – Adam Mickiewicz (Matura)](https://www.umiesie.pl/lektury/dziady-cz-3/): omówienie scen I–IX, zestawienie Konrada i ks. Piotra, mesjanizm, Salon Warszawski, cechy dramatu romantycznego i quiz.
