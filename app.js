@@ -231,6 +231,7 @@ const E8_POLISH_TABS = new Set([
   "e8-pl-hangman",
   "e8-pl-wordle",
   "e8-pl-quote",
+  "e8-pl-timeline",
   "e8-pl-study",
   "col-e8-pl",
   "ranking",

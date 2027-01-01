@@ -4,38 +4,60 @@
 
 ## Najważniejsze informacje
 - Adres główny: https://www.umiesie.pl/
-- Ostatnia aktualizacja: 2026-12-31
+- Ostatnia aktualizacja: 2027-01-01
 - Cena: 100% darmowa (bez płatnych abonamentów)
 - Język: polski
 - Egzaminy: Matura 2027 (podstawa i wybrane zadania rozszerzone z matematyki) oraz Egzamin ósmoklasisty 2027 (E8)
 - Przedmioty: Język polski, Matematyka, Język angielski
 - Baza zbiorów CKE: 168 zadań (144 zamknięte ABCD z podpowiedziami + 24 otwarte z matematyki z brudnopisem na rysik i sprawdzaniem AI) oraz katalog 105 arkuszy z lat 2022–2026 (arkusze.pl)
-- Materiały do nauki: 6 opracowań lektur, 6 epok literackich + oś E8, 6 plansz powtórkowych A4 do druku (PDF)
+- Oś czasu (chronologia lektur): 60 codziennych zadań (30 Matura + 30 E8) skupionych na kolejności wydarzeń z lektur obowiązkowych, z deterministycznym tasowaniem i wyjaśnieniem
+- Materiały do nauki: 15 opracowań lektur (9 Matura + 6 E8, w tym wspólny Pan Tadeusz), komplet 11 epok literackich (od antyku po współczesność) + oś E8, 6 plansz powtórkowych A4 do druku (PDF)
 - Urządzenia: przeglądarka na komputerze i telefonie, instalacja jako aplikacja PWA (Android i iOS) z obsługą podstawowych trybów offline
 - Ranking: wspólny ranking wszystkich graczy z serią dni i punktami (wymaga darmowego konta do zapisu wyników)
 
 ## Podstrony i działy
-- [Strona główna – wszystkie gry i tryby](https://www.umiesie.pl/): codzienne krzyżówki, wisielec, hasło dnia, cytaty, oś czasu, zadania matematyczne, angielski oraz zbiory CKE.
-- [Matura: Język polski](https://www.umiesie.pl/matura-polski/): krzyżówki z lektur, wisielec lektur, hasło dnia, kto to powiedział, oś czasu, Akapit dnia (z brudnopisem w linie), Wyjaśnij pojęcie oraz zbiór zadań CKE.
+- [Strona główna – wszystkie gry i tryby](https://www.umiesie.pl/): codzienne krzyżówki, wisielec, hasło dnia, cytaty, oś czasu (Matura i E8 — wydarzenia z lektur), zadania matematyczne, angielski oraz zbiory CKE.
+- [Matura: Język polski](https://www.umiesie.pl/matura-polski/): krzyżówki z lektur, wisielec lektur, hasło dnia, kto to powiedział, oś czasu wydarzeń z lektur, Akapit dnia (z brudnopisem w linie), Wyjaśnij pojęcie oraz zbiór zadań CKE.
 - [Akapit dnia (Matura, polski)](https://www.umiesie.pl/matura-polski/akapit-dnia/): codzienne ćwiczenie krótkiej wypowiedzi argumentacyjnej (wstęp, argument, zakończenie) z opcjonalnym brudnopisem w linie i automatycznym sprawdzaniem.
 - [Wyjaśnij pojęcie (Matura, polski)](https://www.umiesie.pl/matura-polski/wyjasnij/): codzienne tłumaczenie swoimi słowami motywów, pojęć, bohaterów, epok i lektur maturalnych.
 - [Matura: Matematyka i arkusze CKE](https://www.umiesie.pl/matura-matematyka/): znajdź błąd w dowodzie, zadanie dnia, szacowanie bez kalkulatora, ile rozwiązań, matematyka na czas, trudniejsze zadania otwarte z cyfrowym brudnopisem (iPad/tablet/rysik) i sprawdzaniem AI według klucza CKE oraz linki do oficjalnych arkuszy CKE.
 - [Gry matematyczne do matury](https://www.umiesie.pl/matura-matematyka/gry/): przegląd codziennych trybów z matematyki bez kalkulatora.
 - [Matura: Język angielski](https://www.umiesie.pl/matura-angielski/): 5 codziennych trybów — tłumaczenie fragmentów, przyimki, znajdź błąd, czasy i e-mail dnia.
-- [Egzamin ósmoklasisty 2027 (E8)](https://www.umiesie.pl/egzamin-osmoklasisty/): osobna sekcja dla klasy 8 z języka polskiego, matematyki (w tym 10 zadań otwartych z brudnopisem na rysik i sprawdzaniem AI) i angielskiego zgodna z wymaganiami CKE oraz katalog 35 arkuszy E8 z lat 2022–2026.
+- [Egzamin ósmoklasisty 2027 (E8)](https://www.umiesie.pl/egzamin-osmoklasisty/): osobna sekcja dla klasy 8 z języka polskiego (w tym nowa Oś czasu wydarzeń z lektur E8), matematyki (10 zadań otwartych z brudnopisem na rysik i sprawdzaniem AI) i angielskiego zgodna z wymaganiami CKE oraz katalog 35 arkuszy E8 z lat 2022–2026.
 - [Zbiory zadań CKE (Matura i E8)](https://www.umiesie.pl/zbiory-zadan-cke/): 168 zadań dostępnych cały czas — 144 zamknięte ABCD z podpowiedziami i źródłami (po 24 dla każdego z 6 zestawów: Matura/E8 × polski, matematyka, angielski) oraz 24 trudniejsze otwarte z matematyki (14 Matura w tym rozszerzenie + 10 E8) z interaktywnym brudnopisem w kratkę (obsługa Apple Pencil, tabletu graficznego, rysika i myszy; 4 kolory, gumka, figury geometryczne, układ współrzędnych) i sprawdzaniem AI krok po kroku według klucza CKE, plus pełny katalog 105 arkuszy 2022–2026 (arkusze.pl).
-- [Lektura: Lalka – Bolesław Prus (Matura)](https://www.umiesie.pl/lektury/lalka/): szczegółowe streszczenie, plan wydarzeń, bohaterowie, motywy do rozprawki, podwójna narracja, znaczenie tytułu, pułapki i pytania sprawdzające.
-- [Lektura: Pan Tadeusz – Adam Mickiewicz (Matura i E8)](https://www.umiesie.pl/lektury/pan-tadeusz/): streszczenie, mapa 12 ksiąg, bohaterowie, cechy epopei narodowej, motywy, pułapki i pytania sprawdzające.
-- [Lektura: Dziady cz. III – Adam Mickiewicz (Matura)](https://www.umiesie.pl/lektury/dziady-cz-3/): omówienie scen I–IX, zestawienie Konrada i ks. Piotra, mesjanizm, Salon Warszawski, cechy dramatu romantycznego i quiz.
-- [Lektura: Wesele – Stanisław Wyspiański (Matura)](https://www.umiesie.pl/lektury/wesele/): budowa 3 aktów, tabela wszystkich zjaw (Chochoł, Stańczyk, Wernyhora i inne), symbole, konflikt inteligencji z chłopstwem i pułapki.
-- [Lektura: Kamienie na szaniec – Aleksander Kamiński (E8)](https://www.umiesie.pl/lektury/kamienie-na-szaniec/): streszczenie, Alek, Rudy i Zośka, Mały Sabotaż vs Dywersja, Akcja pod Arsenałem, motywy na egzamin ósmoklasisty i quiz.
-- [Lektura: Mały Książę – Antoine de Saint-Exupéry (E8)](https://www.umiesie.pl/lektury/maly-ksiaze/): streszczenie, tabela 6 planet, symbolika róży, lisa, baobabów i żmii, motywy do rozprawki na E8 i pytania sprawdzające.
+
+## Opracowania lektur (Matura)
+- [Antygona – Sofokles](https://www.umiesie.pl/lektury/antygona/): streszczenie, konflikt tragiczny między prawem boskim a państwowym, bohaterowie, motywy i pułapki.
+- [Makbet – William Szekspir](https://www.umiesie.pl/lektury/makbet/): streszczenie, przepowiednie wiedźm, rola Lady Makbet, przemiana bohatera, motywy władzy i winy.
+- [Dziady cz. III – Adam Mickiewicz](https://www.umiesie.pl/lektury/dziady-cz-3/): omówienie scen I–IX, zestawienie Konrada i ks. Piotra, mesjanizm, Salon Warszawski, cechy dramatu romantycznego i quiz.
+- [Pan Tadeusz – Adam Mickiewicz (Matura i E8)](https://www.umiesie.pl/lektury/pan-tadeusz/): streszczenie, mapa 12 ksiąg, bohaterowie, cechy epopei narodowej, motywy, pułapki i pytania sprawdzające.
+- [Zbrodnia i kara – Fiodor Dostojewski](https://www.umiesie.pl/lektury/zbrodnia-i-kara/): streszczenie, teoria o ludziach niezwykłych, Sonia Marmieładowa, Porfiry Pietrowicz, Petersburg i motywy.
+- [Lalka – Bolesław Prus](https://www.umiesie.pl/lektury/lalka/): szczegółowe streszczenie, plan wydarzeń, bohaterowie, motywy do rozprawki, podwójna narracja, znaczenie tytułu, pułapki i pytania sprawdzające.
+- [Wesele – Stanisław Wyspiański](https://www.umiesie.pl/lektury/wesele/): budowa 3 aktów, tabela wszystkich zjaw (Chochoł, Stańczyk, Wernyhora i inne), symbole, konflikt inteligencji z chłopstwem i pułapki.
+- [Przedwiośnie – Stefan Żeromski](https://www.umiesie.pl/lektury/przedwiosnie/): trzy części powieści (szklane domy, Nawłoć, Warszawa), spór Gajowca z Lulkiem i pułapki maturalne.
+- [Ferdydurke – Witold Gombrowicz](https://www.umiesie.pl/lektury/ferdydurke/): trzy etapy powieści (szkoła, Młodziakowie, Bolimów), słownik pojęć (forma, gęba, pupa, łydka) i groteska.
+
+## Opracowania lektur (Egzamin ósmoklasisty — E8)
+- [Dziady cz. II – Adam Mickiewicz](https://www.umiesie.pl/lektury/dziady-cz-2/): obrzęd dziadów, tabela duchów (Józio i Rózia, Zły Pan, Zosia, Widmo), prawdy moralne i pułapki E8.
+- [Zemsta – Aleksander Fredro](https://www.umiesie.pl/lektury/zemsta/): streszczenie, Cześnik vs Rejent, Papkin, trzy rodzaje komizmu i motywy do rozprawki E8.
+- [Balladyna – Juliusz Słowacki](https://www.umiesie.pl/lektury/balladyna/): streszczenie, kolejność zbrodni, porównanie z Aliną, Goplana, Grabiec i finałowa sprawiedliwość.
+- [Opowieść wigilijna – Charles Dickens](https://www.umiesie.pl/lektury/opowiesc-wigilijna/): streszczenie, przemiana Ebenezera Scrooge’a, cztery duchy i motywy dobroci.
+- [Kamienie na szaniec – Aleksander Kamiński](https://www.umiesie.pl/lektury/kamienie-na-szaniec/): streszczenie, Alek, Rudy i Zośka, Mały Sabotaż vs Dywersja, Akcja pod Arsenałem, motywy na egzamin ósmoklasisty i quiz.
+- [Mały Książę – Antoine de Saint-Exupéry](https://www.umiesie.pl/lektury/maly-ksiaze/): streszczenie, tabela 6 planet, symbolika róży, lisa, baobabów i żmii, motywy do rozprawki na E8 i pytania sprawdzające.
+
+## Epoki literackie (komplet 11 epok na maturę + oś E8)
 - [Epoki literackie na maturę – przegląd](https://www.umiesie.pl/epoki/): pełny przekrój od antyku po współczesność z tabelą porównawczą, wahadłem epok, hasłami, lekturami, pułapkami i pytaniami sprawdzającymi.
-- [Epoka: Renesans (Matura)](https://www.umiesie.pl/epoki/renesans/): humanizm, antropocentryzm, stoicyzm, epikureizm, Kochanowski, Treny, Odprawa posłów greckich, Makbet i pułapki.
-- [Epoka: Barok (Matura)](https://www.umiesie.pl/epoki/barok/): vanitas, sarmatyzm, koncept, paradoks, trzy nurty poezji, Skąpiec Moliera i pytania.
-- [Epoka: Romantyzm (Matura)](https://www.umiesie.pl/epoki/romantyzm/): 1822–1863, typy bohatera (werteryzm, bajronizm, wallenrodyzm, prometeizm), mesjanizm vs winkelriedyzm, gatunki i pułapki.
-- [Epoka: Pozytywizm (Matura)](https://www.umiesie.pl/epoki/pozytywizm/): praca organiczna vs praca u podstaw, Comte/Spencer/Darwin, realizm, kryzys pozytywizmu i Lalka.
-- [Epoka: Młoda Polska (Matura)](https://www.umiesie.pl/epoki/mloda-polska/): dekadentyzm, Schopenhauer/Nietzsche/Bergson, tabela nurtów (symbolizm, impresjonizm, ekspresjonizm, franciszkanizm), chłopomania i Wesele.
+- [Antyk](https://www.umiesie.pl/epoki/antyk/): kultura grecko-rzymska i biblijna, konflikt tragiczny, katharsis, decorum, stoicyzm i epikureizm.
+- [Średniowiecze](https://www.umiesie.pl/epoki/sredniowiecze/): teocentryzm, uniwersalizm, dualizm, memento mori, wzorce osobowe, Bogurodzica, Lament świętokrzyski i Polikarp.
+- [Renesans](https://www.umiesie.pl/epoki/renesans/): humanizm, antropocentryzm, stoicyzm, epikureizm, Kochanowski, Treny, Odprawa posłów greckich, Makbet i pułapki.
+- [Barok](https://www.umiesie.pl/epoki/barok/): vanitas, sarmatyzm, koncept, paradoks, trzy nurty poezji, Skąpiec Moliera i pytania.
+- [Oświecenie](https://www.umiesie.pl/epoki/oswiecenie/): racjonalizm, klasycyzm, sentymentalizm, rokoko, dydaktyzm, bajki i satyry Krasickiego.
+- [Romantyzm](https://www.umiesie.pl/epoki/romantyzm/): 1822–1863, typy bohatera (werteryzm, bajronizm, wallenrodyzm, prometeizm), mesjanizm vs winkelriedyzm, gatunki i pułapki.
+- [Pozytywizm](https://www.umiesie.pl/epoki/pozytywizm/): praca organiczna vs praca u podstaw, Comte/Spencer/Darwin, realizm, kryzys pozytywizmu i Lalka.
+- [Młoda Polska](https://www.umiesie.pl/epoki/mloda-polska/): dekadentyzm, Schopenhauer/Nietzsche/Bergson, tabela nurtów (symbolizm, impresjonizm, ekspresjonizm, franciszkanizm), chłopomania i Wesele.
+- [Dwudziestolecie międzywojenne](https://www.umiesie.pl/epoki/dwudziestolecie-miedzywojenne/): Skamander, Awangarda Krakowska, II Awangarda, groteska, katastrofizm, Przedwiośnie i Ferdydurke.
+- [Wojna i okupacja](https://www.umiesie.pl/epoki/wojna-i-okupacja/): pokolenie Kolumbów, człowiek zlagrowany, Borowski vs Herling-Grudziński, Zdążyć przed Panem Bogiem.
+- [Współczesność](https://www.umiesie.pl/epoki/wspolczesnosc/): groteska i absurd w Tangu Mrożka, postawa Pana Cogito (Herbert), ironia Szymborskiej, poezja Różewicza i Miłosza.
 - [Epoki i lektury w czasie – Egzamin ósmoklasisty (E8)](https://www.umiesie.pl/egzamin-osmoklasisty/epoki/): uproszczona oś czasu lektur klas IV–VIII bez nadmiarowej teorii z liceum, podpowiedzi do rozprawki i pułapki.
 
 ## Plansze powtórkowe A4 do druku (PDF)

@@ -10,6 +10,7 @@ import {
   E8_MATH_ESTIMATE,
   E8_CKE_INFO,
 } from "./e8-data.js";
+import { deterministicShuffle, TIMELINE_E8_FALLBACK } from "./timeline-data.js";
 
 function readStore(key, fallback = null) {
   try {
@@ -368,6 +369,148 @@ function mountE8Quotes(host, ctx) {
   return { refresh: render };
 }
 
+// Oś czasu E8 (wydarzenia z lektur obowiązkowych)
+function mountE8Timeline(host, ctx) {
+  if (!host) return;
+  const { esc, toast, onWin, onPractice, isSolved, today } = ctx;
+  let picked = null;
+  let current = null;
+  let currentKey = "";
+
+  function getMergedList() {
+    const todayStr = today();
+    const byDate = new Map();
+    for (const row of TIMELINE_E8_FALLBACK) {
+      if (row.publish_date <= todayStr) byDate.set(row.publish_date, row);
+    }
+    if (ctx.dbRowsByMode?.e8_timeline) {
+      for (const row of ctx.dbRowsByMode.e8_timeline) {
+        if (
+          row?.publish_date <= todayStr &&
+          Array.isArray(row?.payload?.items) &&
+          Array.isArray(row?.payload?.order) &&
+          row.payload.items.length >= 2
+        ) {
+          byDate.set(row.publish_date, row);
+        }
+      }
+    }
+    const list = [...byDate.values()].sort((a, b) => b.publish_date.localeCompare(a.publish_date));
+    return list.length ? list : [TIMELINE_E8_FALLBACK[0]];
+  }
+
+  function render() {
+    const todayStr = today();
+    const list = getMergedList();
+    const dates = list.map((r) => r.publish_date);
+    if (!picked || !dates.includes(picked)) {
+      picked = dates.includes(todayStr) ? todayStr : dates[0];
+    }
+    const row = list.find((r) => r.publish_date === picked) || list[0];
+    const fromDb = Boolean(ctx.dbMap?.get(`e8_timeline:${row.publish_date}`));
+    const { prompt, items, order, explanation } = row.payload;
+    const id = `e8-pl-timeline-${row.publish_date}`;
+    const locked = isSolved(id);
+    const practice = !locked && row.publish_date !== todayStr;
+    const storeKey = `umiesie_e8_tl_${row.publish_date}`;
+    const st = readStore(storeKey, { solved: false });
+    const solved = locked || Boolean(st.solved);
+
+    const k = `${id}-${row.title}`;
+    if (currentKey !== k || !current || current.length !== items.length) {
+      current = deterministicShuffle(items, order, k);
+      currentKey = k;
+    }
+
+    host.innerHTML = `
+      <div class="card row essay-top">
+        <div>
+          <span class="badge e8-badge">E8 · ${esc(row.title || "Oś czasu")}</span>
+          <h2>Oś czasu</h2>
+          <p class="muted">${esc(prompt || "Ułóż wydarzenia z lektury od najwcześniejszego do najpóźniejszego:")}</p>
+          ${statusLine(locked, practice, fromDb)}
+        </div>
+        ${dateSelect(dates, picked, todayStr, "e8-tl-date")}
+      </div>
+      <div class="card">
+        ${
+          solved
+            ? `<ol class="tl-list" style="list-style:none;padding:0;margin:0">
+                ${order
+                  .map(
+                    (idx, pos) => `
+                  <li class="tl-item">
+                    <span class="tl-num">${pos + 1}</span>
+                    <span class="tl-label">${esc(items[idx])}</span>
+                  </li>`,
+                  )
+                  .join("")}
+              </ol>
+              ${explanation ? `<div class="mm-explain ok" style="margin-top:12px"><strong>Poprawna chronologia:</strong> ${esc(explanation)}</div>` : ""}`
+            : `<div class="tl-list">
+                ${current
+                  .map(
+                    (it, pos) => `
+                  <div class="tl-item">
+                    <span class="tl-num">${pos + 1}</span>
+                    <span class="tl-label">${esc(it.label)}</span>
+                    <div class="tl-btns">
+                      <button type="button" class="btn" data-e8-up="${pos}" aria-label="Przesuń w górę" ${pos === 0 ? "disabled" : ""}>↑</button>
+                      <button type="button" class="btn" data-e8-dn="${pos}" aria-label="Przesuń w dół" ${pos === current.length - 1 ? "disabled" : ""}>↓</button>
+                    </div>
+                  </div>`,
+                  )
+                  .join("")}
+              </div>
+              <button id="e8-tl-check" class="btn pri wide" type="button">Sprawdź kolejność</button>`
+        }
+        ${e8SourceLine(row.payload?.source, "język polski — lektury obowiązkowe", esc)}
+      </div>
+    `;
+
+    host.querySelector("#e8-tl-date")?.addEventListener("change", (e) => {
+      picked = e.target.value;
+      currentKey = "";
+      render();
+    });
+    host.querySelectorAll("[data-e8-up]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const p = Number(b.dataset.e8Up);
+        if (p <= 0) return;
+        [current[p - 1], current[p]] = [current[p], current[p - 1]];
+        render();
+      }),
+    );
+    host.querySelectorAll("[data-e8-dn]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const p = Number(b.dataset.e8Dn);
+        if (p >= current.length - 1) return;
+        [current[p + 1], current[p]] = [current[p], current[p + 1]];
+        render();
+      }),
+    );
+    host.querySelector("#e8-tl-check")?.addEventListener("click", () => {
+      const ok = current.every((it, pos) => it.idx === order[pos]);
+      if (ok) {
+        writeStore(storeKey, { solved: true });
+        if (practice) onPractice?.("Oś czasu E8 z archiwum — bez punktów.");
+        else if (!locked) {
+          toast("Idealna chronologia!");
+          onWin(id, "Oś czasu (E8)", 100);
+        } else {
+          toast("Idealna chronologia!");
+        }
+        render();
+      } else {
+        toast("Jeszcze nie ta kolejność — spróbuj zamienić pozycje.");
+      }
+    });
+  }
+
+  render();
+  return { refresh: render };
+}
+
 // Pojęcie i wypowiedź E8
 function mountE8PolishStudy(host, ctx) {
   if (!host) return;
@@ -701,6 +844,7 @@ export async function initE8Modes(ctx) {
     "e8_pl_hangman",
     "e8_pl_wordle",
     "e8_pl_quote",
+    "e8_timeline",
     "e8_pl_study",
     "e8_math_error",
     "e8_math_daily",
@@ -721,12 +865,18 @@ export async function initE8Modes(ctx) {
     }
   }
   const dbMap = createE8DbMap(dbRows);
-  const enhancedCtx = { ...ctx, dbMap };
+  const dbRowsByMode = {};
+  for (const row of dbRows) {
+    if (!row?.mode) continue;
+    (dbRowsByMode[row.mode] ||= []).push(row);
+  }
+  const enhancedCtx = { ...ctx, dbMap, dbRowsByMode };
 
   const ctrls = [
     mountE8Hangman(document.getElementById("view-e8-pl-hangman"), enhancedCtx),
     mountE8Wordle(document.getElementById("view-e8-pl-wordle"), enhancedCtx),
     mountE8Quotes(document.getElementById("view-e8-pl-quote"), enhancedCtx),
+    mountE8Timeline(document.getElementById("view-e8-pl-timeline"), enhancedCtx),
     mountE8PolishStudy(document.getElementById("view-e8-pl-study"), enhancedCtx),
     mountE8MathError(document.getElementById("view-e8-math-error"), enhancedCtx),
     mountE8MathQuiz(document.getElementById("view-e8-math-daily"), enhancedCtx, {

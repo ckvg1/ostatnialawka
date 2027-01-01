@@ -1,4 +1,5 @@
 // modes.js – Wisielec, Hasło dnia (Wordle), Kto to powiedział?, Oś czasu
+import { deterministicShuffle, TIMELINE_MATURA_FALLBACK } from "./timeline-data.js";
 // Jak w Wordle: litera dostaje "near" tylko tyle razy, ile jeszcze występuje w haśle.
 export function scoreGuess(guess, target) {
   const marks = Array(target.length).fill("miss");
@@ -43,7 +44,16 @@ export async function initModes({
   renderHangman(of("hangman"), { toast, esc, onWin, onPractice, isSolved, today });
   renderWordle(of("wordle"), { toast, esc, onWin, onPractice, isSolved, today });
   renderQuote(of("quote"), { toast, esc, onWin, onPractice, isSolved, today });
-  renderTimeline(of("timeline"), {
+  const timelineDb = of("timeline");
+  const timelineMap = new Map(
+    TIMELINE_MATURA_FALLBACK.filter((r) => r.publish_date <= day).map((r) => [r.publish_date, r]),
+  );
+  timelineDb.forEach((r) => timelineMap.set(r.publish_date, r));
+  const mergedTimeline = [...timelineMap.values()].sort((a, b) =>
+    b.publish_date.localeCompare(a.publish_date),
+  );
+
+  renderTimeline(mergedTimeline, {
     toast,
     esc,
     onWin,
@@ -416,8 +426,8 @@ function renderTimeline(list, ctx) {
     const id = `timeline-${row.publish_date}`;
     const locked = isSolved(id);
     const practice = !locked && row.publish_date !== today();
-    const { prompt, items, order } = row.payload;
-    const current = items.map((label, idx) => ({ label, idx })).reverse();
+    const { prompt, items, order, explanation } = row.payload;
+    const current = deterministicShuffle(items, order, `${id}-${row.title}`);
     let solved = false;
 
     const board = () => {
@@ -427,6 +437,7 @@ function renderTimeline(list, ctx) {
             <span class="badge">${esc(row.title)}</span>
             <h2>Oś czasu</h2>
             ${statusNote(true, false)}
+            ${explanation ? `<div class="mm-explain ok" style="margin-top:10px"><strong>Wyjaśnienie:</strong> ${esc(explanation)}</div>` : ""}
             ${dateBar(list, row.publish_date, today(), "timeline-date")}
           </div>`;
         bindDate(host, "timeline-date", pickedRef, draw);
@@ -439,7 +450,7 @@ function renderTimeline(list, ctx) {
             ${dateBar(list, row.publish_date, today(), "timeline-date")}
           </div>
           <h2>Oś czasu</h2>
-          <p class="muted">${esc(prompt || "Ułóż od najstarszego do najnowszego:")}</p>
+          <p class="muted">${esc(prompt || "Ułóż wydarzenia od najwcześniejszego do najpóźniejszego:")}</p>
           ${statusNote(false, practice)}
           <div class="tl-list">
             ${current
@@ -449,14 +460,15 @@ function renderTimeline(list, ctx) {
                 <span class="tl-num">${pos + 1}</span>
                 <span class="tl-label">${esc(it.label)}</span>
                 <div class="tl-btns">
-                  <button type="button" class="btn" data-up="${pos}" ${pos === 0 || solved ? "disabled" : ""}>↑</button>
-                  <button type="button" class="btn" data-dn="${pos}" ${pos === current.length - 1 || solved ? "disabled" : ""}>↓</button>
+                  <button type="button" class="btn" data-up="${pos}" aria-label="Przesuń w górę" ${pos === 0 || solved ? "disabled" : ""}>↑</button>
+                  <button type="button" class="btn" data-dn="${pos}" aria-label="Przesuń w dół" ${pos === current.length - 1 || solved ? "disabled" : ""}>↓</button>
                 </div>
               </div>`,
               )
               .join("")}
           </div>
           <button id="tl-check" class="btn pri wide" type="button" ${solved ? "disabled" : ""}>Sprawdź kolejność</button>
+          ${solved && explanation ? `<div class="mm-explain ok" style="margin-top:10px"><strong>Idealna chronologia!</strong> ${esc(explanation)}</div>` : ""}
         </div>
       `;
       bindDate(host, "timeline-date", pickedRef, draw);

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.umiesie.pl/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/matura-matematyka/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://www.umiesie.pl/matura-polski/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/matura-polski/akapit-dnia/</loc>
@@ -30,27 +30,63 @@
   </url>
   <url>
     <loc>https://www.umiesie.pl/egzamin-osmoklasisty/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/zbiory-zadan-cke/</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
-    <loc>https://www.umiesie.pl/lektury/lalka/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://www.umiesie.pl/lektury/antygona/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://www.umiesie.pl/lektury/pan-tadeusz/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <loc>https://www.umiesie.pl/lektury/makbet/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/lektury/dziady-cz-3/</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
+    <loc>https://www.umiesie.pl/lektury/pan-tadeusz/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/lektury/zbrodnia-i-kara/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/lektury/lalka/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
     <loc>https://www.umiesie.pl/lektury/wesele/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/lektury/przedwiosnie/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/lektury/ferdydurke/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/lektury/dziady-cz-2/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/lektury/zemsta/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/lektury/balladyna/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/lektury/opowiesc-wigilijna/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/lektury/kamienie-na-szaniec/</loc>
@@ -62,7 +98,15 @@
   </url>
   <url>
     <loc>https://www.umiesie.pl/epoki/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/epoki/antyk/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/epoki/sredniowiecze/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/epoki/renesans/</loc>
@@ -71,6 +115,10 @@
   <url>
     <loc>https://www.umiesie.pl/epoki/barok/</loc>
     <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/epoki/oswiecenie/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/epoki/romantyzm/</loc>
@@ -83,6 +131,18 @@
   <url>
     <loc>https://www.umiesie.pl/epoki/mloda-polska/</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/epoki/dwudziestolecie-miedzywojenne/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/epoki/wojna-i-okupacja/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/epoki/wspolczesnosc/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/egzamin-osmoklasisty/epoki/</loc>
