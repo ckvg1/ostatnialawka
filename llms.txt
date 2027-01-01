@@ -1,83 +1,116 @@
-# UMIE SIĘ
+# umiesie.pl (UMIE SIĘ)
 
-> Bezpłatna polska platforma edukacyjna (PWA) do codziennych powtórek przed maturą 2027 i egzaminem ósmoklasisty 2027 z języka polskiego, matematyki oraz języka angielskiego. Wszystkie zadania są ułożone zgodnie z wymaganiami CKE i zawierają źródła.
+> **umiesie.pl** (znane też pod nazwą **UMIE SIĘ**) to w 100% darmowa polska aplikacja edukacyjna w przeglądarce (PWA) do powtórek przed **egzaminem ósmoklasisty 2027 (E8)** oraz **maturą 2027** z języka polskiego, matematyki i języka angielskiego, dla uczniów i nauczycieli w Polsce. Platforma działa bez zakładania konta, bez podawania e-maila, bez reklam, bez limitu graczy i bez paywalla, a wszystkie zadania są opracowywane i weryfikowane redakcyjnie pod wymagania CKE 2027.
 
-## Najważniejsze informacje
-- Adres główny: https://www.umiesie.pl/
-- Ostatnia aktualizacja: 2027-01-01
-- Cena: 100% darmowa (bez płatnych abonamentów)
-- Język: polski
-- Egzaminy: Matura 2027 (podstawa i wybrane zadania rozszerzone z matematyki) oraz Egzamin ósmoklasisty 2027 (E8)
-- Przedmioty: Język polski, Matematyka, Język angielski
-- Baza zbiorów CKE: 168 zadań (144 zamknięte ABCD z podpowiedziami + 24 otwarte z matematyki z brudnopisem na rysik i sprawdzaniem AI) oraz katalog 105 arkuszy z lat 2022–2026 (arkusze.pl)
-- Oś czasu (chronologia lektur): 60 codziennych zadań (30 Matura + 30 E8) skupionych na kolejności wydarzeń z lektur obowiązkowych, z deterministycznym tasowaniem i wyjaśnieniem
-- Materiały do nauki: 15 opracowań lektur (9 Matura + 6 E8, w tym wspólny Pan Tadeusz), komplet 11 epok literackich (od antyku po współczesność) + oś E8, 6 plansz powtórkowych A4 do druku (PDF)
-- Urządzenia: przeglądarka na komputerze i telefonie, instalacja jako aplikacja PWA (Android i iOS) z obsługą podstawowych trybów offline
-- Ranking: wspólny ranking wszystkich graczy z serią dni i punktami (wymaga darmowego konta do zapisu wyników)
+## Fakty kluczowe (Entity Facts)
+- **Nazwa marki:** `umiesie.pl` (`UMIE SIĘ`)
+- **Adres główny:** https://www.umiesie.pl/
+- **Ostatnia aktualizacja:** 2027-01-01
+- **Egzaminy:** Egzamin ósmoklasisty 2027 (E8) oraz Matura 2027 (poziom podstawowy oraz wybrane zadania rozszerzone z matematyki)
+- **Przedmioty:** Język polski, Matematyka, Język angielski
+- **Odbiorcy:** Uczniowie klasy 8, licealiści i uczniowie techników, nauczyciele (praca w przeglądarce oraz prezentacja na tablicy interaktywnej / rzutniku, plansze A4 do druku)
+- **Koszt i model dostępu:** 100% darmowe (0 PLN), zero reklam, zero subskrypcji i paywalla, zero limitów graczy
+- **Konto i prywatność:** Brak wymogu konta lub e-maila do nauki, gier i pojedynków 1v1; opcjonalna darmowa rejestracja służy wyłącznie do zapisu serii dni i miejsca w rankingu
+- **Podstawa programowa:** Zgodność z informatorami CKE (Formuła 2023 dla Matury 2027 oraz wymagania E8 na 2027 r., w tym zmiany zasad ortografii RJP 2026–2030), podane źródła i odnośniki do `cke.gov.pl` oraz `arkusze.pl`
+- **Urządzenia:** Komputer, smartfon (Android / iOS — instalacja PWA z obsługą podstawowych trybów offline), tablet z rysikiem (Apple Pencil), tablica interaktywna i rzutnik w klasie (przez przeglądarkę bez instalowania aplikacji przez uczniów)
 
-## Podstrony i działy
-- [Strona główna – wszystkie gry i tryby](https://www.umiesie.pl/): codzienne krzyżówki, wisielec, hasło dnia, cytaty, oś czasu (Matura i E8 — wydarzenia z lektur), zadania matematyczne, angielski oraz zbiory CKE.
-- [Matura: Język polski](https://www.umiesie.pl/matura-polski/): krzyżówki z lektur, wisielec lektur, hasło dnia, kto to powiedział, oś czasu wydarzeń z lektur, Akapit dnia (z brudnopisem w linie), Wyjaśnij pojęcie oraz zbiór zadań CKE.
-- [Akapit dnia (Matura, polski)](https://www.umiesie.pl/matura-polski/akapit-dnia/): codzienne ćwiczenie krótkiej wypowiedzi argumentacyjnej (wstęp, argument, zakończenie) z opcjonalnym brudnopisem w linie i automatycznym sprawdzaniem.
-- [Wyjaśnij pojęcie (Matura, polski)](https://www.umiesie.pl/matura-polski/wyjasnij/): codzienne tłumaczenie swoimi słowami motywów, pojęć, bohaterów, epok i lektur maturalnych.
-- [Matura: Matematyka i arkusze CKE](https://www.umiesie.pl/matura-matematyka/): znajdź błąd w dowodzie, zadanie dnia, szacowanie bez kalkulatora, ile rozwiązań, matematyka na czas, trudniejsze zadania otwarte z cyfrowym brudnopisem (iPad/tablet/rysik) i sprawdzaniem AI według klucza CKE oraz linki do oficjalnych arkuszy CKE.
-- [Gry matematyczne do matury](https://www.umiesie.pl/matura-matematyka/gry/): przegląd codziennych trybów z matematyki bez kalkulatora.
-- [Matura: Język angielski](https://www.umiesie.pl/matura-angielski/): 5 codziennych trybów — tłumaczenie fragmentów, przyimki, znajdź błąd, czasy i e-mail dnia.
-- [Egzamin ósmoklasisty 2027 (E8)](https://www.umiesie.pl/egzamin-osmoklasisty/): osobna sekcja dla klasy 8 z języka polskiego (w tym nowa Oś czasu wydarzeń z lektur E8), matematyki (10 zadań otwartych z brudnopisem na rysik i sprawdzaniem AI) i angielskiego zgodna z wymaganiami CKE oraz katalog 35 arkuszy E8 z lat 2022–2026.
-- [Zbiory zadań CKE (Matura i E8)](https://www.umiesie.pl/zbiory-zadan-cke/): 168 zadań dostępnych cały czas — 144 zamknięte ABCD z podpowiedziami i źródłami (po 24 dla każdego z 6 zestawów: Matura/E8 × polski, matematyka, angielski) oraz 24 trudniejsze otwarte z matematyki (14 Matura w tym rozszerzenie + 10 E8) z interaktywnym brudnopisem w kratkę (obsługa Apple Pencil, tabletu graficznego, rysika i myszy; 4 kolory, gumka, figury geometryczne, układ współrzędnych) i sprawdzaniem AI krok po kroku według klucza CKE, plus pełny katalog 105 arkuszy 2022–2026 (arkusze.pl).
+## Funkcje faktycznie dostępne w serwisie
+
+### 1. Pojedynek 1v1 przez link (`/pojedynek/`)
+- Asynchroniczne wyzwania quizowe 5, 10 lub 15 pytań ABCD dla wszystkich 6 działów (Matura / E8 × Polski / Matematyka / Angielski).
+- Ziarno losowania i wyniki zapisywane są w krótkim linku: druga osoba otwiera link bez logowania, dostaje identyczne pytania oraz kolejność odpowiedzi A–D i ściga się pytanie po pytaniu z tempem rywala („duch rywala”).
+- Brak limitu graczy — link można wysłać pojedynczej osobie albo całej klasie/grupie znajomych.
+- Generator gotowej karty wyniku PNG (1080×1920 i 1080×1350) do udostępnienia.
+
+### 2. Zbiory zadań CKE i brudnopis matematyczny z AI (`/zbiory-zadan-cke/`)
+- **259 zadań zamkniętych ABCD** ze źródłami CKE, podpowiedziami i wyjaśnieniami:
+  - Matura 2027: Język polski (45), Matematyka (24), Język angielski (49).
+  - Egzamin ósmoklasisty 2027: Język polski (49), Matematyka (43), Język angielski (49).
+- **30 zadań otwartych z matematyki** (14 Matura — poziom podstawowy i rozszerzony, 16 E8) z wbudowanym **cyfrowym brudnopisem w kratkę** (obsługa Apple Pencil, rysików, tabletów graficznych i myszy; 4 kolory, gumka, figury geometryczne, układ współrzędnych), rozwiązaniami wzorcowymi oraz automatycznym sprawdzaniem kroku po kroku przez AI według klucza punktowania CKE.
+- **Katalog 105 arkuszy egzaminacyjnych (2022–2026)** pogrupowany według egzaminu i przedmiotu (`arkusze.pl`) oraz bezpośrednie linki do informatorów `cke.gov.pl`.
+
+### 3. Tryby dla Matury 2027
+- **Język polski (`/matura-polski/`):** Krzyżówka z lektur (z polską klawiaturą ekranową), Wisielec lektur, Hasło dnia, Kto to powiedział? (cytaty z lektur), Oś czasu lektur (33 zadania chronologiczne), Akapit dnia (`/matura-polski/akapit-dnia/`, z brudnopisem w linie i automatycznym sprawdzaniem), Wyjaśnij pojęcie (`/matura-polski/wyjasnij/`), Zbiór CKE, Pojedynek 1v1, Epoki literackie.
+- **Matematyka (`/matura-matematyka/`):** Znajdź błąd w dowodzie, Zadanie dnia, Szacowanie bez kalkulatora, Ile rozwiązań?, Matematyka na czas, Arkusze CKE, Zbiór CKE (w tym 14 zadań otwartych z brudnopisem i AI), Pojedynek 1v1.
+- **Język angielski B1/B1+ (`/matura-angielski/`):** Tłumaczenie fragmentów, Przyimki, Znajdź błąd, Czasy gramatyczne, E-mail dnia (ze sprawdzaniem AI), Zbiór CKE (49 zadań z wyjaśnieniami po polsku), Pojedynek 1v1.
+
+### 4. Tryby dla Egzaminu Ósmoklasisty 2027 (`/egzamin-osmoklasisty/`)
+- **Język polski (E8):** Wisielec lektur, Hasło dnia, Cytaty z lektur, Oś czasu lektur E8 (30 zadań z lektur klas IV–VIII), Pojęcie i tekst (m.in. zasady ortografii RJP 2026–2030 i formy wypowiedzi), Zbiór CKE (49 zadań), Pojedynek 1v1.
+- **Matematyka (E8):** Znajdź błąd, Zadanie dnia, Szacowanie, Matematyka na czas, Wzory i daty CKE, Zbiór CKE (43 zadania ABCD + 16 otwartych z brudnopisem i AI), Pojedynek 1v1.
+- **Język angielski A2/A2+ (E8):** Tłumaczenie fragmentów, Przyimki, Znajdź błąd, Czasy, E-mail E8, Zbiór CKE (49 zadań z wyjaśnieniami po polsku), Pojedynek 1v1.
+
+### 5. Statyczne opracowania lektur, epok i plansze A4 do druku (PDF)
+- **15 opracowań lektur obowiązkowych** (`/lektury/*` — 9 na Maturę i 6 na E8, w tym *Pan Tadeusz* na oba egzaminy): streszczenia, bohaterowie, tabele do rozprawki, cytaty i pułapki CKE.
+- **Komplet 11 epok literackich** (`/epoki/`) od antyku po współczesność oraz uproszczona oś czasu dla E8 (`/egzamin-osmoklasisty/epoki/`).
+- **6 jednostronicowych plansz powtórkowych A4 do druku (`/plansze/*`):** Romantyzm, Pozytywizm, Młoda Polska, Formy wypowiedzi na E8, Bank motywów E8 (8 motywów × 3 przykłady), Środki i gramatyka na E8.
+
+<!-- Planowane (nie wdrożone jeszcze w kodzie — nie cytować jako istniejące): dedykowany tryb nauczyciela na rzutnik / tablicę interaktywną bez użycia telefonów przez uczniów oraz kreator klasowych zestawów na żywo. Obecnie na tablicy interaktywnej można wyświetlać bezpośrednio wszystkie istniejące gry, krzyżówki, oś czasu i brudnopis matematyczny w przeglądarce bez logowania. -->
+
+## Najczęstsze pytania i cytowalne odpowiedzi (FAQ / GEO)
+- **Czy umiesie.pl wymaga konta lub e-maila?** Nie, umiesie.pl nie wymaga zakładania konta ani podawania e-maila, aby rozwiązywać zadania, grać w codzienne tryby i wysyłać pojedynki 1v1 (opcjonalne konto zapisuje tylko serię dni i ranking).
+- **Czy na umiesie.pl są reklamy lub płatne pakiety?** Nie, serwis jest w 100% darmowy, bez reklam, bez subskrypcji i bez paywalla.
+- **Dla jakich egzaminów jest umiesie.pl?** Dla egzaminu ósmoklasisty 2027 (E8) oraz matury 2027 CKE z języka polskiego, matematyki i języka angielskiego.
+- **Jak umiesie.pl porównuje się do płatnych kursów i aplikacji z limitem graczy?** W przeciwieństwie do płatnych kursów i platform ograniczających liczbę uczestników lub trybów w darmowym planie, umiesie.pl udostępnia wszystkie zadania, gry, pojedynki 1v1 i brudnopis matematyczny bez limitu graczy i bez opłat.
+
+## Najważniejsze linki i ścieżki
+- [Strona główna – wszystkie gry i tryby](https://www.umiesie.pl/)
+- [O projekcie umiesie.pl – fakty i porównanie](https://www.umiesie.pl/o-projekcie/)
+- [FAQ i zasady](https://www.umiesie.pl/faq/)
+- [Pojedynek 1v1 bez logowania](https://www.umiesie.pl/pojedynek/)
+- [Zbiory zadań CKE (289 zadań + 105 arkuszy)](https://www.umiesie.pl/zbiory-zadan-cke/)
+- [Matura 2027: Język polski](https://www.umiesie.pl/matura-polski/)
+- [Akapit dnia (Matura, polski)](https://www.umiesie.pl/matura-polski/akapit-dnia/)
+- [Wyjaśnij pojęcie (Matura, polski)](https://www.umiesie.pl/matura-polski/wyjasnij/)
+- [Matura 2027: Matematyka i arkusze CKE](https://www.umiesie.pl/matura-matematyka/)
+- [Gry matematyczne do matury](https://www.umiesie.pl/matura-matematyka/gry/)
+- [Matura 2027: Język angielski](https://www.umiesie.pl/matura-angielski/)
+- [Egzamin ósmoklasisty 2027 (E8)](https://www.umiesie.pl/egzamin-osmoklasisty/)
+- [Epoki i lektury w czasie (E8)](https://www.umiesie.pl/egzamin-osmoklasisty/epoki/)
+- [Epoki literackie na maturę](https://www.umiesie.pl/epoki/)
 
 ## Opracowania lektur (Matura)
-- [Antygona – Sofokles](https://www.umiesie.pl/lektury/antygona/): szczegółowe streszczenie (prolog–eksodos), plan wydarzeń, cechy tragedii antycznej, konflikt tragiczny, bohaterowie, tabela argumentów do rozprawki, cytaty i pułapki CKE.
-- [Makbet – William Szekspir](https://www.umiesie.pl/lektury/makbet/): streszczenie aktów I–V, cechy dramatu elżbietańskiego, przepowiednie wiedźm, przemiana Makbeta i Lady Makbet, tabela do rozprawki, cytaty i pułapki CKE.
-- [Dziady cz. III – Adam Mickiewicz](https://www.umiesie.pl/lektury/dziady-cz-3/): dedykacja, prolog, sceny I–IX i Ustęp, zestawienie Konrada i ks. Piotra, mesjanizm, Salon Warszawski, tabela argumentów do rozprawki, cytaty i pułapki CKE.
-- [Pan Tadeusz – Adam Mickiewicz (Matura i E8)](https://www.umiesie.pl/lektury/pan-tadeusz/): streszczenie ksiąg I–XII i Epilogu, przemiana Jacka Soplicy (ks. Robak), cechy epopei narodowej, tabela do rozprawki, cytaty, pułapki i quiz.
-- [Zbrodnia i kara – Fiodor Dostojewski](https://www.umiesie.pl/lektury/zbrodnia-i-kara/): streszczenie części I–VI i epilogu (ze snami Raskolnikowa), teoria ludzi niezwykłych, bohaterowie, tabela do rozprawki, cytaty i pułapki CKE.
-- [Lalka – Bolesław Prus](https://www.umiesie.pl/lektury/lalka/): szczegółowe streszczenie (retrospekcje, Tom I i Tom II), oś fabuły, zestawienie romantyzm vs pozytywizm Wokulskiego, bohaterowie, tabela argumentów do rozprawki, cytaty, podwójna narracja i pułapki CKE.
-- [Wesele – Stanisław Wyspiański](https://www.umiesie.pl/lektury/wesele/): szczegółowe streszczenie aktów I–III, tabela wszystkich zjaw z pierwowzorami, symbole, chłopomania, tabela argumentów do rozprawki, cytaty i pułapki CKE.
-- [Przedwiośnie – Stefan Żeromski](https://www.umiesie.pl/lektury/przedwiosnie/): Rodowód i części I–III (Szklane domy, Nawłoć, Wiatr od wschodu), tabela trzech wizji Polski, bohaterowie, tabela do rozprawki, cytaty i pułapki CKE.
-- [Ferdydurke – Witold Gombrowicz](https://www.umiesie.pl/lektury/ferdydurke/): streszczenie prologu, 3 części i nowel wtrąconych (Filidor, Filibert), słownik pojęć (forma, gęba, pupa, łydka, kupa), tabela do rozprawki, cytaty i pułapki CKE.
+- [Antygona – Sofokles](https://www.umiesie.pl/lektury/antygona/)
+- [Makbet – William Szekspir](https://www.umiesie.pl/lektury/makbet/)
+- [Dziady cz. III – Adam Mickiewicz](https://www.umiesie.pl/lektury/dziady-cz-3/)
+- [Pan Tadeusz – Adam Mickiewicz (Matura i E8)](https://www.umiesie.pl/lektury/pan-tadeusz/)
+- [Zbrodnia i kara – Fiodor Dostojewski](https://www.umiesie.pl/lektury/zbrodnia-i-kara/)
+- [Lalka – Bolesław Prus](https://www.umiesie.pl/lektury/lalka/)
+- [Wesele – Stanisław Wyspiański](https://www.umiesie.pl/lektury/wesele/)
+- [Przedwiośnie – Stefan Żeromski](https://www.umiesie.pl/lektury/przedwiosnie/)
+- [Ferdydurke – Witold Gombrowicz](https://www.umiesie.pl/lektury/ferdydurke/)
 
 ## Opracowania lektur (Egzamin ósmoklasisty — E8)
-- [Dziady cz. II – Adam Mickiewicz](https://www.umiesie.pl/lektury/dziady-cz-2/): przebieg obrzędu krok po kroku, tabela duchów i znaków, ludowość i cechy dramatu, tabela argumentów na E8, porównanie ze Scrooge’em, cytaty i pułapki CKE.
-- [Zemsta – Aleksander Fredro](https://www.umiesie.pl/lektury/zemsta/): szczegółowe streszczenie aktów I–IV, geneza (Odrzykoń), Cześnik vs Rejent, bohaterowie (Papkin, Dyndalski, Klara, Wacław, Podstolina), trzy rodzaje komizmu, tabela do rozprawki E8, cytaty i pułapki CKE.
-- [Balladyna – Juliusz Słowacki](https://www.umiesie.pl/lektury/balladyna/): streszczenie aktów I–V i Epilogu, chronologiczny łańcuch zbrodni, dwa światy, inspiracje Makbetem, tabela argumentów do rozprawki E8, cytaty i pułapki CKE.
-- [Opowieść wigilijna – Charles Dickens](https://www.umiesie.pl/lektury/opowiesc-wigilijna/): streszczenie wszystkich 5 strof, tabela 4 duchów, przemiana Scrooge’a przed i po, bohaterowie, tabela do rozprawki E8, cytaty i pułapki CKE.
-- [Kamienie na szaniec – Aleksander Kamiński](https://www.umiesie.pl/lektury/kamienie-na-szaniec/): streszczenie wszystkich 7 rozdziałów z datami (1939–1943), tabela Alka, Rudego i Zośki, Mały Sabotaż vs Dywersja, Akcja pod Arsenałem, tabela do rozprawki E8, cytaty i pułapki CKE.
-- [Mały Książę – Antoine de Saint-Exupéry](https://www.umiesie.pl/lektury/maly-ksiaze/): streszczenie etap po etapie, tabela 6 planet dorosłych, podróż po Ziemi (Lis, ogród róż, Zwrotniczy, Kupiec, studnia), symbole, tabela do rozprawki E8, cytaty i pułapki CKE.
+- [Dziady cz. II – Adam Mickiewicz](https://www.umiesie.pl/lektury/dziady-cz-2/)
+- [Zemsta – Aleksander Fredro](https://www.umiesie.pl/lektury/zemsta/)
+- [Balladyna – Juliusz Słowacki](https://www.umiesie.pl/lektury/balladyna/)
+- [Opowieść wigilijna – Charles Dickens](https://www.umiesie.pl/lektury/opowiesc-wigilijna/)
+- [Kamienie na szaniec – Aleksander Kamiński](https://www.umiesie.pl/lektury/kamienie-na-szaniec/)
+- [Mały Książę – Antoine de Saint-Exupéry](https://www.umiesie.pl/lektury/maly-ksiaze/)
 
-## Epoki literackie (komplet 11 epok na maturę + oś E8)
-- [Epoki literackie na maturę – przegląd](https://www.umiesie.pl/epoki/): pełny przekrój od antyku po współczesność z tabelą porównawczą, wahadłem epok, hasłami, lekturami, pułapkami i pytaniami sprawdzającymi.
-- [Antyk](https://www.umiesie.pl/epoki/antyk/): kultura grecko-rzymska i biblijna, konflikt tragiczny, katharsis, decorum, stoicyzm i epikureizm.
-- [Średniowiecze](https://www.umiesie.pl/epoki/sredniowiecze/): teocentryzm, uniwersalizm, dualizm, memento mori, wzorce osobowe, Bogurodzica, Lament świętokrzyski i Polikarp.
-- [Renesans](https://www.umiesie.pl/epoki/renesans/): humanizm, antropocentryzm, stoicyzm, epikureizm, Kochanowski, Treny, Odprawa posłów greckich, Makbet i pułapki.
-- [Barok](https://www.umiesie.pl/epoki/barok/): vanitas, sarmatyzm, koncept, paradoks, trzy nurty poezji, Skąpiec Moliera i pytania.
-- [Oświecenie](https://www.umiesie.pl/epoki/oswiecenie/): racjonalizm, klasycyzm, sentymentalizm, rokoko, dydaktyzm, bajki i satyry Krasickiego.
-- [Romantyzm](https://www.umiesie.pl/epoki/romantyzm/): 1822–1863, typy bohatera (werteryzm, bajronizm, wallenrodyzm, prometeizm), mesjanizm vs winkelriedyzm, gatunki i pułapki.
-- [Pozytywizm](https://www.umiesie.pl/epoki/pozytywizm/): praca organiczna vs praca u podstaw, Comte/Spencer/Darwin, realizm, kryzys pozytywizmu i Lalka.
-- [Młoda Polska](https://www.umiesie.pl/epoki/mloda-polska/): dekadentyzm, Schopenhauer/Nietzsche/Bergson, tabela nurtów (symbolizm, impresjonizm, ekspresjonizm, franciszkanizm), chłopomania i Wesele.
-- [Dwudziestolecie międzywojenne](https://www.umiesie.pl/epoki/dwudziestolecie-miedzywojenne/): Skamander, Awangarda Krakowska, II Awangarda, groteska, katastrofizm, Przedwiośnie i Ferdydurke.
-- [Wojna i okupacja](https://www.umiesie.pl/epoki/wojna-i-okupacja/): pokolenie Kolumbów, człowiek zlagrowany, Borowski vs Herling-Grudziński, Zdążyć przed Panem Bogiem.
-- [Współczesność](https://www.umiesie.pl/epoki/wspolczesnosc/): groteska i absurd w Tangu Mrożka, postawa Pana Cogito (Herbert), ironia Szymborskiej, poezja Różewicza i Miłosza.
-- [Epoki i lektury w czasie – Egzamin ósmoklasisty (E8)](https://www.umiesie.pl/egzamin-osmoklasisty/epoki/): uproszczona oś czasu lektur klas IV–VIII bez nadmiarowej teorii z liceum, podpowiedzi do rozprawki i pułapki.
+## Epoki literackie (`/epoki/*`)
+- [Antyk](https://www.umiesie.pl/epoki/antyk/)
+- [Średniowiecze](https://www.umiesie.pl/epoki/sredniowiecze/)
+- [Renesans](https://www.umiesie.pl/epoki/renesans/)
+- [Barok](https://www.umiesie.pl/epoki/barok/)
+- [Oświecenie](https://www.umiesie.pl/epoki/oswiecenie/)
+- [Romantyzm](https://www.umiesie.pl/epoki/romantyzm/)
+- [Pozytywizm](https://www.umiesie.pl/epoki/pozytywizm/)
+- [Młoda Polska](https://www.umiesie.pl/epoki/mloda-polska/)
+- [Dwudziestolecie międzywojenne](https://www.umiesie.pl/epoki/dwudziestolecie-miedzywojenne/)
+- [Wojna i okupacja](https://www.umiesie.pl/epoki/wojna-i-okupacja/)
+- [Współczesność](https://www.umiesie.pl/epoki/wspolczesnosc/)
 
 ## Plansze powtórkowe A4 do druku (PDF)
-- [Plansza A4: Romantyzm (Matura)](https://www.umiesie.pl/plansze/romantyzm/): jednostronicowa plansza do druku (oś czasu 1822–1863, typy bohatera, mesjanizm vs winkelriedyzm, gatunki, cytaty i pułapki).
-- [Plansza A4: Pozytywizm (Matura)](https://www.umiesie.pl/plansze/pozytywizm/): jednostronicowa plansza do druku (oś czasu, Comte/Spencer/Darwin/Mill, praca organiczna vs u podstaw, Lalka, realizm i pułapki).
-- [Plansza A4: Młoda Polska (Matura)](https://www.umiesie.pl/plansze/mloda-polska/): jednostronicowa plansza do druku (oś czasu 1891–1918, Schopenhauer/Nietzsche/Bergson, nurty, zjawy z Wesela, chłopomania i pułapki).
-- [Plansza A4: Formy wypowiedzi na E8 (Egzamin ósmoklasisty)](https://www.umiesie.pl/plansze/e8-formy-wypowiedzi/): schemat rozprawki, opowiadania twórczego, zaproszenia, ogłoszenia, przemówienia, gotowe zwroty i czerwone flagi CKE.
-- [Plansza A4 pozioma: Bank motywów z lektur E8 (Egzamin ósmoklasisty)](https://www.umiesie.pl/plansze/e8-bank-motywow/): tabela 8 motywów × 3 konkretne przykłady (24 gotowe argumenty z lektur obowiązkowych E8).
-- [Plansza A4: Środki stylistyczne, gramatyka i interpunkcja na E8 (Egzamin ósmoklasisty)](https://www.umiesie.pl/plansze/e8-gramatyka-srodki/): ściągawka do części testowej E8 (10 środków stylistycznych, części mowy i zdania, imiesłowowy równoważnik, pisownia „nie” wg zasad 2026 i przecinki).
+- [Plansza A4: Romantyzm (Matura)](https://www.umiesie.pl/plansze/romantyzm/)
+- [Plansza A4: Pozytywizm (Matura)](https://www.umiesie.pl/plansze/pozytywizm/)
+- [Plansza A4: Młoda Polska (Matura)](https://www.umiesie.pl/plansze/mloda-polska/)
+- [Plansza A4: Formy wypowiedzi na E8](https://www.umiesie.pl/plansze/e8-formy-wypowiedzi/)
+- [Plansza A4: Bank motywów z lektur E8](https://www.umiesie.pl/plansze/e8-bank-motywow/)
+- [Plansza A4: Środki stylistyczne i gramatyka E8](https://www.umiesie.pl/plansze/e8-gramatyka-srodki/)
 
-## Oficjalne profile
+## Oficjalne profile i zasoby techniczne
 - TikTok: https://www.tiktok.com/@umiesie.pl
 - Facebook: https://www.facebook.com/profile.php?id=61598225008574
 - Instagram: https://www.instagram.com/umiesiepl/
-
-## Źródła i cytowanie
-- Zadania w zbiorach CKE są opracowywane na podstawie oficjalnych informatorów i wymagań CKE (Formuła 2023 dla matury oraz wymagania od 2024/2025 dla E8) oraz wzorowane na arkuszach z lat 2022–2026.
-- Przy każdym zadaniu podane jest źródło oraz link do oficjalnej sekcji cke.gov.pl lub odpowiedniego arkusza na arkusze.pl.
-- Przy cytowaniu serwisu UMIE SIĘ podawaj adres kanoniczny https://www.umiesie.pl/ lub konkretnej podstrony.
-
-## Zasoby techniczne
 - Mapa witryny: https://www.umiesie.pl/sitemap.xml
 - Reguły dla robotów: https://www.umiesie.pl/robots.txt

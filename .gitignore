@@ -1,4 +1,8 @@
 node_modules/
 public/
+dist/
+.playwright-cli/
+.aistudio/
 .env
 .env.local
+.DS_Store

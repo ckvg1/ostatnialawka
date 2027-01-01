@@ -100,7 +100,8 @@ function verdictMeta(verdict, passed) {
 
 export async function mountCkeCollection(host, ctx) {
   if (!host) return { refresh() {} };
-  const { supabase, exam, subject, getAccessToken, esc, toast, onWin, isSolved } = ctx;
+  const { supabase, exam, subject, getAccessToken, esc, toast, onWin, isSolved, onOpenDuel } = ctx;
+  const duelCategoryId = `${exam === "e8" ? "e8" : "mat"}-${subject === "matematyka" ? "ma" : subject === "angielski" ? "en" : "pl"}`;
   const links = getCkeLinks(exam, subject);
   const openTasks = subject === "matematyka" ? getMathOpenTasks(exam) : [];
   const hasOpenTasks = openTasks.length > 0;
@@ -410,6 +411,11 @@ export async function mountCkeCollection(host, ctx) {
               : ""
           }
         </div>
+        ${
+          onOpenDuel
+            ? `<div class="actions" style="margin-top:12px;justify-content:flex-start"><button type="button" class="btn alt" data-open-duel="${esc(duelCategoryId)}">Rzuć wyzwanie znajomemu (1v1)</button></div>`
+            : ""
+        }
       </div>
 
       ${filtered
@@ -634,6 +640,9 @@ export async function mountCkeCollection(host, ctx) {
     host.querySelector(".cke-col-cat")?.addEventListener("change", (e) => {
       activeCat = e.target.value;
       render();
+    });
+    host.querySelectorAll("[data-open-duel]").forEach((btn) => {
+      btn.addEventListener("click", () => onOpenDuel?.(btn.dataset.openDuel));
     });
 
     host.querySelectorAll("[data-col-id]").forEach((btn) => {

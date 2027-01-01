@@ -13,6 +13,7 @@ import {
 } from "node:fs";
 
 rmSync("public", { recursive: true, force: true });
+rmSync("dist", { recursive: true, force: true });
 mkdirSync("public");
 const files = [
   "index.html",
@@ -25,6 +26,7 @@ const files = [
   "llms.txt",
   "sitemap.xml",
   "og.png",
+  "og-image.png",
   "fonts",
   "lektury",
   "epoki",
@@ -34,6 +36,9 @@ const files = [
   "matura-angielski",
   "egzamin-osmoklasisty",
   "zbiory-zadan-cke",
+  "o-projekcie",
+  "pojedynek",
+  "faq",
 ];
 for (const file of files) {
   if (existsSync(file)) cpSync(file, `public/${file}`, { recursive: true });
@@ -59,6 +64,14 @@ const html = readFileSync("public/index.html", "utf8")
   .replace('href="style.css"', `href="style.css?v=${cssVer}"`)
   .replace('src="dist/app.js"', `src="dist/app.js?v=${jsVer}"`);
 writeFileSync("public/index.html", html, "utf8");
+
+if (existsSync("api")) {
+  writeFileSync(
+    "api/_index-shell.js",
+    `// Plik generowany automatycznie podczas npm run build — nie edytuj ręcznie.\nexport const INDEX_HTML = ${JSON.stringify(html)};\n`,
+    "utf8",
+  );
+}
 
 if (existsSync("sw.js")) {
   const buildVer = createHash("sha256")

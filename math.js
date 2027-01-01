@@ -1,7 +1,7 @@
 // Matematyka na czas: proste działania, coraz krótszy czas, 3 życia.
 const MATH_ID = "math-sprint";
 
-export function initMath({ esc, onWin, onPractice, isSolved }) {
+export function initMath({ esc, onWin, onPractice, isSolved, onOpenDuel }) {
   const host = document.getElementById("view-math");
   if (!host) return;
 
@@ -230,8 +230,19 @@ export function initMath({ esc, onWin, onPractice, isSolved }) {
     const eq = host.querySelector("#math-eq");
     const status = host.querySelector("#math-status");
     const go = host.querySelector("#math-go");
+    const stage = host.querySelector("#math-stage");
     if (eq) eq.textContent = gained ? `Koniec · ${gained} pkt` : "Koniec";
     if (go) go.textContent = "Jeszcze raz";
+    if (onOpenDuel && stage && !stage.querySelector("[data-math-duel]")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn alt";
+      btn.dataset.mathDuel = "1";
+      btn.style.marginTop = "10px";
+      btn.textContent = "Rzuć wyzwanie znajomemu (1v1)";
+      btn.addEventListener("click", () => onOpenDuel("mat-ma"));
+      stage.appendChild(btn);
+    }
     if (gained <= 0) {
       if (status) status.textContent = "Zero punktów — to podejście się nie liczy. Spróbuj od nowa.";
       return;

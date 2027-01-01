@@ -61,6 +61,13 @@
       "icons": [{ "src": "/icons/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
+      "name": "Pojedynek 1v1",
+      "short_name": "Pojedynek",
+      "description": "Rzuć znajomym wyzwanie przez link bez logowania",
+      "url": "/?tab=duel",
+      "icons": [{ "src": "/icons/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
       "name": "Zbiory zadań CKE",
       "short_name": "Zbiór CKE",
       "description": "Zadania maturalne i E8 zawsze pod ręką",

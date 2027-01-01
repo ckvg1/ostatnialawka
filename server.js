@@ -1,4 +1,5 @@
 import express from "express";
+import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
@@ -11,6 +12,13 @@ import {
   handleGradeEmail,
 } from "./essay-grader.js";
 import { handleMathQuota, handleGradeMath } from "./math-grader.js";
+import { decodeDuelPayload, getDuelCategory } from "./duel-core.js";
+import {
+  SITE_URL,
+  getDuelPreviewSeo,
+  getSeoForAppState,
+  injectSeoIntoHtml,
+} from "./seo-config.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -133,6 +141,56 @@ app.get("/api/math-quota", async (req, res) => {
 
 app.use("/api", (_req, res) => {
   res.status(404).json({ error: "Nie znaleziono endpointu." });
+});
+
+function readPublicIndexHtml() {
+  const builtPath = path.join(publicDir, "index.html");
+  const fallbackPath = path.join(__dirname, "index.html");
+  try {
+    return fs.readFileSync(fs.existsSync(builtPath) ? builtPath : fallbackPath, "utf8");
+  } catch {
+    return "";
+  }
+}
+
+// Serwerowe wstrzykiwanie metadanych OG/Twitter dla linków ?duel=... oraz widoków z parametrami
+// (boty Discorda, Messengera, WhatsAppa, Facebooka i X nie wykonują JavaScriptu).
+app.get(["/", "/index.html", "/pojedynek", "/pojedynek/"], (req, res, next) => {
+  const hasDuel = Object.prototype.hasOwnProperty.call(req.query, "duel");
+  const hasAppParams =
+    typeof req.query.exam === "string" ||
+    typeof req.query.subject === "string" ||
+    typeof req.query.tab === "string";
+
+  if (!hasDuel && !hasAppParams) {
+    return next();
+  }
+
+  const baseHtml = readPublicIndexHtml();
+  if (!baseHtml) return next();
+
+  let seo;
+  let ogUrl = `${SITE_URL}/`;
+  if (hasDuel) {
+    const rawDuel = typeof req.query.duel === "string" ? req.query.duel : "";
+    const decoded = rawDuel ? decodeDuelPayload(rawDuel) : { ok: false };
+    const duelData = decoded.ok ? decoded.data : null;
+    const categoryLabel = duelData
+      ? getDuelCategory(duelData.categoryId)?.label || duelData.categoryId
+      : "";
+    seo = getDuelPreviewSeo({ duelData, categoryLabel });
+    ogUrl = rawDuel ? `${SITE_URL}/?duel=${encodeURIComponent(rawDuel)}` : `${SITE_URL}/pojedynek/`;
+  } else {
+    seo = getSeoForAppState({
+      exam: req.query.exam === "e8" ? "e8" : "matura",
+      subject: typeof req.query.subject === "string" ? req.query.subject : "polski",
+      tab: typeof req.query.tab === "string" ? req.query.tab : "game",
+    });
+  }
+
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
+  return res.status(200).send(injectSeoIntoHtml(baseHtml, seo, ogUrl));
 });
 
 app.use(

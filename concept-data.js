@@ -1,7 +1,43 @@
-// concept-data.js – 37-dniowy bank codziennych pojęć do trybu „Wyjaśnij” (matura z języka polskiego).
+// concept-data.js – 40-dniowy bank codziennych pojęć do trybu „Wyjaśnij” (matura z języka polskiego).
 // Współdzielony między serwerem (autorytatywna weryfikacja) a przeglądarką.
 
 export const CONCEPT_PROMPTS = [
+  {
+    publish_date: "2026-12-24",
+    category: "Epoka / nurt",
+    term: "Kalokagatia",
+    hint: "Połącz greckie słowa oznaczające piękno i dobro moralne z antycznym ideałem bohatera.",
+    checklist: [
+      "Wyjaśnienie pojęcia (harmonia piękna zewnętrznego i szlachetności duchowej)",
+      "Wskazanie epoki lub źródła (antyk grecki, etos rycerski)",
+      "Przykład z lektury (np. Achilles lub Hektor w „Iliadzie”)",
+    ],
+    sample: "Kalokagatia (od gr. kalos kagathos — piękny i dobry) to starożytny grecki ideał wychowawczy i estetyczny, łączący sprawność oraz piękno ciała z cnotą moralną i odwagą. Wzorzec ten widać m.in. w „Iliadzie” Homera, gdzie herosi tacy jak Hektor czy Achilles łączą męstwo i szlachetny wygląd z poczuciem honoru wobec wspólnoty.",
+  },
+  {
+    publish_date: "2026-12-25",
+    category: "Epoka / nurt",
+    term: "Katastrofizm",
+    hint: "Skąd brały się przeczucia zagłady w latach 30. XX wieku i jakie obrazy je wyrażają?",
+    checklist: [
+      "Wyjaśnienie sensu (przeczucie nieuchronnego kryzysu cywilizacji i zagłady wartości)",
+      "Osadzenie w czasie (dwudziestolecie międzywojenne, zwłaszcza lata 30.)",
+      "Przykład literacki lub nawiązanie (np. poezja Józefa Czechowicza, twórczość Witkacego lub „Apokalipsa św. Jana”)",
+    ],
+    sample: "Katastrofizm to nurt światopoglądowy i artystyczny — szczególnie wyraźny w latach 30. XX wieku — wyrażający przekonanie o nadchodzącym upadku cywilizacji, kryzysie kultury i zagrożeniu totalitarną wojną. Korzenie sięgają biblijnej „Apokalipsy św. Jana”, a w XX-leciu międzywojennym wizje zagłady pojawiały się m.in. w wierszach Józefa Czechowicza czy dramatach Stanisława Ignacego Witkiewicza.",
+  },
+  {
+    publish_date: "2026-12-26",
+    category: "Epoka / nurt",
+    term: "Teocentryzm",
+    hint: "Kto lub co znajduje się w centrum zainteresowania kultury średniowiecznej i jakie wzorce z tego wynikają?",
+    checklist: [
+      "Wyjaśnienie sensu (Bóg w centrum ludzkiego myślenia, sztuki i hierarchii wartości)",
+      "Wskazanie epoki (średniowiecze, kontrast z renesansowym antropocentryzmem)",
+      "Przykład z lektury (np. „Bogurodzica”, „Lament świętokrzyski” lub „Pieśń o Rolandzie”)",
+    ],
+    sample: "Teocentryzm (od gr. theos — Bóg) to światopogląd dominujący w średniowieczu, według którego Bóg jest źródłem wszelkiego bytu, najwyższą wartością i celem życia człowieka. Sztuka i literatura miały służyć zbawieniu (m.in. poprzez anonimowość twórców), co widać w „Bogurodzicy”, „Lamencie świętokrzyskim” czy wzorcu idealnego rycerza w „Pieśni o Rolandzie”.",
+  },
   {
     publish_date: "2026-12-27",
     category: "Motyw",

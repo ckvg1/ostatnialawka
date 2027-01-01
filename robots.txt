@@ -30,7 +30,15 @@ User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
 
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
 User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: DuckAssistBot
 Allow: /
 Disallow: /api/
 
@@ -39,3 +47,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://www.umiesie.pl/sitemap.xml
+# llms.txt: https://www.umiesie.pl/llms.txt

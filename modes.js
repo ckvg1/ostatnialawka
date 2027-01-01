@@ -19,6 +19,54 @@ export function scoreGuess(guess, target) {
 
 const POLISH_ALPHA = "AĄBCĆDEĘFGHIJKLŁMNŃOÓPRSŚTUWYZŹŻ".split("");
 
+const QUOTE_MATURA_FALLBACK = [
+  {
+    publish_date: "2026-12-24",
+    title: "Matura · Lektura obowiązkowa",
+    payload: {
+      text: "„Ja kocham cały naród! — objąłem w ramiona / Wszystkie przeszłe i przyszłe jego pokolenia…”",
+      options: [
+        "Konrad w „Dziadach” cz. III Adama Mickiewicza",
+        "Stanisław Wokulski w „Lalce” Bolesława Prusa",
+        "Cezary Baryka w „Przedwiośniu” Stefana Żeromskiego",
+        "Kreon w „Antygonie” Sofoklesa",
+      ],
+      answer: 0,
+      note: "Fragment Wielkiej Improwizacji (scena II, akt I „Dziadów” cz. III) — wyraz romantycznego prometeizmu i poczucia odpowiedzialności jednostki za los narodu.",
+    },
+  },
+  {
+    publish_date: "2026-12-25",
+    title: "Matura · Lektura obowiązkowa",
+    payload: {
+      text: "„Współkochać przyszłam, nie współnienawidzić.”",
+      options: [
+        "Antygona w dramacie Sofoklesa",
+        "Lady Makbet w tragedii Williama Szekspira",
+        "Izabela Łęcka w „Lalce” Bolesława Prusa",
+        "Rachel w „Weselu” Stanisława Wyspiańskiego",
+      ],
+      answer: 0,
+      note: "Słynna replika Antygony wobec Kreona — wyznacza granicę między prawem moralnym i miłością rodzinną a bezdusznym prawem państwowym.",
+    },
+  },
+  {
+    publish_date: "2026-12-26",
+    title: "Matura · Lektura obowiązkowa",
+    payload: {
+      text: "„Pan Bóg już chce zgasić świeczkę, a ja muszę szybko osłonić płomień, wykorzystując Jego chwilową nieuwagę.”",
+      options: [
+        "Marek Edelman w reportażu „Zdążyć przed Panem Bogiem” Hanny Krall",
+        "Doktor Bernard Rieux w „Dżumie” Alberta Camusa",
+        "Ignacy Rzecki w „Lalce” Bolesława Prusa",
+        "Szymon Gajowiec w „Przedwiośniu” Stefana Żeromskiego",
+      ],
+      answer: 0,
+      note: "Tak Marek Edelman tłumaczy sens pracy kardiologa — „wyścig z Panem Bogiem” o uratowanie choćby jednego życia więcej.",
+    },
+  },
+];
+
 export async function initModes({
   supabase,
   toast,
@@ -43,7 +91,16 @@ export async function initModes({
 
   renderHangman(of("hangman"), { toast, esc, onWin, onPractice, isSolved, today });
   renderWordle(of("wordle"), { toast, esc, onWin, onPractice, isSolved, today });
-  renderQuote(of("quote"), { toast, esc, onWin, onPractice, isSolved, today });
+
+  const quoteMap = new Map(
+    QUOTE_MATURA_FALLBACK.filter((r) => r.publish_date <= day).map((r) => [r.publish_date, r]),
+  );
+  of("quote").forEach((r) => quoteMap.set(r.publish_date, r));
+  const mergedQuotes = [...quoteMap.values()].sort((a, b) =>
+    b.publish_date.localeCompare(a.publish_date),
+  );
+  renderQuote(mergedQuotes, { toast, esc, onWin, onPractice, isSolved, today });
+
   const timelineDb = of("timeline");
   const timelineMap = new Map(
     TIMELINE_MATURA_FALLBACK.filter((r) => r.publish_date <= day).map((r) => [r.publish_date, r]),

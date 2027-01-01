@@ -6,6 +6,7 @@ import { aktualizujLicznik } from "./countdown.js";
 import { createRanking } from "./ranking.js";
 import { paintSprites, confetti } from "./pixel.js";
 import { initPWA } from "./pwa.js";
+import { getSeoForAppState } from "./seo-config.js";
 
 /* 0. KONFIGURACJA SUPABASE */
 const SUPABASE_URL = "https://vylogarnwfjresndekej.supabase.co";
@@ -203,6 +204,7 @@ const POLISH_TABS = new Set([
   "essay",
   "concept",
   "col-mat-pl",
+  "duel",
   "ranking",
   "admin",
 ]);
@@ -214,6 +216,7 @@ const MATH_TABS = new Set([
   "math-solutions",
   "exams",
   "col-mat-ma",
+  "duel",
   "ranking",
   "admin",
 ]);
@@ -224,6 +227,7 @@ const ENGLISH_TABS = new Set([
   "en-tenses",
   "en-email",
   "col-mat-en",
+  "duel",
   "ranking",
   "admin",
 ]);
@@ -234,6 +238,7 @@ const E8_POLISH_TABS = new Set([
   "e8-pl-timeline",
   "e8-pl-study",
   "col-e8-pl",
+  "duel",
   "ranking",
   "admin",
 ]);
@@ -244,6 +249,7 @@ const E8_MATH_TABS = new Set([
   "e8-math-speed",
   "e8-info",
   "col-e8-ma",
+  "duel",
   "ranking",
   "admin",
 ]);
@@ -254,6 +260,7 @@ const E8_ENGLISH_TABS = new Set([
   "e8-en-tenses",
   "e8-en-email",
   "col-e8-en",
+  "duel",
   "ranking",
   "admin",
 ]);
@@ -305,11 +312,35 @@ function switchTab(tabName) {
     ensureE8Modes();
   }
   if (tabName.startsWith("col-")) ensureCkeCollection(tabName);
+  if (tabName === "duel") {
+    ensureDuel().then((ctrl) => ctrl?.syncContext?.());
+  }
+  updateDocumentSeo(tabName);
+}
+
+function updateDocumentSeo(tabName) {
+  const activeTab =
+    tabName ||
+    document.querySelector(".tab-view:not(.hidden)")?.id?.replace("view-", "") ||
+    getDefaultTabForSubject(subject, exam);
+  const seo = getSeoForAppState({ exam, subject, tab: activeTab });
+  if (seo.title) document.title = seo.title;
+  const setMeta = (selector, value) => {
+    const el = document.querySelector(selector);
+    if (el && value) el.setAttribute("content", value);
+  };
+  setMeta('meta[name="description"]', seo.description);
+  setMeta('meta[property="og:title"]', seo.ogTitle || seo.title);
+  setMeta('meta[property="og:description"]', seo.ogDescription || seo.description);
+  setMeta('meta[name="twitter:title"]', seo.ogTitle || seo.title);
+  setMeta('meta[name="twitter:description"]', seo.ogDescription || seo.description);
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical && seo.canonical) canonical.setAttribute("href", seo.canonical);
 }
 
 // Zapamiętuje miejsce w adresie, żeby odświeżenie nie cofało na start.
 function rememberPlace(tab) {
-  if (tab === "admin") return;
+  if (tab === "admin" || tab === "duel") return;
   const url = new URL(location.href);
   url.searchParams.set("exam", exam);
   url.searchParams.set("subject", subject);
@@ -399,6 +430,7 @@ function switchSubject(name) {
   if (exam === "matura" && subject === "angielski") ensureEnglishModes("matura");
   if (exam === "e8" && subject === "angielski") ensureEnglishModes("e8");
   if (exam === "e8" && subject !== "angielski") ensureE8Modes();
+  if (id === "duel") duelController?.syncContext?.();
   if (!allowed.has(id)) switchTab(getDefaultTabForSubject(subject));
   else switchTab(id);
 }
@@ -598,6 +630,7 @@ async function ensureCkeCollection(tabName) {
           toast: showToast,
           onWin: awardModeWin,
           isSolved: hasSolved,
+          onOpenDuel: (catId) => openDuel(catId),
         },
       );
       return collectionControllers[tabName];
@@ -608,6 +641,40 @@ async function ensureCkeCollection(tabName) {
       return null;
     });
   return collectionLoadings[tabName];
+}
+
+let duelController = null;
+let duelLoading = null;
+async function ensureDuel() {
+  if (duelController) return duelController;
+  if (duelLoading) return duelLoading;
+  duelLoading = import("./duel.js")
+    .then(({ initDuel }) => {
+      duelController = initDuel({
+        host: document.getElementById("view-duel"),
+        toast: showToast,
+        onOpenDuelTab: () => switchTab("duel"),
+        getCurrentContext: () => ({ exam, subject }),
+      });
+      return duelController;
+    })
+    .catch((err) => {
+      console.error("Błąd ładowania pojedynku 1v1:", err);
+      duelLoading = null;
+      return null;
+    });
+  return duelLoading;
+}
+
+async function openDuel(categoryId) {
+  const ctrl = await ensureDuel();
+  if (!ctrl) return;
+  if (categoryId) {
+    ctrl.openWithCategory(categoryId);
+    return;
+  }
+  const { getDuelCategoryId } = await import("./duel-core.js");
+  ctrl.openWithCategory(getDuelCategoryId(exam, subject));
 }
 
 // Inicjalizacja aplikacji i Supabase
@@ -775,6 +842,7 @@ async function initApp() {
     onWin: awardModeWin,
     onPractice: showToast,
     isSolved: hasSolved,
+    onOpenDuel: (catId) => openDuel(catId),
   });
 
   const route = new URLSearchParams(location.search);
@@ -788,6 +856,21 @@ async function initApp() {
   switchExam(exam);
   const allowedTabs = getTabsForSubject(subject, exam);
   if (allowedTabs.has(requestedTab)) switchTab(requestedTab);
+
+  // Obsługa przychodzącego linku do pojedynku 1v1 (`?duel=...` lub `#/pojedynek?d=...`)
+  const hasDuelLink =
+    route.has("duel") ||
+    (location.hash.includes("pojedynek") && location.hash.includes("d="));
+  if (hasDuelLink) {
+    const ctrl = await ensureDuel();
+    ctrl?.checkIncomingUrl?.();
+  }
+  window.addEventListener("hashchange", async () => {
+    if (location.hash.includes("pojedynek")) {
+      const ctrl = await ensureDuel();
+      ctrl?.checkIncomingUrl?.();
+    }
+  });
 }
 
 async function bootModes() {
@@ -946,7 +1029,15 @@ function renderPuzzleSelector() {
   allPuzzles.forEach((p, idx) => {
     const opt = document.createElement("option");
     opt.value = idx;
-    opt.textContent = `${p.dayLabel || "Zestaw " + (idx + 1)} – ${p.title}`;
+    const rawLabel = (p.dayLabel || "").trim();
+    const rawTitle = (p.title || "").trim();
+    // Nie powtarzaj etykiety epoki/dnia w dropdownie, gdy badge pokazuje ją obok
+    const alreadyPrefixed =
+      rawLabel &&
+      rawTitle.toLowerCase().startsWith(rawLabel.toLowerCase());
+    opt.textContent = alreadyPrefixed
+      ? rawTitle
+      : rawTitle || rawLabel || `Zestaw ${idx + 1}`;
     sel.appendChild(opt);
   });
   sel.value = currentPuzzleIndex;
@@ -1515,6 +1606,12 @@ function bindEvents() {
   document.getElementById("btn-close-win").addEventListener("click", () => {
     document.getElementById("win-modal").classList.add("hidden");
     document.getElementById("win-modal").classList.remove("flex");
+  });
+
+  document.getElementById("btn-duel-from-win")?.addEventListener("click", () => {
+    document.getElementById("win-modal").classList.add("hidden");
+    document.getElementById("win-modal").classList.remove("flex");
+    openDuel();
   });
 
   document.getElementById("btn-share-result").addEventListener("click", async () => {

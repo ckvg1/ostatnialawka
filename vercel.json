@@ -7,6 +7,18 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "duel" }],
+      "destination": "/api/duel-meta"
+    },
+    {
+      "source": "/pojedynek/",
+      "has": [{ "type": "query", "key": "duel" }],
+      "destination": "/api/duel-meta"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -62,7 +74,7 @@
       ]
     },
     {
-      "source": "/(style\\.css|og\\.png|favicon\\.svg|apple-touch-icon\\.png)",
+      "source": "/(style\\.css|og\\.png|og-image\\.png|favicon\\.svg|apple-touch-icon\\.png)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400" }
       ]

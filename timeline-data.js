@@ -64,8 +64,44 @@ function mkDays(startIso, entries) {
   });
 }
 
-// 30 zadań MATURA (wydarzenia z lektur + wybrane kluczowe punkty epok)
-export const TIMELINE_MATURA_FALLBACK = mkDays("2027-01-01", [
+// 33 zadania MATURA (wydarzenia z lektur + wybrane kluczowe punkty epok)
+export const TIMELINE_MATURA_FALLBACK = [
+  ...mkDays("2026-12-29", [
+    {
+      title: "Rok 1984 — losy Winstona Smitha",
+      prompt: "Ułóż wydarzenia z powieści George’a Orwella „Rok 1984” chronologicznie:",
+      items: [
+        "Praca w Ministerstwie Prawdy i zakup zakazanego dziennika u pana Charringtona",
+        "Nawiązanie potajemnego romansu z Julią oraz wynajęcie pokoju nad sklepikiem",
+        "Aresztowanie przez Policję Myśli i przesłuchania prowadzone przez O’Briena",
+        "Złamanie w Pokoju 101 i wyparcie się miłości do Julii na rzecz Wielkiego Brata",
+      ],
+      explanation: "Od cichego buntu (dziennik i relacja z Julią) przez zdradę Charringtona aż po tortury i totalną reintegrację psychiczną bohatera.",
+    },
+    {
+      title: "Iliada — gniew Achillesa i los Hektora",
+      prompt: "Ułóż kluczowe wydarzenia z „Iliady” Homera w kolejności:",
+      items: [
+        "Spór Achillesa z Agamemnonem o brankę Bryzeidę i wycofanie się z walki",
+        "Klęski Achajów i śmierć Patroklosa z ręki trojańskiego księcia Hektora",
+        "Powrót Achillesa na pole bitwy i zabicie Hektora w pojedynku pod murami Troi",
+        "Nocna wizyta króla Priama u Achillesa i wydanie ciała syna na godny pochówek",
+      ],
+      explanation: "Gniew Achillesa → śmierć przyjaciela Patroklosa → zemsta na Hektorze → przejmujące pojednanie z ojcem wroga, Priamem.",
+    },
+    {
+      title: "Księga Hioba — próba wiary i cierpienia",
+      prompt: "Ułóż etapy biblijnej „Księgi Hioba” w kolejności:",
+      items: [
+        "Szczęśliwe i pobożne życie sprawiedliwego Hioba w ziemi Us",
+        "Zgoda Boga na próbę Szatana i utrata majątku, dzieci oraz zdrowia przez Hioba",
+        "Dysputa Hioba z trzema przyjaciółmi broniącymi poglądu, że cierpienie jest zawsze karą za grzech",
+        "Przemowa Boga z wichru i przywrócenie Hiobowi zdrowia oraz pomyślności",
+      ],
+      explanation: "Księga obala schemat prostej odpłaty: Hiob nie popełnił winy, a na końcu Bóg potwierdza jego prawość.",
+    },
+  ]),
+  ...mkDays("2027-01-01", [
   {
     title: "Lalka — losy Wokulskiego",
     prompt: "Ułóż wydarzenia z „Lalki” Bolesława Prusa od najwcześniejszego do najpóźniejszego:",
@@ -396,7 +432,8 @@ export const TIMELINE_MATURA_FALLBACK = mkDays("2027-01-01", [
     ],
     explanation: "1918–1939 (Skamander) → 1939–1945 (Kolumbowie) → 1951 (Inny świat) → 1964 (Tango).",
   },
-]);
+  ]),
+];
 
 // 30 zadań E8 (wyłącznie lektury obowiązkowe egzaminu ósmoklasisty)
 export const TIMELINE_E8_FALLBACK = mkDays("2027-01-01", [

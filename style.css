@@ -335,7 +335,9 @@ label {
   font-weight: 700;
   margin: 12px 0 4px;
 }
-.btn {
+.btn,
+a.btn:link,
+a.btn:visited {
   font:
     700 13px "Space Mono",
     monospace;
@@ -350,20 +352,38 @@ label {
     transform 0.08s,
     box-shadow 0.08s;
 }
-.btn:hover {
+a.btn:link,
+a.btn:visited {
+  display: inline-block;
+  text-decoration: none;
+}
+.btn:hover,
+a.btn:hover {
   transform: translate(-1px, -1px);
   box-shadow: 5px 5px 0 var(--ink);
 }
-.btn:active {
+.btn:active,
+a.btn:active {
   transform: translate(3px, 3px);
   box-shadow: none;
 }
-.btn.pri {
+a.btn:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.btn.pri,
+a.btn.pri:link,
+a.btn.pri:visited,
+a.btn.pri:hover {
   background: var(--red);
   color: #fff;
 }
-.btn.alt {
+.btn.alt,
+a.btn.alt:link,
+a.btn.alt:visited,
+a.btn.alt:hover {
   background: var(--mus);
+  color: var(--ink);
 }
 .btn.wide {
   width: 100%;
@@ -1197,6 +1217,13 @@ body.theme-math .math-bar span {
 .seo-intro {
   margin-bottom: 32px;
 }
+.seo-intro h1 {
+  font-family: Jersey, monospace;
+  font-weight: 400;
+  font-size: clamp(27px, 5vw, 36px);
+  line-height: 1.05;
+  margin: 0 0 8px;
+}
 .seo-intro p,
 .seo-landing p {
   max-width: 75ch;
@@ -1217,6 +1244,7 @@ body.theme-math .math-bar span {
   padding: 16px 0 0;
   border-top: 2px dashed rgba(26, 26, 26, 0.22);
 }
+.seo-readings h2,
 .seo-readings h3 {
   display: inline-block;
   margin: 0 0 10px;
@@ -1238,6 +1266,7 @@ body.theme-math .math-bar span {
   padding-top: 16px;
   border-top: 2px dashed rgba(26, 26, 26, 0.22);
 }
+.seo-faq h2,
 .seo-faq h3 {
   display: inline-block;
   margin: 0 0 10px;
@@ -1251,6 +1280,10 @@ body.theme-math .math-bar span {
   background: var(--ink);
   color: var(--mus);
 }
+.seo-details {
+  margin-top: 12px;
+}
+.seo-details,
 .seo-faq details {
   border: 2px solid var(--ink);
   background: #fffdf7;
@@ -1259,6 +1292,7 @@ body.theme-math .math-bar span {
 .seo-faq details:last-child {
   margin-bottom: 0;
 }
+.seo-details summary,
 .seo-faq summary {
   cursor: pointer;
   padding: 10px 12px;
@@ -1271,22 +1305,27 @@ body.theme-math .math-bar span {
   justify-content: space-between;
   gap: 10px;
 }
+.seo-details summary::-webkit-details-marker,
 .seo-faq summary::-webkit-details-marker {
   display: none;
 }
+.seo-details summary::after,
 .seo-faq summary::after {
   content: "+";
   font-size: 16px;
   line-height: 1;
   flex: 0 0 auto;
 }
+.seo-details[open] summary,
 .seo-faq details[open] summary {
   border-bottom: 2px solid var(--ink);
   background: var(--paper);
 }
+.seo-details[open] summary::after,
 .seo-faq details[open] summary::after {
   content: "−";
 }
+.seo-details p,
 .seo-faq details p {
   margin: 0;
   padding: 10px 12px;
@@ -1294,6 +1333,10 @@ body.theme-math .math-bar span {
   line-height: 1.65;
   max-width: 75ch;
 }
+.seo-details p + p {
+  padding-top: 0;
+}
+.seo-details summary:focus-visible,
 .seo-faq summary:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: -2px;
@@ -1565,6 +1608,7 @@ body.theme-math .math-bar span {
 }
 .seo-landing .actions {
   margin: 18px 0 12px;
+  justify-content: flex-start;
 }
 
 /* WYDAJNOŚĆ, STABILNOŚĆ UKŁADU (CLS) I NOWE TRYBY MATEMATYCZNE */
@@ -2140,9 +2184,21 @@ header nav a.nav-tab:focus-visible {
 }
 
 /* Przyciski */
-.btn { font: 400 21px Jersey, monospace; min-height: 44px; box-shadow: inset -3px -3px 0 color-mix(in srgb, var(--ink) 22%, transparent), 3px 3px 0 var(--ink); }
-.btn:hover { box-shadow: inset -3px -3px 0 color-mix(in srgb, var(--ink) 22%, transparent), 4px 4px 0 var(--ink); }
-.btn:active { box-shadow: inset 3px 3px 0 color-mix(in srgb, var(--ink) 22%, transparent); }
+.btn,
+a.btn:link,
+a.btn:visited { font: 400 21px Jersey, monospace; min-height: 44px; border: 3px solid var(--ink); background: #fff; color: var(--ink); box-shadow: inset -3px -3px 0 color-mix(in srgb, var(--ink) 22%, transparent), 3px 3px 0 var(--ink); }
+.btn:hover,
+a.btn:hover { box-shadow: inset -3px -3px 0 color-mix(in srgb, var(--ink) 22%, transparent), 4px 4px 0 var(--ink); }
+.btn:active,
+a.btn:active { box-shadow: inset 3px 3px 0 color-mix(in srgb, var(--ink) 22%, transparent); }
+.btn.pri,
+a.btn.pri:link,
+a.btn.pri:visited,
+a.btn.pri:hover { background: var(--red); color: #fff; }
+.btn.alt,
+a.btn.alt:link,
+a.btn.alt:visited,
+a.btn.alt:hover { background: var(--mus); color: var(--ink); }
 .btn:disabled { opacity: 0.45; cursor: default; transform: none; }
 .btn.opt-ok:disabled, .btn.opt-bad:disabled { opacity: 1; }
 .badge { transform: none; font: 400 18px Jersey, monospace; }
@@ -2571,6 +2627,7 @@ body.theme-e8.theme-english header {
   margin: 0 0 12px;
   font-size: 16px;
   font-weight: 700;
+  white-space: pre-line;
   line-height: 1.45;
 }
 .cke-source-line {
@@ -3593,6 +3650,777 @@ header nav.sub-nav a.on:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* === POJEDYNEK 1v1 PRZEZ LINK (WYZWANIE Z PRZERWY) === */
+.duel-card {
+  display: grid;
+  gap: 14px;
+}
+.duel-head h2,
+.duel-incoming-title,
+.duel-vs-heading {
+  margin: 6px 0 4px;
+  line-height: 1.25;
+}
+.duel-nick-hl {
+  background: var(--mus);
+  color: var(--ink);
+  padding: 0 6px;
+  border: 2px solid var(--ink);
+}
+.duel-cat-hl {
+  color: var(--red);
+}
+.duel-field {
+  display: grid;
+  gap: 6px;
+}
+.duel-field label,
+.duel-label {
+  font: 700 12px "Space Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.duel-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 3px solid var(--ink);
+  background: #fffdf7;
+  color: var(--ink);
+  font: 700 15px "Space Mono", monospace;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.duel-input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.duel-url-input {
+  font-size: 12px;
+  font-weight: 400;
+}
+.duel-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+}
+.duel-cat-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  min-height: 56px;
+  padding: 8px 12px;
+  gap: 2px;
+  font: 700 13px "Space Mono", monospace;
+}
+.duel-cat-btn .duel-cat-meta {
+  font: 400 11px "Space Mono", monospace;
+  opacity: 0.8;
+}
+.duel-count-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.duel-count-btn {
+  min-height: 44px;
+  padding: 6px 14px;
+  font: 400 19px Jersey, monospace;
+}
+.duel-tip {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted, #575248);
+  border-left: 4px solid var(--mus);
+  padding: 6px 10px;
+  background: rgba(245, 184, 46, 0.14);
+}
+.duel-target-box {
+  border: 3px solid var(--ink);
+  background: #fff6dc;
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 14px;
+  text-align: center;
+}
+.duel-target-label {
+  font: 700 12px "Space Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted, #575248);
+}
+.duel-target-score {
+  font: 400 clamp(28px, 7vw, 44px) Jersey, monospace;
+  margin: 4px 0;
+}
+.duel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.duel-actions .btn {
+  min-height: 44px;
+  flex: 1 1 160px;
+}
+.duel-play-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.duel-timer-chip {
+  margin-left: auto;
+  border-color: var(--ink);
+  background: var(--mus);
+  color: var(--ink);
+}
+.duel-ghost-bar {
+  border: 3px solid var(--ink);
+  background: #1a1a1a;
+  color: var(--paper);
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+.duel-ghost-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.duel-ghost-diff {
+  font-weight: 700;
+}
+.duel-ghost-diff.ahead {
+  color: #6ee7b7;
+}
+.duel-ghost-diff.behind {
+  color: #fca5a5;
+}
+.duel-ghost-track {
+  height: 10px;
+  border: 2px solid var(--paper);
+  background: #333;
+  overflow: hidden;
+}
+.duel-ghost-fill {
+  display: block;
+  height: 100%;
+  background: var(--mus);
+  transition: width 0.2s ease;
+}
+.duel-ghost-pace {
+  font-size: 11.5px;
+  color: #d6cfc2;
+}
+.duel-ghost-pace.ahead {
+  color: #6ee7b7;
+}
+.duel-ghost-pace.behind {
+  color: #fca5a5;
+}
+.duel-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.duel-dot {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 11px "Space Mono", monospace;
+  background: #fffdf7;
+}
+.duel-dot.now {
+  background: var(--mus);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.duel-dot.ok {
+  background: #1f9d55;
+  color: #fff;
+}
+.duel-dot.bad {
+  background: #c73520;
+  color: #fff;
+}
+.duel-q-text {
+  margin: 4px 0 6px;
+  font: 700 clamp(15px, 3.8vw, 18px)/1.45 "Space Mono", monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.duel-opts {
+  display: grid;
+  gap: 8px;
+}
+.duel-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 48px;
+  padding: 10px 12px;
+  font: 400 14px/1.35 "Space Mono", monospace;
+  white-space: normal;
+  word-break: break-word;
+}
+.duel-opt-key {
+  flex: 0 0 28px;
+  height: 28px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 13px "Space Mono", monospace;
+}
+.duel-opt.opt-ok {
+  background: #1f9d55;
+  color: #fff;
+}
+.duel-opt.opt-bad {
+  background: #c73520;
+  color: #fff;
+}
+.duel-opt-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.duel-explain {
+  margin-top: 4px;
+}
+.duel-next-wrap .btn {
+  min-height: 48px;
+}
+.duel-verdict-stamp {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 14px;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font: 400 28px Bungee, "Space Mono", monospace;
+  transform: rotate(-2deg);
+}
+.duel-verdict-stamp.ok {
+  background: #1f9d55;
+  color: #fff;
+}
+.duel-verdict-stamp.bad {
+  background: #c73520;
+  color: #fff;
+}
+.duel-verdict-stamp.tie {
+  background: var(--teal);
+  color: #fff;
+}
+.duel-h2h-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.duel-h2h-box {
+  border: 3px solid var(--ink);
+  background: #fffdf7;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.duel-h2h-box.win {
+  background: #e8f7ee;
+  border-color: #166534;
+}
+.duel-h2h-nick {
+  font: 700 13px "Space Mono", monospace;
+  overflow-wrap: anywhere;
+}
+.duel-h2h-score {
+  font: 400 42px Jersey, monospace;
+  line-height: 1.05;
+  margin: 4px 0;
+}
+.duel-h2h-time {
+  font: 700 13px "Space Mono", monospace;
+}
+.duel-solo-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.duel-solo-stats .stat {
+  border: 2px solid var(--ink);
+  background: #fffdf7;
+  padding: 10px 6px;
+  text-align: center;
+  font-size: 11.5px;
+}
+.duel-solo-stats .stat b {
+  display: block;
+  font: 400 28px Jersey, monospace;
+  line-height: 1.1;
+}
+.duel-strip-legend {
+  font-size: 12px;
+}
+.duel-strip-legend .lg-win { color: #1f9d55; font-weight: 700; }
+.duel-strip-legend .lg-tie { color: #6b7280; font-weight: 700; }
+.duel-strip-legend .lg-loss { color: #c73520; font-weight: 700; }
+.duel-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
+  gap: 4px;
+}
+.duel-strip-cell {
+  border: 2px solid var(--ink);
+  padding: 6px 2px;
+  text-align: center;
+  font: 700 11px "Space Mono", monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.duel-strip-cell.win {
+  background: #1f9d55;
+  color: #fff;
+}
+.duel-strip-cell.loss {
+  background: #c73520;
+  color: #fff;
+}
+.duel-strip-cell.tie {
+  background: #9ca3af;
+  color: #111827;
+}
+.duel-share-box {
+  display: grid;
+  gap: 6px;
+}
+.duel-share-box label {
+  font: 700 12px "Space Mono", monospace;
+}
+.duel-card-gen {
+  display: grid;
+  gap: 10px;
+}
+.duel-card-gen h3 {
+  margin: 0;
+}
+.duel-card-preview {
+  display: flex;
+  justify-content: center;
+  padding: 8px;
+  background: #141414;
+  border: 3px solid var(--ink);
+}
+.duel-preview-canvas {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
+.duel-hist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.duel-hist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  background: #fffdf7;
+}
+.duel-hist-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  min-width: 0;
+}
+.duel-mini-pill {
+  padding: 2px 6px;
+  border: 2px solid var(--ink);
+  font: 700 10px "Space Mono", monospace;
+}
+.duel-mini-pill.ok { background: #1f9d55; color: #fff; }
+.duel-mini-pill.bad { background: #c73520; color: #fff; }
+.duel-mini-pill.tie { background: var(--teal); color: #fff; }
+.duel-mini-pill.neutral { background: var(--mus); color: var(--ink); }
+.duel-hist-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 4px 12px;
+  font: 400 17px Jersey, monospace;
+}
+#view-duel button:focus-visible,
+#view-duel input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .duel-cat-grid {
+    grid-template-columns: 1fr;
+  }
+  .duel-h2h-grid {
+    grid-template-columns: 1fr;
+  }
+  .duel-solo-stats {
+    grid-template-columns: 1fr;
+  }
+  .duel-timer-chip {
+    margin-left: 0;
+  }
+  .duel-dot {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+  .duel-actions .btn {
+    flex: 1 1 100%;
+  }
+  .duel-hist-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* === CHIRURGICZNE POPRAWKI ERGONOMICZNE I WIZUALNE === */
+
+/* 1. Logo "UMIE SIĘ": większy dolny odstęp dla ogonka litery "Ę" */
+.logo span {
+  padding: 1px 7px 5px;
+  line-height: 0.92;
+}
+
+/* 2. Wyciszony opcjonalny przycisk ZALOGUJ i kompaktowy przycisk Ranking w górnym pasku */
+.chips .login-chip-btn {
+  border: 2px solid color-mix(in srgb, var(--paper) 42%, transparent);
+  color: color-mix(in srgb, var(--paper) 90%, transparent);
+  background: transparent;
+  font-size: 12px;
+  padding: 4px 10px;
+  min-height: 36px;
+}
+.chips .login-chip-btn:hover {
+  border-color: var(--paper);
+  color: var(--paper);
+  background: rgba(244, 236, 216, 0.1);
+}
+.chips .login-chip-btn.open {
+  background: var(--mus);
+  color: var(--ink);
+  border-color: var(--mus);
+}
+
+.chips .ranking-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 2px solid color-mix(in srgb, var(--paper) 48%, transparent);
+  color: var(--paper);
+  background: transparent;
+  font: 400 18px Jersey, monospace;
+  text-transform: none;
+  white-space: nowrap;
+}
+.chips .ranking-top-btn .px {
+  width: 16px;
+  height: 16px;
+  --ink: #f4ecd8;
+}
+.chips .ranking-top-btn:hover {
+  border-color: var(--mus);
+}
+.chips .ranking-top-btn.active {
+  background: var(--mus);
+  border-color: var(--mus);
+  color: var(--ink);
+}
+.chips .ranking-top-btn.active .px {
+  --ink: #1a1a1a;
+}
+
+/* 3. Subtelne wyróżnienie przycisku "Pojedynek 1v1" */
+.tabbar .nav-tab.nav-tab-duel:not(.active) {
+  border-color: rgba(245, 184, 46, 0.78);
+  position: relative;
+}
+.tabbar .nav-tab.nav-tab-duel:not(.active)::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mus);
+  flex: 0 0 auto;
+}
+
+/* 4. Kontrast numerków 1, 2, 3... w komórkach krzyżówki (zwłaszcza żółta aktywna kratka) */
+.num,
+.crossword-cell .num,
+.crossword-cell.active-word .num,
+.crossword-cell.active-cell .num {
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+/* 5. Dropdown nad krzyżówką: prawy padding pod strzałkę listy */
+.puzzle-head select,
+#puzzle-selector {
+  padding-right: 36px;
+  text-overflow: ellipsis;
+}
+
+/* 6. Desktop (>= 1024px): jedna górna linia logo + przełącznik egzaminu + prawy blok */
+@media (min-width: 1024px) {
+  header .bar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0 4px;
+  }
+  header .bar .brand {
+    flex: 0 0 auto;
+  }
+  header .bar .exam-switch {
+    flex: 0 0 auto;
+    margin: 0 auto 0 10px;
+    padding: 2px;
+    gap: 3px;
+  }
+  header .bar .exam-btn {
+    padding: 4px 10px;
+    font-size: 16px;
+    min-height: 30px;
+  }
+  header .bar .chips {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+  header .subjects {
+    padding: 2px 0 6px;
+    gap: 4px;
+  }
+  header .subj {
+    padding: 4px 10px;
+    font-size: 18px;
+  }
+  header .remaining-time {
+    font-size: 17px;
+  }
+  header .tabbar {
+    padding: 0 0 8px;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  header .tabbar .nav-tab,
+  header nav a.nav-tab:link,
+  header nav a.nav-tab:visited {
+    min-height: 34px;
+    padding: 4px 9px;
+    font-size: 17px;
+    gap: 5px;
+  }
+  header .tabbar .nav-tab .px {
+    width: 15px;
+    height: 15px;
+  }
+  main {
+    padding-top: 12px;
+  }
+  .puzzle-head {
+    padding: 10px 14px;
+  }
+  .puzzle-head h2 {
+    margin-top: 6px;
+  }
+}
+
+/* 7. Mobile (< 1024px): exam-switch w kompaktowym rzędzie pod logo */
+@media (max-width: 1023px) {
+  header .bar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding: 6px 0 4px;
+  }
+  header .bar .exam-switch {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    padding: 2px;
+    display: flex;
+    gap: 4px;
+  }
+  header .bar .exam-btn {
+    flex: 1 1 0;
+    min-height: 34px;
+    padding: 4px 6px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}
+
+/* 8. Mobile (< 768px): zwarte poziome kafelki 2x5 / 2x4 bez sierot + ikona Rankingu */
+@media (max-width: 767px) {
+  .chips .ranking-top-btn {
+    min-width: 40px;
+    min-height: 36px;
+    padding: 4px 8px;
+  }
+  .chips .ranking-top-btn .ranking-label {
+    display: none;
+  }
+  .chips .login-chip-btn {
+    min-height: 36px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  .subjects {
+    padding-bottom: 5px;
+    gap: 3px;
+  }
+  .subj {
+    padding: 4px 5px;
+    font-size: 15px;
+    min-height: 34px;
+  }
+  .remaining-time {
+    font-size: 12.5px;
+    padding-top: 0;
+  }
+  header .tabbar,
+  header #nav-polski,
+  header #nav-math,
+  header #nav-english,
+  header #nav-e8-polski,
+  header #nav-e8-math,
+  header #nav-e8-english {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding-bottom: 7px;
+  }
+  header .tabbar.hidden {
+    display: none;
+  }
+  header .tabbar .nav-tab,
+  header #nav-polski .nav-tab,
+  header #nav-math .nav-tab,
+  header #nav-english .nav-tab,
+  header #nav-e8-polski .nav-tab,
+  header #nav-e8-math .nav-tab,
+  header #nav-e8-english .nav-tab,
+  header nav a.nav-tab:link,
+  header nav a.nav-tab:visited {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 6px;
+    min-height: 44px;
+    padding: 4px 8px;
+    font-size: 15px;
+    line-height: 1.05;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    grid-column: auto;
+  }
+  header .tabbar .nav-tab .px {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+  }
+  /* Zestawy nieparzyste (7 elementów): ostatni "Pojedynek 1v1" wyśrodkowany na pełną szerokość */
+  header #nav-english .nav-tab:last-child,
+  header #nav-e8-math .nav-tab:last-child,
+  header #nav-e8-english .nav-tab:last-child {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+  main {
+    padding-top: 10px;
+  }
+  .stack > * + * {
+    margin-top: 10px;
+  }
+}
+
+/* 9. Mobile (< 640px): badge [ANTYK] nad pełnoszerokościowym selectem */
+@media (max-width: 639px) {
+  .puzzle-head .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .puzzle-head .row .badge {
+    align-self: flex-start;
+  }
+  .puzzle-head select,
+  #puzzle-selector {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding: 6px 36px 6px 10px;
+    font-size: 13px;
+  }
+  /* Czytelniejszy tekst SEO na mobile (nagłówek zostaje pixel) */
+  .seo-intro p,
+  .seo-intro summary,
+  .seo-intro details p {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+}
+
+@media (min-width: 640px) {
+  .seo-intro p,
+  .seo-intro details p {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+}
+
+.duel-active-cat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 3px solid var(--ink);
+  background: #fff6dc;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.duel-active-cat .duel-cat-name {
+  font: 700 14px "Space Mono", monospace;
+}
+.duel-active-cat .duel-cat-meta {
+  font: 700 12px "Space Mono", monospace;
+  color: var(--red);
+}
+
+
+
 
 
 
