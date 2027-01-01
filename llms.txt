@@ -27,23 +27,23 @@
 - [Zbiory zadań CKE (Matura i E8)](https://www.umiesie.pl/zbiory-zadan-cke/): 168 zadań dostępnych cały czas — 144 zamknięte ABCD z podpowiedziami i źródłami (po 24 dla każdego z 6 zestawów: Matura/E8 × polski, matematyka, angielski) oraz 24 trudniejsze otwarte z matematyki (14 Matura w tym rozszerzenie + 10 E8) z interaktywnym brudnopisem w kratkę (obsługa Apple Pencil, tabletu graficznego, rysika i myszy; 4 kolory, gumka, figury geometryczne, układ współrzędnych) i sprawdzaniem AI krok po kroku według klucza CKE, plus pełny katalog 105 arkuszy 2022–2026 (arkusze.pl).
 
 ## Opracowania lektur (Matura)
-- [Antygona – Sofokles](https://www.umiesie.pl/lektury/antygona/): streszczenie, konflikt tragiczny między prawem boskim a państwowym, bohaterowie, motywy i pułapki.
-- [Makbet – William Szekspir](https://www.umiesie.pl/lektury/makbet/): streszczenie, przepowiednie wiedźm, rola Lady Makbet, przemiana bohatera, motywy władzy i winy.
-- [Dziady cz. III – Adam Mickiewicz](https://www.umiesie.pl/lektury/dziady-cz-3/): omówienie scen I–IX, zestawienie Konrada i ks. Piotra, mesjanizm, Salon Warszawski, cechy dramatu romantycznego i quiz.
-- [Pan Tadeusz – Adam Mickiewicz (Matura i E8)](https://www.umiesie.pl/lektury/pan-tadeusz/): streszczenie, mapa 12 ksiąg, bohaterowie, cechy epopei narodowej, motywy, pułapki i pytania sprawdzające.
-- [Zbrodnia i kara – Fiodor Dostojewski](https://www.umiesie.pl/lektury/zbrodnia-i-kara/): streszczenie, teoria o ludziach niezwykłych, Sonia Marmieładowa, Porfiry Pietrowicz, Petersburg i motywy.
-- [Lalka – Bolesław Prus](https://www.umiesie.pl/lektury/lalka/): szczegółowe streszczenie, plan wydarzeń, bohaterowie, motywy do rozprawki, podwójna narracja, znaczenie tytułu, pułapki i pytania sprawdzające.
-- [Wesele – Stanisław Wyspiański](https://www.umiesie.pl/lektury/wesele/): budowa 3 aktów, tabela wszystkich zjaw (Chochoł, Stańczyk, Wernyhora i inne), symbole, konflikt inteligencji z chłopstwem i pułapki.
-- [Przedwiośnie – Stefan Żeromski](https://www.umiesie.pl/lektury/przedwiosnie/): trzy części powieści (szklane domy, Nawłoć, Warszawa), spór Gajowca z Lulkiem i pułapki maturalne.
-- [Ferdydurke – Witold Gombrowicz](https://www.umiesie.pl/lektury/ferdydurke/): trzy etapy powieści (szkoła, Młodziakowie, Bolimów), słownik pojęć (forma, gęba, pupa, łydka) i groteska.
+- [Antygona – Sofokles](https://www.umiesie.pl/lektury/antygona/): szczegółowe streszczenie (prolog–eksodos), plan wydarzeń, cechy tragedii antycznej, konflikt tragiczny, bohaterowie, tabela argumentów do rozprawki, cytaty i pułapki CKE.
+- [Makbet – William Szekspir](https://www.umiesie.pl/lektury/makbet/): streszczenie aktów I–V, cechy dramatu elżbietańskiego, przepowiednie wiedźm, przemiana Makbeta i Lady Makbet, tabela do rozprawki, cytaty i pułapki CKE.
+- [Dziady cz. III – Adam Mickiewicz](https://www.umiesie.pl/lektury/dziady-cz-3/): dedykacja, prolog, sceny I–IX i Ustęp, zestawienie Konrada i ks. Piotra, mesjanizm, Salon Warszawski, tabela argumentów do rozprawki, cytaty i pułapki CKE.
+- [Pan Tadeusz – Adam Mickiewicz (Matura i E8)](https://www.umiesie.pl/lektury/pan-tadeusz/): streszczenie ksiąg I–XII i Epilogu, przemiana Jacka Soplicy (ks. Robak), cechy epopei narodowej, tabela do rozprawki, cytaty, pułapki i quiz.
+- [Zbrodnia i kara – Fiodor Dostojewski](https://www.umiesie.pl/lektury/zbrodnia-i-kara/): streszczenie części I–VI i epilogu (ze snami Raskolnikowa), teoria ludzi niezwykłych, bohaterowie, tabela do rozprawki, cytaty i pułapki CKE.
+- [Lalka – Bolesław Prus](https://www.umiesie.pl/lektury/lalka/): szczegółowe streszczenie (retrospekcje, Tom I i Tom II), oś fabuły, zestawienie romantyzm vs pozytywizm Wokulskiego, bohaterowie, tabela argumentów do rozprawki, cytaty, podwójna narracja i pułapki CKE.
+- [Wesele – Stanisław Wyspiański](https://www.umiesie.pl/lektury/wesele/): szczegółowe streszczenie aktów I–III, tabela wszystkich zjaw z pierwowzorami, symbole, chłopomania, tabela argumentów do rozprawki, cytaty i pułapki CKE.
+- [Przedwiośnie – Stefan Żeromski](https://www.umiesie.pl/lektury/przedwiosnie/): Rodowód i części I–III (Szklane domy, Nawłoć, Wiatr od wschodu), tabela trzech wizji Polski, bohaterowie, tabela do rozprawki, cytaty i pułapki CKE.
+- [Ferdydurke – Witold Gombrowicz](https://www.umiesie.pl/lektury/ferdydurke/): streszczenie prologu, 3 części i nowel wtrąconych (Filidor, Filibert), słownik pojęć (forma, gęba, pupa, łydka, kupa), tabela do rozprawki, cytaty i pułapki CKE.
 
 ## Opracowania lektur (Egzamin ósmoklasisty — E8)
-- [Dziady cz. II – Adam Mickiewicz](https://www.umiesie.pl/lektury/dziady-cz-2/): obrzęd dziadów, tabela duchów (Józio i Rózia, Zły Pan, Zosia, Widmo), prawdy moralne i pułapki E8.
-- [Zemsta – Aleksander Fredro](https://www.umiesie.pl/lektury/zemsta/): streszczenie, Cześnik vs Rejent, Papkin, trzy rodzaje komizmu i motywy do rozprawki E8.
-- [Balladyna – Juliusz Słowacki](https://www.umiesie.pl/lektury/balladyna/): streszczenie, kolejność zbrodni, porównanie z Aliną, Goplana, Grabiec i finałowa sprawiedliwość.
-- [Opowieść wigilijna – Charles Dickens](https://www.umiesie.pl/lektury/opowiesc-wigilijna/): streszczenie, przemiana Ebenezera Scrooge’a, cztery duchy i motywy dobroci.
-- [Kamienie na szaniec – Aleksander Kamiński](https://www.umiesie.pl/lektury/kamienie-na-szaniec/): streszczenie, Alek, Rudy i Zośka, Mały Sabotaż vs Dywersja, Akcja pod Arsenałem, motywy na egzamin ósmoklasisty i quiz.
-- [Mały Książę – Antoine de Saint-Exupéry](https://www.umiesie.pl/lektury/maly-ksiaze/): streszczenie, tabela 6 planet, symbolika róży, lisa, baobabów i żmii, motywy do rozprawki na E8 i pytania sprawdzające.
+- [Dziady cz. II – Adam Mickiewicz](https://www.umiesie.pl/lektury/dziady-cz-2/): przebieg obrzędu krok po kroku, tabela duchów i znaków, ludowość i cechy dramatu, tabela argumentów na E8, porównanie ze Scrooge’em, cytaty i pułapki CKE.
+- [Zemsta – Aleksander Fredro](https://www.umiesie.pl/lektury/zemsta/): szczegółowe streszczenie aktów I–IV, geneza (Odrzykoń), Cześnik vs Rejent, bohaterowie (Papkin, Dyndalski, Klara, Wacław, Podstolina), trzy rodzaje komizmu, tabela do rozprawki E8, cytaty i pułapki CKE.
+- [Balladyna – Juliusz Słowacki](https://www.umiesie.pl/lektury/balladyna/): streszczenie aktów I–V i Epilogu, chronologiczny łańcuch zbrodni, dwa światy, inspiracje Makbetem, tabela argumentów do rozprawki E8, cytaty i pułapki CKE.
+- [Opowieść wigilijna – Charles Dickens](https://www.umiesie.pl/lektury/opowiesc-wigilijna/): streszczenie wszystkich 5 strof, tabela 4 duchów, przemiana Scrooge’a przed i po, bohaterowie, tabela do rozprawki E8, cytaty i pułapki CKE.
+- [Kamienie na szaniec – Aleksander Kamiński](https://www.umiesie.pl/lektury/kamienie-na-szaniec/): streszczenie wszystkich 7 rozdziałów z datami (1939–1943), tabela Alka, Rudego i Zośki, Mały Sabotaż vs Dywersja, Akcja pod Arsenałem, tabela do rozprawki E8, cytaty i pułapki CKE.
+- [Mały Książę – Antoine de Saint-Exupéry](https://www.umiesie.pl/lektury/maly-ksiaze/): streszczenie etap po etapie, tabela 6 planet dorosłych, podróż po Ziemi (Lis, ogród róż, Zwrotniczy, Kupiec, studnia), symbole, tabela do rozprawki E8, cytaty i pułapki CKE.
 
 ## Epoki literackie (komplet 11 epok na maturę + oś E8)
 - [Epoki literackie na maturę – przegląd](https://www.umiesie.pl/epoki/): pełny przekrój od antyku po współczesność z tabelą porównawczą, wahadłem epok, hasłami, lekturami, pułapkami i pytaniami sprawdzającymi.
