@@ -11,6 +11,8 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
+import path from "node:path";
+import { injectAnalyticsIntoHtml } from "./analytics-core.js";
 
 rmSync("public", { recursive: true, force: true });
 rmSync("dist", { recursive: true, force: true });
@@ -57,13 +59,41 @@ const bundleOptions = {
 await build({ ...bundleOptions, outdir: "dist" });
 cpSync("dist", "public/dist", { recursive: true });
 
+await build({
+  entryPoints: ["analytics.js"],
+  bundle: true,
+  format: "iife",
+  minify: true,
+  outfile: "public/analytics.js",
+});
+
 const shortHash = (p) => createHash("sha256").update(readFileSync(p)).digest("hex").slice(0, 8);
 const cssVer = shortHash("public/style.css");
 const jsVer = shortHash("public/dist/app.js");
-const html = readFileSync("public/index.html", "utf8")
-  .replace('href="style.css"', `href="style.css?v=${cssVer}"`)
-  .replace('src="dist/app.js"', `src="dist/app.js?v=${jsVer}"`);
-writeFileSync("public/index.html", html, "utf8");
+const analyticsVer = shortHash("public/analytics.js");
+const analyticsSrc = `/analytics.js?v=${analyticsVer}`;
+
+const walkHtml = (dir) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === "assets" || entry.name === "dist" || entry.name === "fonts" || entry.name === "icons") continue;
+      walkHtml(full);
+    } else if (entry.isFile() && entry.name.endsWith(".html")) {
+      let pageHtml = readFileSync(full, "utf8");
+      if (full === path.join("public", "index.html")) {
+        pageHtml = pageHtml
+          .replace('href="style.css"', `href="style.css?v=${cssVer}"`)
+          .replace('src="dist/app.js"', `src="dist/app.js?v=${jsVer}"`);
+      }
+      pageHtml = injectAnalyticsIntoHtml(pageHtml, analyticsSrc);
+      writeFileSync(full, pageHtml, "utf8");
+    }
+  }
+};
+walkHtml("public");
+
+const html = readFileSync("public/index.html", "utf8");
 
 if (existsSync("api")) {
   writeFileSync(
@@ -75,7 +105,7 @@ if (existsSync("api")) {
 
 if (existsSync("sw.js")) {
   const buildVer = createHash("sha256")
-    .update(cssVer + jsVer + html)
+    .update(cssVer + jsVer + analyticsVer + html)
     .digest("hex")
     .slice(0, 8);
   const distChunks = readdirSync("public/dist")
@@ -90,6 +120,7 @@ if (existsSync("sw.js")) {
     "/",
     `/style.css?v=${cssVer}`,
     `/dist/app.js?v=${jsVer}`,
+    analyticsSrc,
     "/site.webmanifest",
     "/favicon.svg?v=3",
     "/apple-touch-icon.png",

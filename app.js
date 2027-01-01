@@ -316,6 +316,9 @@ function switchTab(tabName) {
     ensureDuel().then((ctrl) => ctrl?.syncContext?.());
   }
   updateDocumentSeo(tabName);
+  if (tabName === "duel" && appBooted) {
+    window.__umiesieTrackPageView?.({ path: "/pojedynek/", title: document.title });
+  }
 }
 
 function updateDocumentSeo(tabName) {
@@ -346,6 +349,10 @@ function rememberPlace(tab) {
   url.searchParams.set("subject", subject);
   url.searchParams.set("tab", tab);
   history.replaceState(null, "", url);
+  window.__umiesieTrackPageView?.({
+    path: `${url.pathname}${url.search}`,
+    title: document.title,
+  });
 }
 
 function switchExam(name) {
@@ -765,6 +772,8 @@ async function awardModeWin(id, label, points = 100) {
   if (label) showToast(`${label}: +${pts} pkt!`);
 }
 
+let appBooted = false;
+
 async function initApp() {
   paintSprites();
   renderOnscreenKeyboard();
@@ -856,6 +865,7 @@ async function initApp() {
   switchExam(exam);
   const allowedTabs = getTabsForSubject(subject, exam);
   if (allowedTabs.has(requestedTab)) switchTab(requestedTab);
+  appBooted = true;
 
   // Obsługa przychodzącego linku do pojedynku 1v1 (`?duel=...` lub `#/pojedynek?d=...`)
   const hasDuelLink =

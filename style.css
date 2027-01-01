@@ -4419,6 +4419,58 @@ header nav.sub-nav a.on:focus-visible {
   color: var(--red);
 }
 
+.cookie-banner {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  width: min(390px, calc(100vw - 24px));
+  padding: 12px 14px;
+  border: 3px solid var(--ink);
+  background: #fffaf0;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cookie-text {
+  margin: 0;
+  font: 400 12px/1.45 "Space Mono", monospace;
+  color: var(--ink);
+}
+.cookie-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cookie-btn {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 6px 12px;
+  font: 400 18px/1 Jersey, monospace;
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .cookie-banner {
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: auto;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .cookie-text {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .cookie-btn {
+    min-height: 38px;
+    font-size: 16px;
+    padding: 4px 10px;
+  }
+}
+
 
 
 
