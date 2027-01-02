@@ -47,7 +47,8 @@
 - **Język angielski A2/A2+ (E8):** Tłumaczenie fragmentów, Przyimki, Znajdź błąd, Czasy, E-mail E8, Zbiór CKE (49 zadań z wyjaśnieniami po polsku), Pojedynek 1v1.
 
 ### 5. Statyczne opracowania lektur, epok i plansze A4 do druku (PDF)
-- **15 opracowań lektur obowiązkowych** (`/lektury/*` — 9 na Maturę i 6 na E8, w tym *Pan Tadeusz* na oba egzaminy): streszczenia, bohaterowie, tabele do rozprawki, cytaty i pułapki CKE.
+- **18 opracowań lektur obowiązkowych** (`/lektury/*` — 12 na Maturę i 6 na E8, w tym *Pan Tadeusz* na oba egzaminy): streszczenia ogólne i szczegółowe, plany wydarzeń, bohaterowie, tabele do rozprawki, cytaty, pytania ustne i pułapki CKE.
+- **Słownik pojęć i motywów maturalnych** (`/matura-polski/slownik-pojec/`): 40 kluczowych haseł z definicjami wzorcowymi, checklistami CKE, wskazówkami i linkami do lektur oraz epok.
 - **Komplet 11 epok literackich** (`/epoki/`) od antyku po współczesność oraz uproszczona oś czasu dla E8 (`/egzamin-osmoklasisty/epoki/`).
 - **6 jednostronicowych plansz powtórkowych A4 do druku (`/plansze/*`):** Romantyzm, Pozytywizm, Młoda Polska, Formy wypowiedzi na E8, Bank motywów E8 (8 motywów × 3 przykłady), Środki i gramatyka na E8.
 
@@ -68,6 +69,7 @@
 - [Matura 2027: Język polski](https://www.umiesie.pl/matura-polski/)
 - [Akapit dnia (Matura, polski)](https://www.umiesie.pl/matura-polski/akapit-dnia/)
 - [Wyjaśnij pojęcie (Matura, polski)](https://www.umiesie.pl/matura-polski/wyjasnij/)
+- [Słownik pojęć i motywów maturalnych (40 haseł)](https://www.umiesie.pl/matura-polski/slownik-pojec/)
 - [Matura 2027: Matematyka i arkusze CKE](https://www.umiesie.pl/matura-matematyka/)
 - [Gry matematyczne do matury](https://www.umiesie.pl/matura-matematyka/gry/)
 - [Matura 2027: Język angielski](https://www.umiesie.pl/matura-angielski/)
@@ -91,6 +93,9 @@
 - [Wesele – Stanisław Wyspiański](https://www.umiesie.pl/lektury/wesele/)
 - [Przedwiośnie – Stefan Żeromski](https://www.umiesie.pl/lektury/przedwiosnie/)
 - [Ferdydurke – Witold Gombrowicz](https://www.umiesie.pl/lektury/ferdydurke/)
+- [Rok 1984 – George Orwell](https://www.umiesie.pl/lektury/rok-1984/)
+- [Dżuma – Albert Camus](https://www.umiesie.pl/lektury/dzuma/)
+- [Tango – Sławomir Mrożek](https://www.umiesie.pl/lektury/tango/)
 
 ## Opracowania lektur (Egzamin ósmoklasisty — E8)
 - [Dziady cz. II – Adam Mickiewicz](https://www.umiesie.pl/lektury/dziady-cz-2/)

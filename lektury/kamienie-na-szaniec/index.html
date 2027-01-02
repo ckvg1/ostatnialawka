@@ -42,6 +42,7 @@
     <meta name="apple-mobile-web-app-title" content="umiesie.pl" />
     <meta name="theme-color" content="#1a1a1a" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lektury.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -71,6 +72,7 @@
     </script>
   </head>
   <body>
+    <div class="lektura-progress" aria-hidden="true"></div>
     <header>
       <div class="wrap">
         <div class="bar">
@@ -88,7 +90,27 @@
     </header>
 
     <main>
-      <article class="lektura-article">
+      <div class="lektura-layout">
+        <aside class="lektura-rail" aria-label="Spis treści opracowania">
+          <p class="lektura-rail-title">Na tej stronie</p>
+          <ol>
+            <li><a href="#ogolne">Streszczenie ogólne</a></li>
+            <li><a href="#wydarzenia">Plan wydarzeń</a></li>
+            <li><a href="#fabula">Streszczenie: 7 rozdziałów</a></li>
+            <li><a href="#bohaterowie">Alek, Rudy i Zośka</a></li>
+            <li><a href="#akcje">Mały Sabotaż vs Dywersja</a></li>
+            <li><a href="#arsenal">Akcja pod Arsenałem</a></li>
+            <li><a href="#rozprawka">Jak użyć w rozprawce</a></li>
+            <li><a href="#cytaty">Cytaty i tytuł</a></li>
+            <li><a href="#pulapki">Pułapki CKE</a></li>
+            <li><a href="#sprawdz">Sprawdź się</a></li>
+          </ol>
+          <div class="lektura-rail-foot">
+            <a href="/?exam=e8&amp;subject=polski&amp;tab=e8-pl-timeline">Oś czasu E8 →</a>
+            <a href="/egzamin-osmoklasisty/">← Wszystkie lektury E8</a>
+          </div>
+        </aside>
+        <article class="lektura-article" id="top">
         <nav class="seo-breadcrumbs" aria-label="Okruszki nawigacyjne">
           <a href="/">Strona główna</a> <span aria-hidden="true">/</span>
           <a href="/egzamin-osmoklasisty/">Egzamin ósmoklasisty</a> <span aria-hidden="true">/</span>
@@ -106,6 +128,8 @@
             <div><b>Czas akcji</b>1939–1943 (Warszawa)</div>
           </div>
           <nav class="lektura-toc" aria-label="Spis treści">
+            <a href="#ogolne">Streszczenie ogólne</a>
+            <a href="#wydarzenia">Plan wydarzeń</a>
             <a href="#fabula">Streszczenie: 7 rozdziałów</a>
             <a href="#bohaterowie">Alek, Rudy i Zośka</a>
             <a href="#akcje">Mały Sabotaż vs Dywersja</a>
@@ -116,6 +140,36 @@
             <a href="#sprawdz">Sprawdź się</a>
           </nav>
         </section>
+
+          <section class="card lektura-tldr" id="ogolne">
+            <span class="lektura-kicker">Streszczenie ogólne · Pigułka przed E8</span>
+            <h2>O czym są „Kamienie na szaniec”?</h2>
+            <p>Książka Aleksandra Kamińskiego to autentyczna opowieść (literatura faktu / gawęda harcerska) o trzech przyjaciołach z warszawskiego liceum im. Stefana Batorego i drużyny „Buki”: <strong>Alku</strong> (Maciej Aleksy Dawidowski), <strong>Rudym</strong> (Jan Bytnar) i <strong>Zośce</strong> (Tadeusz Zawadzki). W 1939 roku planowali studia i spokojne życie — wybuch II wojny światowej rzucił ich w środek okupowanej Warszawy. Najpierw prowadzą akcje <strong>Małego Sabotażu</strong> w organizacji Wawer (kotwica Polski Walczącej, wybijanie szyb u fotografów, zrywanie niemieckiej flagi z Zachęty, akcja Alka z tablicą na pomniku Kopernika). Później przechodzą do <strong>dywersji</strong> w Grupach Szturmowych Szarych Szeregów. 23 marca 1943 r. Gestapo aresztuje i brutalnie katuje Rudego. Trzy dni później (<strong>26 marca 1943 r.</strong>) przyjaciele przeprowadzają brawurową <strong>akcję pod Arsenałem</strong> i odbijają go. Rudy jednak umiera z powodu odniesionych obrażeń, a śmiertelnie ranny w czasie akcji Alek odchodzi tego samego dnia (<strong>30 marca 1943 r.</strong>). Złamany Zośka pisze pamiętnik i ginie kilka miesięcy później (20 sierpnia 1943 r. w akcji pod Sieczychami).</p>
+            <div class="lektura-tldr-grid">
+              <div><b>Główny konflikt</b>Młodzi Polacy pragnący wolności i godnego życia kontra bezwzględny okupant hitlerowski.</div>
+              <div><b>Punkt kulminacyjny</b>Aresztowanie Rudego, bohaterska akcja pod Arsenałem (26 III 1943) oraz śmierć Alka i Rudego jednego dnia (30 III 1943).</div>
+              <div><b>Przesłanie</b>Prawdziwa przyjaźń, odwaga i braterstwo („umieć żyć i umieć umierać”) pozwalają zachować człowieczeństwo nawet w czasie wojny.</div>
+            </div>
+            <div class="lektura-examiner">
+              <div class="lektura-examiner-head">Okiem egzaminatora CKE (E8)</div>
+              <p>Na E8 często sprawdzają <strong>różnice między Alkiem, Rudym i Zośką</strong> oraz między <strong>Małym Sabotażem a dywersją</strong>. Pamiętaj też: książka powstała <strong>w trakcie wojny</strong> (1943), a jej bohaterowie to <em>prawdziwe osoby</em>, nie fikcyjne postacie. Tytuł pochodzi z wiersza Juliusza Słowackiego <em>Testament mój</em>.</p>
+            </div>
+          </section>
+
+          <section class="card" id="wydarzenia">
+            <h2>Chronologiczny plan wydarzeń</h2>
+            <ol class="lektura-timeline">
+              <li><strong>1939:</strong> Matura w liceum im. Batorego, harcerska przyjaźń „Buków”; wybuch II wojny światowej i wędrówka na wschód oraz powrót do Warszawy.</li>
+              <li><strong>1940–1941:</strong> Praca zarobkowa i nauka (ryksze, szklarstwo, gotowanie marmolady); początek konspiracji w organizacji <strong>Wawer</strong> (Mały Sabotaż).</li>
+              <li><strong>1941–1942:</strong> Najsłynniejsze akcje Małego Sabotażu: napisy „PPR/Polska Walcząca”, wybijanie szyb, zdjęcie niemieckiej tablicy z pomnika Kopernika przez Alka (11 II 1942).</li>
+              <li><strong>Jesień 1942:</strong> Przejście do <strong>dywersji</strong> i walk zbrojnych w Grupach Szturmowych Szarych Szeregów (wysadzanie torów i pociągów).</li>
+              <li><strong>23 marca 1943:</strong> Aresztowanie Rudego przez Gestapo i bestialskie przesłuchania na alei Szucha (Rudy nikogo nie wydał).</li>
+              <li><strong>26 marca 1943:</strong> Brawurowa <strong>akcja pod Arsenałem</strong> pod dowództwem Orszy — odbicie Rudego z karetki więziennej; ciężkie rany Alka i Tadeusza (Buzdygana).</li>
+              <li><strong>30 marca 1943:</strong> Śmierć Alka i Rudego tego samego dnia w wyniku odniesionych ran i skatowania.</li>
+              <li><strong>20 sierpnia 1943:</strong> Śmierć Zośki podczas ataku na posterunek żandarmerii pod Sieczychami (dopisana w wydaniu z 1944 r.).</li>
+            </ol>
+            <a class="lektura-back" href="#top">↑ Spis treści</a>
+          </section>
 
         <section class="card" id="fabula">
           <h2>Szczegółowe streszczenie (rozdział po rozdziale)</h2>
@@ -130,6 +184,7 @@
             <li><strong>Rozdział VI — <em>Celestynów</em> (kwiecień – maj 1943).</strong> Po śmierci przyjaciół <strong>„Zośka”</strong> pogrąża się w głębokim smutku i zamyka w sobie, ale właśnie wtedy spisuje wspomnienia o „Rudym” i „Alku” (podstawę książki Kamińskiego!). <strong>19/20 maja 1943 r.</strong> kieruje wzorową akcją odbicia <strong>49 więźniów</strong> z pociągu jadącego z Lublina do obozu w Auschwitz na stacji kolejowej w <strong>Celestynowie</strong>. Równolegle trwa akcja „Meksyk” i kolejne uderzenia w okupanta (m.in. likwidacja kata z Gestapo Schultza).</li>
             <li><strong>Rozdział VII — <em>Wielka gra</em> (lato 1943).</strong> Przemiana i dorastanie „Zośki” — staje się dojrzałym, opanowanym dowódcą batalionu, lecz sam przeżywa ból samotności po utracie najbliższych. <strong>20 sierpnia 1943 r.</strong> podczas akcji <em>„Taśma”</em> (atak na niemiecką strażnicę graniczną w <strong>Sieczychach</strong>) „Zośka” jako pierwszy wbiega do budynku i <strong>ginie od serii z broni maszynowej</strong>. Na końcu Kamiński podsumowuje, że bohaterowie zrealizowali dwa najpiękniejsze ideały: <strong>BRATERSTWA i SŁUŻBY</strong>.</li>
           </ol>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="bohaterowie">
@@ -162,6 +217,7 @@
               </tbody>
             </table>
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="akcje">
@@ -231,6 +287,7 @@
               </tbody>
             </table>
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="cytaty">
@@ -243,6 +300,7 @@
             „Opowieść o wspaniałych ideałach BRATERSTWA i SŁUŻBY, o ludziach, którzy potrafią pięknie umierać i PIĘKNIE ŻYĆ.”
             <cite>Aleksander Kamiński (zakończenie rozdziału VII „Wielka gra”) — główna teza książki.</cite>
           </blockquote>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="pulapki">
@@ -263,6 +321,7 @@
             <strong>Pułapka 4: „W książce jest tylko walka zbrojna.”</strong><br />
             Nie! Równie ważne są <strong>rozdziały I–III</strong> (nauka, przyjaźń, uczciwa praca fizyczna, Mały Sabotaż) — właśnie dlatego Kamiński pisze o ludziach, którzy potrafili <em>„pięknie żyć”</em>, a nie tylko umierać.
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card lektura-check" id="sprawdz">
@@ -287,6 +346,15 @@
             <summary>Jak nazywał się wiersz recytowany przed śmiercią „Rudego”?</summary>
             <p><em>„Testament mój”</em> Juliusza Słowackiego (zawierający słowa o „kamieniach rzucanych na szaniec”).</p>
           </details>
+        
+            <div class="lektura-oral">
+              <strong>Przykładowe tematy wypracowań na E8:</strong>
+              <ol>
+                <li>Na czym polega prawdziwa przyjaźń w trudnych czasach? Omów na podstawie <em>Kamieni na szaniec</em> i <em>Małego Księcia</em>.</li>
+                <li>Jakie wartości są ważniejsze niż własne bezpieczeństwo? Odwołaj się do postaw Alka, Rudego i Zośki.</li>
+                <li>Napisz przemówienie na szkolną uroczystość poświęconą bohaterom akcji pod Arsenałem.</li>
+              </ol>
+            </div>
         </section>
 
         <section class="card">
@@ -304,7 +372,8 @@
             <a class="btn pri" href="/plansze/e8-bank-motywow/">Bank motywów E8 (A4)</a>
           </div>
         </section>
-      </article>
+              </article>
+      </div>
     </main>
 
     <footer><span><a href="/">umiesie.pl</a> · darmowe powtórki do egzaminów</span><nav class="footer-social" aria-label="Informacje i media społecznościowe"><a href="/o-projekcie/">O umiesie.pl</a><a href="/faq/">FAQ</a><a href="/polityka-prywatnosci/">Polityka prywatności</a><a href="/regulamin/">Regulamin</a><a href="mailto:kontakt@umiesie.pl">Kontakt</a><a href="https://www.tiktok.com/@umiesie.pl" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.28 8.28 0 0 0 4.76 1.5V6.81a4.84 4.84 0 0 1-1-.12z"/></svg>TikTok</a><a href="https://www.facebook.com/profile.php?id=61598225008574" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>Facebook</a><a href="https://www.instagram.com/umiesiepl/" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38a3.7 3.7 0 0 1 1.38-.9c.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.87 5.87 0 0 0-2.12 1.38A5.87 5.87 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.87 5.87 0 0 0 2.12-1.38 5.87 5.87 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.87 5.87 0 0 0-1.38-2.12A5.87 5.87 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>Instagram</a></nav></footer>

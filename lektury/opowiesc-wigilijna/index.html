@@ -39,6 +39,7 @@
     <meta name="apple-mobile-web-app-title" content="umiesie.pl" />
     <meta name="theme-color" content="#1a1a1a" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lektury.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -68,6 +69,7 @@
     </script>
   </head>
   <body>
+    <div class="lektura-progress" aria-hidden="true"></div>
     <header>
       <div class="wrap">
         <div class="bar">
@@ -84,7 +86,27 @@
       </div>
     </header>
     <main>
-      <article class="lektura-article">
+      <div class="lektura-layout">
+        <aside class="lektura-rail" aria-label="Spis treści opracowania">
+          <p class="lektura-rail-title">Na tej stronie</p>
+          <ol>
+            <li><a href="#ogolne">Streszczenie ogólne</a></li>
+            <li><a href="#wydarzenia">Plan wydarzeń</a></li>
+            <li><a href="#fabula">Streszczenie: 5 strof</a></li>
+            <li><a href="#duchy">Tabela 4 duchów</a></li>
+            <li><a href="#przemiana">Przemiana Scrooge’a</a></li>
+            <li><a href="#bohaterowie">Bohaterowie</a></li>
+            <li><a href="#rozprawka">Jak użyć w rozprawce</a></li>
+            <li><a href="#cytaty">Cytaty</a></li>
+            <li><a href="#pulapki">Pułapki CKE</a></li>
+            <li><a href="#sprawdz">Sprawdź się</a></li>
+          </ol>
+          <div class="lektura-rail-foot">
+            <a href="/?exam=e8&amp;subject=polski&amp;tab=e8-pl-timeline">Oś czasu E8 →</a>
+            <a href="/egzamin-osmoklasisty/">← Wszystkie lektury E8</a>
+          </div>
+        </aside>
+        <article class="lektura-article" id="top">
         <nav class="seo-breadcrumbs" aria-label="Okruszki nawigacyjne">
           <a href="/">Strona główna</a> <span aria-hidden="true">/</span>
           <a href="/egzamin-osmoklasisty/">Egzamin ósmoklasisty</a> <span aria-hidden="true">/</span>
@@ -102,6 +124,8 @@
             <div><b>Bohater</b>Ebenezer Scrooge</div>
           </div>
           <nav class="lektura-toc" aria-label="Spis treści">
+            <a href="#ogolne">Streszczenie ogólne</a>
+            <a href="#wydarzenia">Plan wydarzeń</a>
             <a href="#fabula">Streszczenie: 5 strof</a>
             <a href="#duchy">Tabela 4 duchów</a>
             <a href="#przemiana">Przemiana Scrooge’a</a>
@@ -112,6 +136,34 @@
             <a href="#sprawdz">Sprawdź się</a>
           </nav>
         </section>
+
+          <section class="card lektura-tldr" id="ogolne">
+            <span class="lektura-kicker">Streszczenie ogólne · Pigułka przed E8</span>
+            <h2>O czym jest „Opowieść wigilijna”?</h2>
+            <p>W mroźną wigilię Bożego Narodzenia w XIX-wiecznym Londynie poznajemy <strong>Ebenezera Scrooge’a</strong> — skrajnie skąpego, samotnego i zgorzkniałego bankiera, który nienawidzi świąt, odmawia datku na biednych, krzyczy na siostrzeńca Freda i źle traktuje swojego ubogiego kancelistę Boba Cratchita. W nocy odwiedza go <strong>Duch zmarłego wspólnika Jakuba Marleya</strong>, spętany ciężkim łańcuchem ze swoich dawnych grzechów i chciwości. Zapowiada nadejście trzech kolejnych zjaw, które mają uratować duszę Scrooge’a. <strong>Duch Dawnych Świąt</strong> pokazuje mu samotne dzieciństwo, dobrą siostrę Fan, życzliwego pracodawcę Fezziwiga i utraconą miłość — Bellę. <strong>Duch Tegorocznych Świąt</strong> zabiera go do biednego, lecz kochającego się domu Cratchitów (gdzie żyje chory Mały Tim) i na wesołe święta u Freda. <strong>Duch Przyszłych Świąt</strong> ujawnia mroczną przyszłość: śmierć Małego Tima i samotny zgon samego Scrooge’a, po którym nikt nie płacze. Przerażony bohater obiecuje poprawę. Rano budzi się odmieniony: kupuje największego indyka dla Cratchitów, podwyższa pensję Bobowi, hojnie wspiera ubogich i zostaje drugim ojcem dla Małego Tima.</p>
+            <div class="lektura-tldr-grid">
+              <div><b>Główny konflikt</b>Zimny egoizm i kult pieniądza kontra empatia, rodzina, solidarność i świąteczne miłosierdzie.</div>
+              <div><b>Punkt kulminacyjny</b>Wizja własnego, zaniedbanego grobu u Ducha Przyszłych Świąt oraz obietnica przemiany w poranek Bożego Narodzenia.</div>
+              <div><b>Przesłanie</b>Prawdziwe bogactwo to dobroć i więzi z ludźmi — nigdy nie jest za późno, aby się zmienić na lepsze.</div>
+            </div>
+            <div class="lektura-examiner">
+              <div class="lektura-examiner-head">Okiem egzaminatora CKE (E8)</div>
+              <p>Pamiętaj o dwóch szczegółach, które często sprawdzają testy E8: <strong>(1)</strong> powieść podzielona jest na <strong>5 „strof”</strong> (jak kolęda), <strong>(2)</strong> zjaw jest <strong>cztery</strong> (Marley + 3 duchy Świąt — nie trzy!), a <strong>Duch Przyszłych Świąt nic nie mówi</strong> (tylko wskazuje palcem). Pamiętaj też, że Mały Tim <em>przeżywa</em> dzięki przemianie Scrooge’a!</p>
+            </div>
+          </section>
+
+          <section class="card" id="wydarzenia">
+            <h2>Chronologiczny plan wydarzeń</h2>
+            <ol class="lektura-timeline">
+              <li><strong>Strofa 1:</strong> Wigilia w kantorze Scrooge’a — odmowa zaproszenia siostrzeńca Freda i datku dla kwestarzy; surowość wobec Boba Cratchita.</li>
+              <li><strong>Strofa 1:</strong> Nocna wizyta Ducha Jakuba Marleya spętanego łańcuchem i zapowiedź trzech duchów Świąt.</li>
+              <li><strong>Strofa 2:</strong> Podróż z <strong>Duchem Dawnych Świąt</strong>: samotna szkoła, siostra Fan, bal u Fezziwiga i zerwanie zaręczyn przez Bellę.</li>
+              <li><strong>Strofa 3:</strong> Podróż z <strong>Duchem Tegorocznych Świąt</strong>: radosna, choć biedna kolacja u Cratchitów (Mały Tim), przyjęcie u Freda i wizja dzieci Ignorancji i Nędzy.</li>
+              <li><strong>Strofa 4:</strong> Milczący <strong>Duch Przyszłych Świąt</strong>: obojętne rozmowy o zmarłym bogaczu, rozpacz Cratchitów po śmierci Małego Tima i własny grób Scrooge’a.</li>
+              <li><strong>Strofa 5:</strong> Przebudzenie w Boże Narodzenie — ogromny indyk dla Cratchitów, hojny datek na ulicy, świąteczny obiad u Freda i podwyżka dla Boba.</li>
+            </ol>
+            <a class="lektura-back" href="#top">↑ Spis treści</a>
+          </section>
 
         <section class="card" id="fabula">
           <h2>Szczegółowe streszczenie (strofa po strofie)</h2>
@@ -147,6 +199,7 @@
 
           <h3>Strofa 5 — Zakończenie (przebudzenie i odkupienie)</h3>
           <p>Scrooge budzi się w swoim łóżku w <strong>poranek Bożego Narodzenia</strong> — cała podróż trwała jedną noc! Śmieje się i płacze ze szczęścia. Natychmiast przekuwa słowa w czyn: wysyła chłopcu największego <strong>indyka</strong> ze sklepu anonimowo do domu Boba Cratchita, na ulicy przeprasza kwestarza i wręcza mu ogromny datek, idzie na świąteczny obiad do siostrzeńca <strong>Freda</strong>, a następnego dnia podwyższa pensję Bobowi i otacza rodzinę Cratchitów opieką. Mały Tim nie umiera, a Scrooge zyskuje opinię człowieka, który potrafi świętować Boże Narodzenie przez cały rok.</p>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="duchy">
@@ -234,6 +287,7 @@
               <p>Postacie z przeszłości pokazujące, że Scrooge kiedyś potrafił kochać i cieszyć się ludźmi — zgubił go dopiero lęk przed biedą i chciwość.</p>
             </div>
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="rozprawka">
@@ -271,6 +325,7 @@
               </tbody>
             </table>
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="cytaty">
@@ -287,6 +342,7 @@
             „Będę żył w przeszłości, teraźniejszości i przyszłości. Duchy wszystkich trzech będą we mnie żyły.”
             <cite>Obietnica przemienionego Scrooge’a w finale.</cite>
           </blockquote>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="pulapki">
@@ -307,6 +363,7 @@
             <strong>Pułapka 4: „Podróż z duchami trwała trzy noce.”</strong><br />
             Nie — choć Marley zapowiadał kolejne noce, wszystkie duchy odwiedziły Scrooge’a w ciągu <strong>jednej nocy wigilijnej</strong> (budzi się w poranek Bożego Narodzenia).
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card lektura-check" id="sprawdz">
@@ -331,6 +388,15 @@
             <summary>Jakie konkretne czyny potwierdzają przemianę Scrooge’a w 5. strofie?</summary>
             <p>Wysłanie największego indyka Cratchitom, hojny datek dla kwestarza, przyjęcie zaproszenia na obiad u siostrzeńca Freda, podwyżka dla Boba Cratchita oraz opieka nad Małym Timem.</p>
           </details>
+        
+            <div class="lektura-oral">
+              <strong>Przykładowe tematy wypracowań na E8:</strong>
+              <ol>
+                <li>Czy człowiek naprawdę może zmienić się na lepsze? Napisz rozprawkę na podstawie <em>Opowieści wigilijnej</em> i <em>Pana Tadeusza</em> (Jacek Soplica).</li>
+                <li>Czy pieniądze dają szczęście? Odwołaj się do losów Scrooge’a oraz rodziny Cratchitów.</li>
+                <li>Opowiadanie: wyobraź sobie wigilię u Boba Cratchita rok po przemianie Scrooge’a.</li>
+              </ol>
+            </div>
         </section>
 
         <section class="card">
@@ -344,7 +410,8 @@
             <a class="btn" href="/egzamin-osmoklasisty/">Strefa E8</a>
           </div>
         </section>
-      </article>
+              </article>
+      </div>
     </main>
     <footer><span><a href="/">umiesie.pl</a> · darmowe powtórki do egzaminów</span><nav class="footer-social" aria-label="Informacje i media społecznościowe"><a href="/o-projekcie/">O umiesie.pl</a><a href="/faq/">FAQ</a><a href="/polityka-prywatnosci/">Polityka prywatności</a><a href="/regulamin/">Regulamin</a><a href="mailto:kontakt@umiesie.pl">Kontakt</a><a href="https://www.tiktok.com/@umiesie.pl" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.28 8.28 0 0 0 4.76 1.5V6.81a4.84 4.84 0 0 1-1-.12z"/></svg>TikTok</a><a href="https://www.facebook.com/profile.php?id=61598225008574" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>Facebook</a><a href="https://www.instagram.com/umiesiepl/" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38a3.7 3.7 0 0 1 1.38-.9c.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.87 5.87 0 0 0-2.12 1.38A5.87 5.87 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.87 5.87 0 0 0 2.12-1.38 5.87 5.87 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.87 5.87 0 0 0-1.38-2.12A5.87 5.87 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>Instagram</a></nav></footer>
   </body>

@@ -1582,6 +1582,7 @@ body.theme-math .math-bar span {
     grid-template-columns: 1fr 1fr;
   }
 }
+
 .seo-breadcrumbs {
   display: flex;
   align-items: center;

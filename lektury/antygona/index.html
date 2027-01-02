@@ -39,6 +39,7 @@
     <meta name="apple-mobile-web-app-title" content="umiesie.pl" />
     <meta name="theme-color" content="#1a1a1a" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lektury.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -68,6 +69,7 @@
     </script>
   </head>
   <body>
+    <div class="lektura-progress" aria-hidden="true"></div>
     <header>
       <div class="wrap">
         <div class="bar">
@@ -84,7 +86,26 @@
       </div>
     </header>
     <main>
-      <article class="lektura-article">
+      <div class="lektura-layout">
+        <aside class="lektura-rail" aria-label="Spis treści opracowania">
+          <p class="lektura-rail-title">Na tej stronie</p>
+          <ol>
+            <li><a href="#ogolne">Streszczenie ogólne</a></li>
+            <li><a href="#streszczenie">Szczegółowe streszczenie</a></li>
+            <li><a href="#wydarzenia">Plan wydarzeń</a></li>
+            <li><a href="#budowa">Budowa i konwencja</a></li>
+            <li><a href="#bohaterowie">Bohaterowie i racje</a></li>
+            <li><a href="#rozprawka">Jak użyć w rozprawce</a></li>
+            <li><a href="#cytaty">Cytaty</a></li>
+            <li><a href="#pulapki">Pułapki CKE</a></li>
+            <li><a href="#sprawdz">Sprawdź się</a></li>
+          </ol>
+          <div class="lektura-rail-foot">
+            <a href="/?subject=polski&amp;tab=timeline">Oś czasu (gra) →</a>
+            <a href="/matura-polski/">← Wszystkie lektury</a>
+          </div>
+        </aside>
+        <article class="lektura-article" id="top">
         <nav class="seo-breadcrumbs" aria-label="Okruszki nawigacyjne">
           <a href="/">Strona główna</a> <span aria-hidden="true">/</span>
           <a href="/matura-polski/">Matura: Polski</a> <span aria-hidden="true">/</span>
@@ -104,6 +125,7 @@
             <div><b>Kluczowe pojęcia</b>Konflikt tragiczny, <em>hybris</em>, <em>fatum</em>, <em>katharsis</em>, <em>decorum</em></div>
           </div>
           <nav class="lektura-toc" aria-label="Spis treści">
+            <a href="#ogolne">Streszczenie ogólne</a>
             <a href="#streszczenie">Szczegółowe streszczenie</a>
             <a href="#wydarzenia">Plan wydarzeń</a>
             <a href="#budowa">Budowa i konwencja</a>
@@ -114,6 +136,21 @@
             <a href="#sprawdz">Sprawdź się</a>
           </nav>
         </section>
+
+          <section class="card lektura-tldr" id="ogolne">
+            <span class="lektura-kicker">Streszczenie ogólne · Pigułka przed maturą</span>
+            <h2>O czym jest „Antygona”?</h2>
+            <p>W Tebach po bratobójczej bitwie o tron giną obaj synowie Edypa: obrońca miasta <strong>Eteokles</strong> i najeźdźca <strong>Polinejkes</strong>. Nowy władca, wuj <strong>Kreon</strong>, rozkazuje uroczyście pochować Eteoklesa, a ciało Polinejkesa zostawić na pastwę psów i ptaków pod karą śmierci. <strong>Antygona</strong>, kierując się miłością siostrzaną i niepisanym prawem boskim, dwukrotnie symbolicznie grzebie brata. Schwytana, broni swoich racji i zostaje skazana na zamurowanie żywcem w grocie. Mimo ostrzeżeń syna Hajmona i wróżbity Tyrezjasza Kreon ustępuje zbyt późno: Antygona wiesza się w grobie, Hajmon przebija się mieczem, a żona króla, Eurydyka, odbiera sobie życie. Władca zostaje sam ze świadomością własnej klęski.</p>
+            <div class="lektura-tldr-grid">
+              <div><b>Główny konflikt</b>Konflikt tragiczny dwóch równorzędnych racji: prawo boskie i rodzinne (Antygona) kontra prawo państwowe i autorytet władcy (Kreon).</div>
+              <div><b>Punkt kulminacyjny</b>Rozmowa Kreona z wróżbitą Tyrezjaszem i zbyt późna decyzja o cofnięciu wyroku — potrójne samobójstwo.</div>
+              <div><b>Przesłanie</b>Pycha (<em>hybris</em>) i zaślepienie niszczą nawet słuszne racje. Prawo stanowione przez człowieka nie może łamać podstawowych wartości moralnych.</div>
+            </div>
+            <div class="lektura-examiner">
+              <div class="lektura-examiner-head">Okiem egzaminatora CKE</div>
+              <p>Najczęstsza strata punktów w rozprawce z <em>Antygony</em> to czarno-biała ocena („dobra Antygona i zły Kreon”). Aby zdobyć pełną punktację za kontekst i interpretację, pokaż <strong>równowagę racji</strong>: Kreon broni bezpieczeństwa państwa po wojnie domowej, ale popełnia błąd <em>hybris</em> (stawia własny dekret ponad wolę bogów). Antygona z kolei również jest nieprzejednana — odrzuca Ismenę i wybiera śmierć zamiast kompromisu.</p>
+            </div>
+          </section>
 
         <section class="card" id="streszczenie">
           <h2>Szczegółowe streszczenie (część po części)</h2>
@@ -159,11 +196,12 @@
           <h3>Eksodos — katastrofa i upadek Kreona</h3>
           <p>Przed pałac wybiega Posłaniec. Słyszy go Eurydyka — żona Kreona i matka Hajmona. Posłaniec relacjonuje finał, którego widzowie nie oglądają bezpośrednio na scenie: Kreon najpierw obmył i spalił szczątki Polinejkesa oraz usypał mu mogiłę, a dopiero potem pobiegł do skalnego grobowca Antygony. Było za późno. <strong>Antygona powiesiła się</strong> na własnej przepasce (zasłonie), a przy jej ciele klęczał zrozpaczony Hajmon. Na widok ojca młodzieniec próbował rzucić się na niego z mieczem, chybił, a potem <strong>przebił własną pierś</strong> i umarł, obejmując ukochaną. Po wysłuchaniu relacji Eurydyka milcząco wraca do pałacu.</p>
           <p>Po chwili wchodzi złamany Kreon z ciałem syna na rękach. Dopiero tu dostaje kolejny cios: drugi posłaniec zawiadamia, że <strong>Eurydyka popełniła samobójstwo</strong> przy domowym ołtarzu, przed śmiercią przeklinając męża jako zabójcę ich dzieci (wcześniej w wojnie straciła też starszego syna, Megareusa). Kreon zostaje całkowicie sam — prosi sługi, by go wyprowadzili, błaga o śmierć i przyznaje, że to jego własna pycha zniszczyła wszystko. Chór zamyka tragedię moralnym pouczeniem: mądrość i pokora wobec bogów są warunkiem ludzkiego szczęścia, a zuchwałość zawsze spotyka bolesna kara.</p>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="wydarzenia">
           <h2>Chronologiczny plan wydarzeń</h2>
-          <ol>
+          <ol class="lektura-timeline">
             <li><strong>Bratobójcza śmierć Eteoklesa i Polinejkesa</strong> pod murami Teb (przedakcja) oraz objęcie władzy przez Kreona.</li>
             <li><strong>Dekret Kreona:</strong> honorowy pogrzeb dla Eteoklesa i zakaz grzebania Polinejkesa pod karą śmierci.</li>
             <li><strong>Prolog:</strong> rozmowa Antygony z Ismeną — decyzja o złamaniu zakazu i odmowa pomocy przez siostrę.</li>
@@ -175,6 +213,7 @@
             <li><strong>Eksodos — relacja Posłańca:</strong> pogrzeb Polinejkesa, a potem odkrycie samobójczej śmierci Antygony i Hajmona w grocie.</li>
             <li><strong>Finał:</strong> wieść o samobójstwie Eurydyki, moralne załamanie Kreona i końcowa sentencja chóru przeciwko pysze.</li>
           </ol>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="budowa">
@@ -239,6 +278,7 @@
               </tbody>
             </table>
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="rozprawka">
@@ -282,6 +322,7 @@
               </tbody>
             </table>
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="cytaty">
@@ -302,6 +343,7 @@
             „Nie jest to bowiem państwem, co jednego własnością.”
             <cite>Hajmon do Kreona (epejsodion III) — argument przeciwko autorytaryzmowi i niezdolności słuchania innych.</cite>
           </blockquote>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="pulapki">
@@ -322,6 +364,7 @@
             <strong>Błąd 4: Mylenie Ismeny lub Eurydyki.</strong><br />
             Ismena to siostra Antygony (przeżywa dramat), a Eurydyka to żona Kreona i matka Hajmona (popełnia samobójstwo po śmierci syna).
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card lektura-check" id="sprawdz">
@@ -346,6 +389,15 @@
             <summary>W czym przejawia się <em>anagnorisis</em> (rozpoznanie prawdy) Kreona?</summary>
             <p>W eksodosie, gdy z ciałem syna na rękach i po wieści o samobójstwie Eurydyki przyznaje, że to nie zły los ani wrogowie, lecz jego własna pycha i ślepy upór zniszczyły mu rodzinę.</p>
           </details>
+        
+            <div class="lektura-oral">
+              <strong>Przykładowe zagadnienia na maturę ustną:</strong>
+              <ol>
+                <li>Kiedy jednostka ma prawo przeciwstawić się władzy i prawu państwa? Omów na podstawie <em>Antygony</em> oraz <em>Roku 1984</em> lub innego tekstu.</li>
+                <li>Czym jest konflikt tragiczny i dlaczego żadna ze stron nie może odnieść pełnego zwycięstwa?</li>
+                <li>Pycha (<em>hybris</em>) jako przyczyna klęski władcy — porównaj Kreona z Makbetem.</li>
+              </ol>
+            </div>
         </section>
 
         <section class="card">
@@ -356,10 +408,12 @@
             <a class="btn" href="/lektury/makbet/">Makbet</a>
             <a class="btn" href="/lektury/dziady-cz-3/">Dziady cz. III</a>
             <a class="btn" href="/lektury/lalka/">Lalka</a>
+            <a class="btn" href="/lektury/rok-1984/">Rok 1984</a>
             <a class="btn" href="/matura-polski/">Wszystkie lektury</a>
           </div>
         </section>
-      </article>
+              </article>
+      </div>
     </main>
     <footer><span><a href="/">umiesie.pl</a> · darmowe powtórki do matury</span><nav class="footer-social" aria-label="Informacje i media społecznościowe"><a href="/o-projekcie/">O umiesie.pl</a><a href="/faq/">FAQ</a><a href="/polityka-prywatnosci/">Polityka prywatności</a><a href="/regulamin/">Regulamin</a><a href="mailto:kontakt@umiesie.pl">Kontakt</a><a href="https://www.tiktok.com/@umiesie.pl" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.28 8.28 0 0 0 4.76 1.5V6.81a4.84 4.84 0 0 1-1-.12z"/></svg>TikTok</a><a href="https://www.facebook.com/profile.php?id=61598225008574" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>Facebook</a><a href="https://www.instagram.com/umiesiepl/" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38a3.7 3.7 0 0 1 1.38-.9c.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.87 5.87 0 0 0-2.12 1.38A5.87 5.87 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.87 5.87 0 0 0 2.12-1.38 5.87 5.87 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.87 5.87 0 0 0-1.38-2.12A5.87 5.87 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>Instagram</a></nav></footer>
   </body>

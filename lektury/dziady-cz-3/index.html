@@ -42,6 +42,7 @@
     <meta name="apple-mobile-web-app-title" content="umiesie.pl" />
     <meta name="theme-color" content="#1a1a1a" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lektury.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -71,6 +72,7 @@
     </script>
   </head>
   <body>
+    <div class="lektura-progress" aria-hidden="true"></div>
     <header>
       <div class="wrap">
         <div class="bar">
@@ -88,7 +90,26 @@
     </header>
 
     <main>
-      <article class="lektura-article">
+      <div class="lektura-layout">
+        <aside class="lektura-rail" aria-label="Spis treści opracowania">
+          <p class="lektura-rail-title">Na tej stronie</p>
+          <ol>
+            <li><a href="#ogolne">Streszczenie ogólne</a></li>
+            <li><a href="#wydarzenia">Plan wydarzeń</a></li>
+            <li><a href="#streszczenie">Sceny po kolei</a></li>
+            <li><a href="#konrad-piotr">Konrad vs ks. Piotr</a></li>
+            <li><a href="#bohaterowie">Bohaterowie</a></li>
+            <li><a href="#rozprawka">Jak użyć w rozprawce</a></li>
+            <li><a href="#cytaty">Cytaty</a></li>
+            <li><a href="#pulapki">Pułapki CKE</a></li>
+            <li><a href="#sprawdz">Sprawdź się</a></li>
+          </ol>
+          <div class="lektura-rail-foot">
+            <a href="/?subject=polski&amp;tab=timeline">Oś czasu (gra) →</a>
+            <a href="/matura-polski/">← Wszystkie lektury</a>
+          </div>
+        </aside>
+        <article class="lektura-article" id="top">
         <nav class="seo-breadcrumbs" aria-label="Okruszki nawigacyjne">
           <a href="/">Strona główna</a> <span aria-hidden="true">/</span>
           <a href="/matura-polski/">Matura: Polski</a> <span aria-hidden="true">/</span>
@@ -108,6 +129,8 @@
             <div><b>Kluczowe pojęcia</b>Prometeizm, mesjanizm, psychomachia, synkretyzm</div>
           </div>
           <nav class="lektura-toc" aria-label="Spis treści">
+            <a href="#ogolne">Streszczenie ogólne</a>
+            <a href="#wydarzenia">Plan wydarzeń</a>
             <a href="#streszczenie">Sceny po kolei</a>
             <a href="#konrad-piotr">Konrad vs ks. Piotr</a>
             <a href="#bohaterowie">Bohaterowie</a>
@@ -117,6 +140,39 @@
             <a href="#sprawdz">Sprawdź się</a>
           </nav>
         </section>
+
+          <section class="card lektura-tldr" id="ogolne">
+            <span class="lektura-kicker">Streszczenie ogólne · Pigułka przed maturą</span>
+            <h2>O czym są „Dziady cz. III”?</h2>
+            <p>Dramat Adama Mickiewicza (1832) ukazuje prześladowania polskiej młodzieży wileńskiej w latach 1823–1824 (proces filomatów prowadzony przez carskiego senatora <strong>Nowosilcowa</strong>). W celi dawnego klasztoru bazylianów romantyczny kochanek Gustaw przemienia się w bojownika za sprawę narodową — <strong>Konrada</strong>. Podczas <em>Wielkiej Improwizacji</em> Konrad z miłości do narodu buntuje się przeciw Bogu, żądając „rządu dusz”, ale popada w pychę i omdlewa na progu bluźnierstwa. Ratuje go egzorcyzmami pokorny <strong>ksiądz Piotr</strong>, który w nagrodę otrzymuje prorocze widzenie mesjanistyczne (Polska jako „Chrystus narodów”). Obraz represji uzupełniają historie Wasilewskiego, Cichowskiego i syna pani Rollison, skontrastowane z obojętnością elity w <em>Salonie Warszawskim</em>. Całość zamyka wywózka Konrada na północ oraz cykl wierszy <em>Ustęp</em> o despotyzmie Rosji.</p>
+            <div class="lektura-tldr-grid">
+              <div><b>Główny konflikt</b>Niewola narodu kontra walka o wolność; jednocześnie duchowe starcie pychy (Konrad) z pokorą (ksiądz Piotr).</div>
+              <div><b>Punkt kulminacyjny</b>Wielka Improwizacja (scena II) oraz widzenie księdza Piotra (scena V) — zderzenie dwóch postaw wobec Boga i cierpienia.</div>
+              <div><b>Przesłanie</b>Miłość do ojczyzny bez pokory prowadzi do pychy; cierpienie narodu ma sens odkupieńczy, a moralne zło spotyka kara.</div>
+            </div>
+            <div class="lektura-examiner">
+              <div class="lektura-examiner-head">Okiem egzaminatora CKE</div>
+              <p>Egzaminatorzy bardzo zwracają uwagę na precyzję chronologiczną i fabularną: <strong>(1)</strong> akcja dotyczy lat <strong>1823–1824</strong> (nie powstania listopadowego!), <strong>(2)</strong> w <em>Wielkiej Improwizacji</em> słowo „car” dopowiada <strong>diabeł</strong>, nie Konrad, <strong>(3)</strong> w <em>Salonie Warszawskim</em> nie myl „stolika” (lojalistyczna elita) z „drzwiami” (młodzi patrioci). Pamiętaj też, że <em>Dziady cz. III</em> to <strong>dramat romantyczny</strong> o otwartej, fragmentarycznej budowie.</p>
+            </div>
+          </section>
+
+          <section class="card" id="wydarzenia">
+            <h2>Chronologiczny plan wydarzeń</h2>
+            <ol class="lektura-timeline">
+              <li><strong>Prolog:</strong> psychomachia nad śpiącym więźniem w klasztorze bazylianów; napis węglem o śmierci Gustawa i narodzinach Konrada (1 XI 1823).</li>
+              <li><strong>Scena I:</strong> wigilijne spotkanie studentów w celi Konrada; opowieść Sobolewskiego o wywózce na Syberię, <em>Bajka Żegoty</em>, <em>Pieśń zemsty</em> i Mała Improwizacja.</li>
+              <li><strong>Scena II:</strong> <em>Wielka Improwizacja</em> — samotny bunt Konrada przeciw Bogu, żądanie „rządu dusz” i omdlenie (diabeł dopowiada słowo „car”).</li>
+              <li><strong>Scena III:</strong> egzorcyzmy księdza Piotra i ocalenie duszy Konrada przed opętaniem.</li>
+              <li><strong>Scena IV:</strong> modlitwa i łagodne, anielskie widzenie Ewy pod Lwowem.</li>
+              <li><strong>Scena V:</strong> pokorna modlitwa i prorocze <em>Widzenie księdza Piotra</em> (mesjanizm, Polska jako „Chrystus narodów”, zapowiedź męża „44”).</li>
+              <li><strong>Scena VI:</strong> szyderczy sen Senatora Nowosilcowa (wyśmianie przez dwór i utrata łaski cara).</li>
+              <li><strong>Scena VII:</strong> <em>Salon Warszawski</em> — podział na „stolik” i „drzwi”, relacja o torturach Cichowskiego, metafora narodu jak lawy.</li>
+              <li><strong>Scena VIII:</strong> bal u Nowosilcowa, prośba niewidomej pani Rollison, wyrzucenie jej syna przez okno i uderzenie pioruna zabijające Doktora.</li>
+              <li><strong>Scena IX:</strong> Noc Dziadów na cmentarzu — Guślarz i kobieta w żałobie widzą kibitkę wiozącą rannego Konrada na północ.</li>
+              <li><strong>„Ustęp”:</strong> cykl 7 wierszy (m.in. <em>Petersburg</em>, <em>Pomnik Piotra Wielkiego</em>, <em>Do przyjaciół Moskali</em>) o despotyzmie carskim.</li>
+            </ol>
+            <a class="lektura-back" href="#top">↑ Spis treści</a>
+          </section>
 
         <section class="card" id="streszczenie">
           <h2>Szczegółowe streszczenie (Prolog, sceny I–IX i Ustęp)</h2>
@@ -154,6 +210,7 @@
 
           <h3>„Ustęp” — cykl wierszy zamykający dzieło</h3>
           <p>Po dramacie Mickiewicz dołącza 7 wierszy opisujących podróż zesłańca do Rosji (<em>Droga do Rosji</em>, <em>Przedmieścia stolicy</em>, <em>Petersburg</em>, <em>Pomnik Piotra Wielkiego</em>, <em>Przegląd wojska</em>, <em>Oleszkiewicz</em> oraz <em>Do przyjaciół Moskali</em>). Ukazują one Rosję jako despotyczne imperium zbudowane na ludzkich kościach — z wyraźnym rozróżnieniem między zbrodniczym systemem carskim a szlachetnymi Rosjanami (np. dekabrystami).</p>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="konrad-piotr">
@@ -212,6 +269,7 @@
               <p>Dwór lizusów i kolaborantów Nowosilcowa. Doktor ginie symbolicznie od uderzenia pioruna, co podkreśla moralny porządek wszechświata ponad przemocą caratu.</p>
             </div>
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="rozprawka">
@@ -249,6 +307,7 @@
               </tbody>
             </table>
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="cytaty">
@@ -265,6 +324,7 @@
             „Zemsta, zemsta, zemsta na wroga, z Bogiem — i choćby mimo Boga!”
             <cite>Pieśń Konrada (scena I) — moment niebezpiecznego zbliżenia patriotyzmu do buntu przeciw Stwórcy.</cite>
           </blockquote>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="pulapki">
@@ -285,6 +345,7 @@
             <strong>Pułapka 4: „W Salonie Warszawskim wszyscy popierają sprawę narodową.”</strong><br />
             Wręcz przeciwnie — towarzystwo przy „stoliku” jest lojalistyczne i woli wygodne rozmowy o balach i sielankach niż pamięć o więzionym Cichowskim.
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card lektura-check" id="sprawdz">
@@ -309,6 +370,15 @@
             <summary>Co to jest „Ustęp” i jaka jest jego rola?</summary>
             <p>To cykl 7 wierszy dołączonych po dramacie, pokazujących drogę zesłańców na wschód i obraz despotycznego imperium carskiego (m.in. <em>Petersburg</em>, <em>Pomnik Piotra Wielkiego</em>, <em>Do przyjaciół Moskali</em>).</p>
           </details>
+        
+            <div class="lektura-oral">
+              <strong>Przykładowe zagadnienia na maturę ustną:</strong>
+              <ol>
+                <li>Prometeizm i pokora jako dwie drogi walki ze złem — porównaj Konrada i księdza Piotra.</li>
+                <li>W jaki sposób literatura ukazuje podziały społeczne wobec niewoli? Odwołaj się do <em>Salonu Warszawskiego</em> i drugiego utworu.</li>
+                <li>Rola symboliki i fantastyki w dramacie romantycznym na przykładzie <em>Dziadów cz. III</em>.</li>
+              </ol>
+            </div>
         </section>
 
         <section class="card">
@@ -326,7 +396,8 @@
             <a class="btn" href="/epoki/">Epoki literackie</a>
           </div>
         </section>
-      </article>
+              </article>
+      </div>
     </main>
 
     <footer><span><a href="/">umiesie.pl</a> · darmowe powtórki do matury</span><nav class="footer-social" aria-label="Informacje i media społecznościowe"><a href="/o-projekcie/">O umiesie.pl</a><a href="/faq/">FAQ</a><a href="/polityka-prywatnosci/">Polityka prywatności</a><a href="/regulamin/">Regulamin</a><a href="mailto:kontakt@umiesie.pl">Kontakt</a><a href="https://www.tiktok.com/@umiesie.pl" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.28 8.28 0 0 0 4.76 1.5V6.81a4.84 4.84 0 0 1-1-.12z"/></svg>TikTok</a><a href="https://www.facebook.com/profile.php?id=61598225008574" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>Facebook</a><a href="https://www.instagram.com/umiesiepl/" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38a3.7 3.7 0 0 1 1.38-.9c.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.87 5.87 0 0 0-2.12 1.38A5.87 5.87 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.87 5.87 0 0 0 2.12-1.38 5.87 5.87 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.87 5.87 0 0 0-1.38-2.12A5.87 5.87 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>Instagram</a></nav></footer>

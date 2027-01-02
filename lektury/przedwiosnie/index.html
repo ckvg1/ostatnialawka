@@ -39,6 +39,7 @@
     <meta name="apple-mobile-web-app-title" content="umiesie.pl" />
     <meta name="theme-color" content="#1a1a1a" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lektury.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -68,6 +69,7 @@
     </script>
   </head>
   <body>
+    <div class="lektura-progress" aria-hidden="true"></div>
     <header>
       <div class="wrap">
         <div class="bar">
@@ -84,7 +86,26 @@
       </div>
     </header>
     <main>
-      <article class="lektura-article">
+      <div class="lektura-layout">
+        <aside class="lektura-rail" aria-label="Spis treści opracowania">
+          <p class="lektura-rail-title">Na tej stronie</p>
+          <ol>
+            <li><a href="#ogolne">Streszczenie ogólne</a></li>
+            <li><a href="#wydarzenia">Plan wydarzeń</a></li>
+            <li><a href="#streszczenie">Szczegółowe streszczenie</a></li>
+            <li><a href="#wizje">Trzy wizje Polski</a></li>
+            <li><a href="#bohaterowie">Bohaterowie</a></li>
+            <li><a href="#rozprawka">Jak użyć w rozprawce</a></li>
+            <li><a href="#cytaty">Cytaty</a></li>
+            <li><a href="#pulapki">Pułapki CKE</a></li>
+            <li><a href="#sprawdz">Sprawdź się</a></li>
+          </ol>
+          <div class="lektura-rail-foot">
+            <a href="/?subject=polski&amp;tab=timeline">Oś czasu (gra) →</a>
+            <a href="/matura-polski/">← Wszystkie lektury</a>
+          </div>
+        </aside>
+        <article class="lektura-article" id="top">
         <nav class="seo-breadcrumbs" aria-label="Okruszki nawigacyjne">
           <a href="/">Strona główna</a> <span aria-hidden="true">/</span>
           <a href="/matura-polski/">Matura: Polski</a> <span aria-hidden="true">/</span>
@@ -104,6 +125,8 @@
             <div><b>Tytuł</b>Przejściowy czas między zimą a wiosną — niepewny start II RP</div>
           </div>
           <nav class="lektura-toc" aria-label="Spis treści">
+            <a href="#ogolne">Streszczenie ogólne</a>
+            <a href="#wydarzenia">Plan wydarzeń</a>
             <a href="#streszczenie">Szczegółowe streszczenie</a>
             <a href="#wizje">Trzy wizje Polski</a>
             <a href="#bohaterowie">Bohaterowie</a>
@@ -113,6 +136,37 @@
             <a href="#sprawdz">Sprawdź się</a>
           </nav>
         </section>
+
+          <section class="card lektura-tldr" id="ogolne">
+            <span class="lektura-kicker">Streszczenie ogólne · Pigułka przed maturą</span>
+            <h2>O czym jest „Przedwiośnie”?</h2>
+            <p>Urodzony w bogatym Baku młody <strong>Cezary Baryka</strong> przeżywa wybuch rewolucji bolszewickiej: najpierw ulega jej hasłom, potem widzi krwawe rzezie i śmierć wyczerpanej matki. Ojciec Seweryn zabiera go do odrodzonej Polski, roztaczając po drodze utopijną wizję <strong>„szklanych domów”</strong>, lecz sam umiera w pociągu. Po przekroczeniu granicy Cezary widzi błoto i nędzę zamiast mitu. W 1920 roku walczy w wojnie polsko-bolszewickiej i ratuje życie koledze Hipolitowi, który zaprasza go do ziemiańskiego dworu w <strong>Nawłoci</strong>. Tam Baryka poznaje słodycz sielanki i gorzki finał romansów (otrucie Karoliny przez zazdrosną Wandę, wyrachowanie Laury), a w pobliskim <strong>Chłodku</strong> ogląda skrajną nędzę chłopów. W Warszawie staje między dwoma wizjami naprawy państwa: ewolucyjnymi reformami <strong>Szymona Gajowca</strong> i rewolucyjnym programem komunisty <strong>Antoniego Lulka</strong>. Rozczarowany obiema, w otwartym finale przyłącza się do marszu robotników na Belweder — ale idzie <em>osobno</em>, poza tłumem.</p>
+            <div class="lektura-tldr-grid">
+              <div><b>Główny konflikt</b>Młode pokolenie poszukujące sprawiedliwości kontra skostniałe struktury społeczne i skrajne ideologie (reformy vs rewolucja).</div>
+              <div><b>Punkt kulminacyjny</b>Spotkanie w Chłodku, konfrontacja z komunistami Lulka i otwarty finałowy marsz na Belweder (1924 r.).</div>
+              <div><b>Przesłanie</b>Wolność nie rozwiązuje sama problemów społecznych — młode państwo potrzebuje odwagi reform, inaczej grozi mu wybuch gniewu.</div>
+            </div>
+            <div class="lektura-examiner">
+              <div class="lektura-examiner-head">Okiem egzaminatora CKE</div>
+              <p>Częsty błąd: uczniowie przypisują <em>Przedwiośnie</em> (1924) do Młodej Polski — to lektura <strong>dwudziestolecia międzywojennego</strong>! Drugie kluczowe zastrzeżenie dotyczy finału: <strong>Cezary nie zostaje komunistą</strong>. Marsz na Belweder jest ostrzeżeniem dla polskich elit, a sam bohater wyrywa się przed szereg i idzie samotnie, bez czerwonego sztandaru.</p>
+            </div>
+          </section>
+
+          <section class="card" id="wydarzenia">
+            <h2>Chronologiczny plan wydarzeń</h2>
+            <ol class="lektura-timeline">
+              <li><strong>Rodowód:</strong> kariera Seweryna Baryki w Baku, małżeństwo z Jadwigą Dąbrowską (dawną miłością Szymona Gajowca) i dzieciństwo Cezarego.</li>
+              <li><strong>Cz. I (Szklane domy):</strong> I wojna światowa i wybuch rewolucji w Baku (1917); początkowy entuzjazm, a potem wstrząs na widok ofiar (naga Ormianka).</li>
+              <li><strong>Cz. I:</strong> Aresztowanie i śmierć matki Jadwigi; powrót ojca, podróż pociągiem do Polski, opowieść o „szklanych domach” i śmierć Seweryna w wagonie.</li>
+              <li><strong>Cz. I:</strong> Przekroczenie granicy Polski — bolesne zderzenie utopii z błotem i biedą małego miasteczka.</li>
+              <li><strong>Cz. II (Nawłoć):</strong> Studia w Warszawie, udział w wojnie polsko-bolszewickiej (1920) i uratowanie życia Hipolitowi Wielosławskiemu.</li>
+              <li><strong>Cz. II:</strong> Pobyt w dworze w Nawłoci — romans z Laurą, przyjaźń z Karoliną, śmierć Karoliny zatrutej strychniną przez zazdrosną Wandę i skandal z Barwickim.</li>
+              <li><strong>Cz. II:</strong> Wyjazd do pobliskiego folwarku Chłodek i odkrycie przerażającej nędzy bezrolnych chłopów.</li>
+              <li><strong>Cz. III (Wiatr od wschodu):</strong> Powrót do Warszawy; ideowe spory z Szymonem Gajowcem (reformy) i Antonim Lulkiem (komunizm, zebranie partyjne).</li>
+              <li><strong>Cz. III:</strong> Ostatnie, chłodne spotkanie z Laurą oraz otwarte zakończenie — marsz robotników na Belweder, w którym Cezary idzie osobno.</li>
+            </ol>
+            <a class="lektura-back" href="#top">↑ Spis treści</a>
+          </section>
 
         <section class="card" id="streszczenie">
           <h2>Szczegółowe streszczenie (wstęp + 3 części)</h2>
@@ -134,6 +188,7 @@
           <p>Cezary wraca do Warszawy i wznawia studia medyczne. Korzysta z pomocy dawnego ukochanego matki — <strong>Szymona Gajowca</strong>, wysokiego urzędnika Ministerstwa Skarbu. Jednocześnie przyjaźni się z gruźliczym studentem prawa i komunistą <strong>Antonim Lulkiem</strong>. Rozdarty między dwoma skrajnymi obozami, Baryka prowadzi zażarte dyskusje.</p>
           <p>Gajowiec głosi program <strong>ewolucyjnych reform</strong> (edukacja, reforma rolna, silna armia, polska waluta) i przywołuje wzorce dawnych działaczy społecznych. Cezary zarzuca mu, że takie tempo nie pomaga głodującym ludziom tu i teraz („Czy Polska ma odwagę?”). Z kolei Lulek zabiera go na nielegalne zebranie komunistów, gdzie słyszy pogardę dla niepodległej Polski i wezwanie do krwawej rewolucji sterowanej ze wschodu. Cezary wścieka się — broni niepodległości i wypomina komunistom nieludzkość, którą sam widział w Baku. Zostaje więc <strong>ideowo bezdomny</strong>: nie wierzy w tempo Gajowca ani w metody Lulka.</p>
           <p>W ostatniej scenie powieści (wczesną wiosną 1924 r.) Cezary — jeszcze poruszony ostatnim, chłodnym spotkaniem z zamężną już Laurą — przyłącza się do <strong>marszu robotników na Belweder</strong>. Idzie na przedzie pochodu, w szarym robotniczym ubraniu, ale Żeromski wyraźnie zaznacza, że <strong>idzie osobno</strong> — wyrwał się z tłumu i nie niesie czerwonego sztandaru. Finał pozostaje otwartym pytaniem i ostrzeżeniem dla polskich rządzących.</p>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="wizje">
@@ -196,6 +251,7 @@
               <p>Dogmatyczny komunista, nienawidzący II RP, gotowy poświęcić ludzi dla idei. Jego argumenty drażnią Cezarego, ale trafiają na podatny grunt buntu wobec nędzy.</p>
             </div>
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="rozprawka">
@@ -233,6 +289,7 @@
               </tbody>
             </table>
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="cytaty">
@@ -245,6 +302,7 @@
             „Polska ma w sobie dość siły, żeby żyć bez rewolucji” — i pytanie Cezarego: „Czy Polska ma odwagę?”
             <cite>Spór Cezarego z Szymonem Gajowcem (część III) — istota pokoleniowego konfliktu o tempo reform.</cite>
           </blockquote>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="pulapki">
@@ -265,6 +323,7 @@
             <strong>Błąd 4: „Nawłoć to jedyny obraz wsi w powieści.”</strong><br />
             Obok sielankowego dworu w Nawłoci jest pobliski folwark <strong>Chłodek</strong>, który pokazuje skrajną nędzę chłopską.
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card lektura-check" id="sprawdz">
@@ -285,6 +344,15 @@
             <summary>Dlaczego Cezary kłóci się z Lulkiem na zebraniu komunistów?</summary>
             <p>Nie godzi się na pogardę dla niepodległości Polski i na usprawiedliwianie krwawego terroru, którego konsekwencje widział na własne oczy podczas rewolucji w Baku.</p>
           </details>
+        
+            <div class="lektura-oral">
+              <strong>Przykładowe zagadnienia na maturę ustną:</strong>
+              <ol>
+                <li>Utopia i jej zderzenie z rzeczywistością — porównaj „szklane domy” z <em>Przedwiośnia</em> z wizją idealnego państwa w innym utworze.</li>
+                <li>Czy rewolucja może być skutecznym sposobem naprawy świata? Odwołaj się do doświadczeń Cezarego w Baku i <em>Nie-Boskiej komedii</em> lub <em>Roku 1984</em>.</li>
+                <li>Literackie obrazy polskiego dworu szlacheckiego (Soplicowo w <em>Panu Tadeuszu</em> vs Nawłoć i Chłodek w <em>Przedwiośniu</em>).</li>
+              </ol>
+            </div>
         </section>
 
         <section class="card">
@@ -294,10 +362,12 @@
             <a class="btn alt" href="/?subject=polski&amp;tab=timeline">Oś czasu (gra)</a>
             <a class="btn" href="/lektury/ferdydurke/">Ferdydurke</a>
             <a class="btn" href="/lektury/wesele/">Wesele</a>
+            <a class="btn" href="/lektury/rok-1984/">Rok 1984</a>
             <a class="btn" href="/matura-polski/">Wszystkie lektury</a>
           </div>
         </section>
-      </article>
+              </article>
+      </div>
     </main>
     <footer><span><a href="/">umiesie.pl</a> · darmowe powtórki do matury</span><nav class="footer-social" aria-label="Informacje i media społecznościowe"><a href="/o-projekcie/">O umiesie.pl</a><a href="/faq/">FAQ</a><a href="/polityka-prywatnosci/">Polityka prywatności</a><a href="/regulamin/">Regulamin</a><a href="mailto:kontakt@umiesie.pl">Kontakt</a><a href="https://www.tiktok.com/@umiesie.pl" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.28 8.28 0 0 0 4.76 1.5V6.81a4.84 4.84 0 0 1-1-.12z"/></svg>TikTok</a><a href="https://www.facebook.com/profile.php?id=61598225008574" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>Facebook</a><a href="https://www.instagram.com/umiesiepl/" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38a3.7 3.7 0 0 1 1.38-.9c.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.87 5.87 0 0 0-2.12 1.38A5.87 5.87 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.87 5.87 0 0 0 2.12-1.38 5.87 5.87 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.87 5.87 0 0 0-1.38-2.12A5.87 5.87 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>Instagram</a></nav></footer>
   </body>

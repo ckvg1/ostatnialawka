@@ -39,6 +39,7 @@
     <meta name="apple-mobile-web-app-title" content="umiesie.pl" />
     <meta name="theme-color" content="#1a1a1a" />
     <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lektury.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -68,6 +69,7 @@
     </script>
   </head>
   <body>
+    <div class="lektura-progress" aria-hidden="true"></div>
     <header>
       <div class="wrap">
         <div class="bar">
@@ -84,7 +86,26 @@
       </div>
     </header>
     <main>
-      <article class="lektura-article">
+      <div class="lektura-layout">
+        <aside class="lektura-rail" aria-label="Spis treści opracowania">
+          <p class="lektura-rail-title">Na tej stronie</p>
+          <ol>
+            <li><a href="#ogolne">Streszczenie ogólne</a></li>
+            <li><a href="#wydarzenia">Plan wydarzeń</a></li>
+            <li><a href="#streszczenie">Szczegółowe streszczenie</a></li>
+            <li><a href="#slownik">Słownik pojęć</a></li>
+            <li><a href="#bohaterowie">Bohaterowie</a></li>
+            <li><a href="#rozprawka">Jak użyć w rozprawce</a></li>
+            <li><a href="#cytaty">Cytaty</a></li>
+            <li><a href="#pulapki">Pułapki CKE</a></li>
+            <li><a href="#sprawdz">Sprawdź się</a></li>
+          </ol>
+          <div class="lektura-rail-foot">
+            <a href="/?subject=polski&amp;tab=timeline">Oś czasu (gra) →</a>
+            <a href="/matura-polski/">← Wszystkie lektury</a>
+          </div>
+        </aside>
+        <article class="lektura-article" id="top">
         <nav class="seo-breadcrumbs" aria-label="Okruszki nawigacyjne">
           <a href="/">Strona główna</a> <span aria-hidden="true">/</span>
           <a href="/matura-polski/">Matura: Polski</a> <span aria-hidden="true">/</span>
@@ -104,6 +125,8 @@
             <div><b>Kluczowe pojęcia</b>Forma, gęba, pupa, łydka, kupa, groteska</div>
           </div>
           <nav class="lektura-toc" aria-label="Spis treści">
+            <a href="#ogolne">Streszczenie ogólne</a>
+            <a href="#wydarzenia">Plan wydarzeń</a>
             <a href="#streszczenie">Szczegółowe streszczenie</a>
             <a href="#slownik">Słownik pojęć</a>
             <a href="#bohaterowie">Bohaterowie</a>
@@ -113,6 +136,37 @@
             <a href="#sprawdz">Sprawdź się</a>
           </nav>
         </section>
+
+          <section class="card lektura-tldr" id="ogolne">
+            <span class="lektura-kicker">Streszczenie ogólne · Pigułka przed maturą</span>
+            <h2>O czym jest „Ferdydurke”?</h2>
+            <p>30-letni pisarz <strong>Józio Kowalski</strong> zostaje przez starego polonistę profesora <strong>T. Pimkę</strong> „upupiony” — cofnięty do roli ucznia i umieszczony w gimnazjum dyrektora Piórkowskiego. W powieści Witolda Gombrowicza (1937) bohater przechodzi przez trzy środowiska symbolizujące różne odmiany <strong>Formy</strong> (narzuconych ról i masek): <strong>(1) szkołę</strong> (bezmyślne lekcje profesora Bladaczki o Słowackim i pojedynek na miny między Syfonem a Miętusem), <strong>(2) nowoczesny dom Młodziaków</strong> (pozorna wolność i kult „łydki” córki Zuty, skompromitowane przez nocną intrygę Józia z Pimką i Kopyrdą) oraz <strong>(3) ziemiański dwór w Bolimowie</strong> (feudalna hierarchia u wujostwa Hurleckich, rozbita przez bunt chłopów po „brataniu się” Miętusa z parobkiem Walkiem). Akcję przerywają dwie groteskowe nowele (o Filidorze i Filibercie). Józio ucieka z Bolimowa z kuzynką Zosią, ale szybko odkrywa, że nie ma ucieczki przed rolą — z jednej „gęby” wpada w kolejną, rolę zakochanego.</p>
+            <div class="lektura-tldr-grid">
+              <div><b>Główny konflikt</b>Dążenie jednostki do autentyczności i wolności kontra wszechobecna Forma („gęba”, „pupa”, „łydka”) narzucana przez innych.</div>
+              <div><b>Punkt kulminacyjny</b>Każdy etap kończy się chaotycznym rozpadem formy („kupą”): gwałt przez uszy w szkole, bójka u Młodziaków i bunt chłopów w Bolimowie.</div>
+              <div><b>Przesłanie</b>Nie istnieje absolutna ucieczka przed Formą — wolność polega na świadomym dystansie i ironii wobec masek.</div>
+            </div>
+            <div class="lektura-examiner">
+              <div class="lektura-examiner-head">Okiem egzaminatora CKE</div>
+              <p>W rozprawkach uczniowie często upraszczają powieść do „krytyki zacofanej szkoły”. Tymczasem Gombrowicz z równą siłą ośmiesza <strong>postępową modę Młodziaków</strong> i <strong>reakcyjną tradycję dworu</strong>! Na maturze zawsze precyzyjnie odróżniaj pojęcia: <em>Forma</em> (system norm), <em>gęba</em> (dowolna maska), <em>pupa</em> (infantylizacja), <em>łydka</em> (kult młodości) i <em>kupa</em> (chaos po rozpadzie norm).</p>
+            </div>
+          </section>
+
+          <section class="card" id="wydarzenia">
+            <h2>Chronologiczny plan wydarzeń</h2>
+            <ol class="lektura-timeline">
+              <li><strong>Prolog:</strong> Koszmarny sen 30-letniego Józia Kowalskiego; wizyta profesora Pimki, „upupienie” i odprowadzenie do gimnazjum Piórkowskiego.</li>
+              <li><strong>Część I (Szkoła):</strong> Lekcja języka polskiego u profesora Bladaczki („Słowacki wielkim poetą był”) i podział klasy na Syfona i Miętusa.</li>
+              <li><strong>Część I:</strong> Pojedynek na miny między Syfonem a Miętusem, „gwałt przez uszy” i samobójstwo Syfona.</li>
+              <li><strong>Wstawka I:</strong> Groteskowa przedmowa i nowela <em>Filidor dzieckiem podszyty</em> (spór syntezy z analizą).</li>
+              <li><strong>Część II (Młodziakowie):</strong> Zamieszkanie u postępowego inżyniera Młodziaka; fascynacja i irytacja „nowoczesną pensjonarką” Zutą („łydka”).</li>
+              <li><strong>Część II:</strong> Nocna intryga Józia (zwabienie Pimki i Kopyrdy do pokoju Zuty), upadek nowoczesnej maski rodziców i wielka bójka („kupa”).</li>
+              <li><strong>Wstawka II:</strong> Przedmowa i nowela <em>Filibert dzieckiem podszyty</em> (zarażanie się formą na meczu tenisowym).</li>
+              <li><strong>Część III (Bolimów):</strong> Ucieczka z Miętusem do dworu Hurleckich; próba „bratania się” Miętusa z parobkiem Walkiem i nocny bunt chłopów.</li>
+              <li><strong>Finał:</strong> Ucieczka Józia z kuzynką Zosią, uświadomienie sobie nowej „gęby” (pary zakochanych) i autoironiczna klamra („Koniec i bomba...”).</li>
+            </ol>
+            <a class="lektura-back" href="#top">↑ Spis treści</a>
+          </section>
 
         <section class="card" id="streszczenie">
           <h2>Szczegółowe streszczenie (trzy światy + dwie nowele)</h2>
@@ -137,6 +191,7 @@
           <h3>Część III: Dwór szlachecki w Bolimowie u Hurleckich</h3>
           <p>Józio i Miętus uciekają na wieś, do dworku wuja <strong>Konstantego</strong> i ciotki <strong>Hurleckiej</strong> w Bolimowie (z kuzynką <strong>Zosią</strong> i kuzynem <strong>Zygmuntem</strong>). To trzecia Forma: skostniała, feudalna tradycja pańsko-chłopska. Panowie gardzą chłopami, biją ich lub traktują protekcjonalnie, a chłopi odpowiadają pokorą i lękiem (gdy Konstanty wchodzi do kuchni, lokaj Franciszek i parobek <strong>Walek</strong> stoją na baczność). Miętus pragnie prawdziwego „braterstwa z parobkiem” — zmusza Walka, by go spoliczkował, i próbuje znieść dystans klasowy. Burzy to cały porządek dworu: w nocy chłopi wściekają się i szykują bunt, wybucha chaos i <strong>wielka bijatyka („kupa”)</strong>.</p>
           <p>Józio wykorzystuje zamieszanie i ucieka z dworu razem z kuzynką <strong>Zosią</strong>. Wydaje mu się przez chwilę, że wygrał wolność. Szybko jednak orientuje się, że Zosia natychmiast wchodzi w rolę zakochanej kobiety, a on — w rolę kochanka i opiekuna. Zamiast wolności wpada w nową „gębę”. Powieść zamyka autoironiczna klamra: <em>„Koniec i bomba / A kto czytał, ten trąba!”</em>.</p>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="slownik">
@@ -205,6 +260,7 @@
               <p>Ziemiański dwór w Bolimowie, oparty na bezwzględnej hierarchii. Walek to postać pozbawiona własnego głosu, którą zarówno panowie, jak i „bratający się” Miętus traktują przedmiotowo.</p>
             </div>
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="rozprawka">
@@ -242,6 +298,7 @@
               </tbody>
             </table>
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="cytaty">
@@ -258,6 +315,7 @@
             „Koniec i bomba / A kto czytał, ten trąba!”
             <cite>Klamra zamykająca powieść — autoironiczny dystans narratora wobec własnego dzieła.</cite>
           </blockquote>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card" id="pulapki">
@@ -278,6 +336,7 @@
             <strong>Błąd 4: „W <em>Ferdydurke</em> pojedynkują się na szpady.”</strong><br />
             Syfon i Miętus toczą <strong>pojedynek na miny</strong> — parodię rycerskiego sporu i walki ideologicznych masek.
           </div>
+          <a class="lektura-back" href="#top">↑ Spis treści</a>
         </section>
 
         <section class="card lektura-check" id="sprawdz">
@@ -298,6 +357,15 @@
             <summary>Jaka jest różnica między „gębą” a „pupą”?</summary>
             <p>„Gęba” to dowolna narzucona rola społeczna lub maska. „Pupa” to szczególny rodzaj gęby — infantylizacja, traktowanie dorosłego jak naiwnego dziecka.</p>
           </details>
+        
+            <div class="lektura-oral">
+              <strong>Przykładowe zagadnienia na maturę ustną:</strong>
+              <ol>
+                <li>Dlaczego ludzie zakładają maski i jak wpływa to na ich tożsamość? (<em>Ferdydurke</em> + <em>Lalka</em> lub <em>Wesele</em>).</li>
+                <li>Groteska i absurd jako narzędzie krytyki społeczeństwa (<em>Ferdydurke</em> + <em>Tango</em> Mrożka).</li>
+                <li>Jak język i instytucje formują człowieka? Porównaj szkołę u Bladaczki z nowomową w <em>Roku 1984</em>.</li>
+              </ol>
+            </div>
         </section>
 
         <section class="card">
@@ -307,10 +375,14 @@
             <a class="btn alt" href="/?subject=polski&amp;tab=timeline">Oś czasu (gra)</a>
             <a class="btn" href="/lektury/przedwiosnie/">Przedwiośnie</a>
             <a class="btn" href="/lektury/wesele/">Wesele</a>
+            <a class="btn" href="/lektury/tango/">Tango</a>
+            <a class="btn" href="/lektury/rok-1984/">Rok 1984</a>
+            <a class="btn" href="/matura-polski/slownik-pojec/#geba-w-ferdydurke">Słownik pojęć</a>
             <a class="btn" href="/matura-polski/">Wszystkie lektury</a>
           </div>
         </section>
-      </article>
+              </article>
+      </div>
     </main>
     <footer><span><a href="/">umiesie.pl</a> · darmowe powtórki do matury</span><nav class="footer-social" aria-label="Informacje i media społecznościowe"><a href="/o-projekcie/">O umiesie.pl</a><a href="/faq/">FAQ</a><a href="/polityka-prywatnosci/">Polityka prywatności</a><a href="/regulamin/">Regulamin</a><a href="mailto:kontakt@umiesie.pl">Kontakt</a><a href="https://www.tiktok.com/@umiesie.pl" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.28 8.28 0 0 0 4.76 1.5V6.81a4.84 4.84 0 0 1-1-.12z"/></svg>TikTok</a><a href="https://www.facebook.com/profile.php?id=61598225008574" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>Facebook</a><a href="https://www.instagram.com/umiesiepl/" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38a3.7 3.7 0 0 1 1.38-.9c.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.87 5.87 0 0 0-2.12 1.38A5.87 5.87 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.87 5.87 0 0 0 2.12-1.38 5.87 5.87 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.87 5.87 0 0 0-1.38-2.12A5.87 5.87 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>Instagram</a></nav></footer>
   </body>

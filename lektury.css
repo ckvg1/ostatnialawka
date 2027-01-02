@@ -1,0 +1,452 @@
+/* Rozszerzony układ i moduły opracowań lektur (/lektury/*) */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+main:has(.lektura-layout) {
+  max-width: 1120px;
+}
+.lektura-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--mus);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  @keyframes lektura-scroll-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .lektura-progress {
+    animation: lektura-scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .lektura-progress {
+    display: none;
+  }
+}
+.lektura-layout {
+  width: 100%;
+  display: block;
+}
+.lektura-rail {
+  display: none;
+}
+@media (min-width: 1080px) {
+  .lektura-layout .lektura-toc {
+    display: none;
+  }
+  .lektura-layout {
+    display: grid;
+    grid-template-columns: 224px minmax(0, 780px);
+    gap: 24px;
+    align-items: start;
+    justify-content: center;
+  }
+  .lektura-rail {
+    display: block;
+    position: sticky;
+    top: 18px;
+    background: #fffaf0;
+    border: 3px solid var(--ink);
+    box-shadow: var(--sh);
+    padding: 12px;
+  }
+  .lektura-rail-title {
+    font-family: Jersey, monospace;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .lektura-rail ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .lektura-rail a:link,
+  .lektura-rail a:visited {
+    display: block;
+    font-size: 12px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 5px 8px;
+    border: 2px solid transparent;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .lektura-rail a:hover,
+  .lektura-rail a:focus-visible {
+    background: var(--mus);
+    border-color: var(--ink);
+    outline: none;
+  }
+  .lektura-rail-foot {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 2px dashed rgba(26, 26, 26, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .lektura-rail-foot a:link,
+  .lektura-rail-foot a:visited {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    padding: 2px 4px;
+    border: 0;
+  }
+}
+.lektura-article section[id] {
+  scroll-margin-top: 20px;
+}
+.lektura-tldr {
+  background: #fff6dc;
+}
+.lektura-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+.lektura-tldr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px dashed rgba(26, 26, 26, 0.28);
+}
+.lektura-tldr-grid div {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.lektura-tldr-grid b {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+  color: var(--red);
+}
+.lektura-timeline-group {
+  margin: 14px 0 6px;
+  font-family: Jersey, monospace;
+  font-size: 16px;
+  background: var(--ink);
+  color: var(--mus);
+  display: inline-block;
+  padding: 2px 10px;
+}
+.lektura-article ol.lektura-timeline,
+.lektura-timeline {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 8px 0 0 !important;
+  counter-reset: tl-step;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lektura-article ol.lektura-timeline > li,
+.lektura-timeline > li {
+  list-style: none !important;
+  counter-increment: tl-step;
+  position: relative;
+  padding: 8px 12px 8px 46px;
+  margin: 0;
+  background: #fffdf7;
+  border: 2px solid var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.lektura-timeline > li::before {
+  content: counter(tl-step, decimal-leading-zero);
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 28px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--mus);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.lektura-timeline-cont {
+  counter-reset: none;
+}
+.lektura-examiner {
+  margin-top: 14px;
+  border: 2px solid var(--ink);
+  background: #eef7f6;
+}
+.lektura-examiner-head {
+  background: var(--teal);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-bottom: 2px solid var(--ink);
+}
+.lektura-examiner p,
+.lektura-examiner ul {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 10px 12px;
+}
+.lektura-examiner ul {
+  padding-left: 30px;
+}
+.lektura-examiner p + p {
+  padding-top: 0;
+}
+.lektura-glossary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.lektura-term {
+  border: 2px solid var(--ink);
+  background: #fffdf7;
+  padding: 10px 12px;
+}
+.lektura-term h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+.lektura-term p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.lektura-part-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  opacity: 0.72;
+  margin-bottom: 2px;
+}
+.lektura-note {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.lektura-oral {
+  background: #f5f2ff;
+  border: 2px solid var(--ink);
+  padding: 12px;
+  margin-top: 10px;
+}
+.lektura-oral ol {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.lektura-back {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.lektura-article .lektura-back:visited {
+  color: var(--blue);
+}
+.lektura-article h3.lektura-subhead {
+  background: transparent;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  display: block;
+  padding: 0 0 4px;
+  margin: 18px 0 8px;
+  font-family: Jersey, monospace;
+  font-size: 20px;
+}
+.lektura-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.lektura-col-box {
+  border: 2px solid var(--ink);
+  background: #fffdf7;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.lektura-col-box h3 {
+  margin: 0 0 6px;
+}
+/* Słownik pojęć i motywów (/matura-polski/slownik-pojec/) */
+.glossary-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.glossary-index a:link,
+.glossary-index a:visited {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fffdf7;
+  border: 2px solid var(--ink);
+  padding: 4px 8px;
+  line-height: 1.25;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+.glossary-index a:hover,
+.glossary-index a:focus-visible {
+  background: var(--mus);
+  outline: none;
+}
+.glossary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+.glossary-entry {
+  border: 2px solid var(--ink);
+  background: #fffdf7;
+  padding: 12px 14px;
+  scroll-margin-top: 20px;
+}
+.glossary-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 2px dashed rgba(26, 26, 26, 0.25);
+}
+.glossary-entry-head h3 {
+  margin: 0;
+  font-family: Jersey, monospace;
+  font-size: 22px;
+  line-height: 1.1;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+}
+.glossary-cat {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--ink);
+  color: var(--mus);
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.glossary-def {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.62;
+}
+.glossary-check {
+  background: #eef7f6;
+  border: 2px solid var(--ink);
+  padding: 8px 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.glossary-check b {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--teal);
+  margin-bottom: 4px;
+}
+.glossary-check ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.glossary-check li {
+  margin: 2px 0;
+}
+.glossary-hint {
+  margin-top: 8px;
+  border: 2px dashed rgba(26, 26, 26, 0.35);
+  background: var(--paper);
+  padding: 6px 10px;
+  font-size: 12.5px;
+}
+.glossary-hint summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+}
+.glossary-hint p {
+  margin: 6px 0 2px;
+  line-height: 1.55;
+}
+.glossary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+}
+.glossary-links a:link,
+.glossary-links a:visited {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media print {
+  .lektura-progress,
+  .lektura-rail,
+  .lektura-toc,
+  .lektura-back {
+    display: none !important;
+  }
+  .lektura-layout {
+    display: block;
+  }
+}

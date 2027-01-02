@@ -13,6 +13,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { injectAnalyticsIntoHtml } from "./analytics-core.js";
+import { writeGlossaryPage } from "./build-glossary.mjs";
 
 rmSync("public", { recursive: true, force: true });
 rmSync("dist", { recursive: true, force: true });
@@ -73,8 +74,13 @@ const rawCss = readFileSync("style.css", "utf8");
 const minCss = await transform(rawCss, { loader: "css", minify: true });
 writeFileSync("public/style.css", minCss.code, "utf8");
 
+const rawLekturyCss = readFileSync("lektury.css", "utf8");
+const minLekturyCss = await transform(rawLekturyCss, { loader: "css", minify: true });
+writeFileSync("public/lektury.css", minLekturyCss.code, "utf8");
+
 const shortHash = (p) => createHash("sha256").update(readFileSync(p)).digest("hex").slice(0, 8);
 const cssVer = shortHash("public/style.css");
+const lekturyCssVer = shortHash("public/lektury.css");
 const jsVer = shortHash("public/dist/app.js");
 const analyticsVer = shortHash("public/analytics.js");
 const analyticsSrc = `/analytics.js?v=${analyticsVer}`;
@@ -92,13 +98,16 @@ const walkHtml = (dir) => {
           .replace('href="style.css"', `href="style.css?v=${cssVer}"`)
           .replace('src="dist/app.js"', `src="dist/app.js?v=${jsVer}"`);
       } else {
-        pageHtml = pageHtml.replace('href="/style.css"', `href="/style.css?v=${cssVer}"`);
+        pageHtml = pageHtml
+          .replace('href="/style.css"', `href="/style.css?v=${cssVer}"`)
+          .replace('href="/lektury.css"', `href="/lektury.css?v=${lekturyCssVer}"`);
       }
       pageHtml = injectAnalyticsIntoHtml(pageHtml, analyticsSrc);
       writeFileSync(full, pageHtml, "utf8");
     }
   }
 };
+writeGlossaryPage();
 walkHtml("public");
 
 const html = readFileSync("public/index.html", "utf8");
