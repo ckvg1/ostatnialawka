@@ -1,6 +1,6 @@
 // Katalog dist/ zawiera bundle do lokalnego podglądu. public/ jest gotowym
 // katalogiem wdrożeniowym i zawiera te same pliki oraz statyczne zasoby.
-import { build } from "esbuild";
+import { build, transform } from "esbuild";
 import { createHash } from "node:crypto";
 import {
   cpSync,
@@ -27,7 +27,6 @@ const files = [
   "robots.txt",
   "llms.txt",
   "sitemap.xml",
-  "og.png",
   "og-image.png",
   "fonts",
   "lektury",
@@ -41,6 +40,9 @@ const files = [
   "o-projekcie",
   "pojedynek",
   "faq",
+  "polityka-prywatnosci",
+  "regulamin",
+  "zmiany-ortografii-2026-2030-cke",
 ];
 for (const file of files) {
   if (existsSync(file)) cpSync(file, `public/${file}`, { recursive: true });
@@ -67,6 +69,10 @@ await build({
   outfile: "public/analytics.js",
 });
 
+const rawCss = readFileSync("style.css", "utf8");
+const minCss = await transform(rawCss, { loader: "css", minify: true });
+writeFileSync("public/style.css", minCss.code, "utf8");
+
 const shortHash = (p) => createHash("sha256").update(readFileSync(p)).digest("hex").slice(0, 8);
 const cssVer = shortHash("public/style.css");
 const jsVer = shortHash("public/dist/app.js");
@@ -85,6 +91,8 @@ const walkHtml = (dir) => {
         pageHtml = pageHtml
           .replace('href="style.css"', `href="style.css?v=${cssVer}"`)
           .replace('src="dist/app.js"', `src="dist/app.js?v=${jsVer}"`);
+      } else {
+        pageHtml = pageHtml.replace('href="/style.css"', `href="/style.css?v=${cssVer}"`);
       }
       pageHtml = injectAnalyticsIntoHtml(pageHtml, analyticsSrc);
       writeFileSync(full, pageHtml, "utf8");

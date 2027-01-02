@@ -2,19 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.umiesie.pl/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/o-projekcie/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/pojedynek/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/faq/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/polityka-prywatnosci/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/regulamin/</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/matura-matematyka/</loc>
@@ -42,11 +50,27 @@
   </url>
   <url>
     <loc>https://www.umiesie.pl/egzamin-osmoklasisty/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/egzamin-osmoklasisty/polski/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/egzamin-osmoklasisty/matematyka/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/egzamin-osmoklasisty/angielski/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.umiesie.pl/zmiany-ortografii-2026-2030-cke/</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/zbiory-zadan-cke/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.umiesie.pl/lektury/antygona/</loc>

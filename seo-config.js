@@ -19,7 +19,7 @@ export const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 export const DEFAULT_LOCALE = "pl_PL";
-export const LAST_UPDATED_DATE = "2027-01-01";
+export const LAST_UPDATED_DATE = "2027-01-02";
 
 /** @typedef {{
  *   path: string,
@@ -171,6 +171,96 @@ export const SEO_ROUTES = {
     ogLocale: DEFAULT_LOCALE,
     twitterCard: "summary_large_image",
     ogImageAlt: "umiesie.pl – powtórki do egzaminu ósmoklasisty 2027",
+  },
+  "/egzamin-osmoklasisty/polski/": {
+    path: "/egzamin-osmoklasisty/polski/",
+    title: "E8 polski 2027 – lektury, plansze A4 i CKE | umiesie.pl",
+    description:
+      "Powtórki do egzaminu ósmoklasisty 2027 z polskiego: lektury klas IV–VIII, 49 zadań CKE, oś czasu, formy wypowiedzi A4 i ortografia RJP 2026–2030.",
+    canonical: `${SITE_URL}/egzamin-osmoklasisty/polski/`,
+    ogTitle: "E8 polski 2027 – lektury, plansze A4 i CKE | umiesie.pl",
+    ogDescription:
+      "Kompletny dział dla 8. klasy i nauczycieli: opracowania lektur E8, 3 plansze A4 do druku, 49 zadań ABCD CKE i zasady ortografii RJP 2026–2030.",
+    ogImage: OG_IMAGE_URL,
+    ogType: "website",
+    ogLocale: DEFAULT_LOCALE,
+    twitterCard: "summary_large_image",
+    ogImageAlt: "Egzamin ósmoklasisty 2027 – język polski w umiesie.pl",
+  },
+  "/egzamin-osmoklasisty/matematyka/": {
+    path: "/egzamin-osmoklasisty/matematyka/",
+    title: "E8 matematyka 2027 – brudnopis AI i CKE | umiesie.pl",
+    description:
+      "Egzamin ósmoklasisty 2027 z matematyki: 16 zadań otwartych z brudnopisem na rysik i oceną AI, 43 ABCD CKE, wzory bez kalkulatora i gry bez konta.",
+    canonical: `${SITE_URL}/egzamin-osmoklasisty/matematyka/`,
+    ogTitle: "E8 matematyka 2027 – brudnopis AI i CKE | umiesie.pl",
+    ogDescription:
+      "Powtórki dla 8. klasy z matematyki: 16 otwartych na rysik + AI według klucza CKE, 43 zadania ABCD, wzory i arkusze E8 2022–2026 bez reklam.",
+    ogImage: OG_IMAGE_URL,
+    ogType: "website",
+    ogLocale: DEFAULT_LOCALE,
+    twitterCard: "summary_large_image",
+    ogImageAlt: "Egzamin ósmoklasisty 2027 – matematyka w umiesie.pl",
+  },
+  "/egzamin-osmoklasisty/angielski/": {
+    path: "/egzamin-osmoklasisty/angielski/",
+    title: "E8 angielski 2027 – 5 trybów i 49 CKE | umiesie.pl",
+    description:
+      "Powtórki do egzaminu ósmoklasisty 2027 z angielskiego (A2/A2+): 5 codziennych trybów, e-mail 50–120 słów i 49 zadań CKE z wyjaśnieniami po polsku.",
+    canonical: `${SITE_URL}/egzamin-osmoklasisty/angielski/`,
+    ogTitle: "E8 angielski 2027 – 5 trybów i 49 CKE | umiesie.pl",
+    ogDescription:
+      "Tłumaczenie fragmentów, przyimki, znajdź błąd, czasy, e-mail E8 (50–120 słów) oraz Zbiór CKE 49 zadań A2/A2+ — bez konta i reklam.",
+    ogImage: OG_IMAGE_URL,
+    ogType: "website",
+    ogLocale: DEFAULT_LOCALE,
+    twitterCard: "summary_large_image",
+    ogImageAlt: "Egzamin ósmoklasisty 2027 – język angielski w umiesie.pl",
+  },
+  "/zmiany-ortografii-2026-2030-cke/": {
+    path: "/zmiany-ortografii-2026-2030-cke/",
+    title: "Zmiany ortografii 2026–2030 RJP i CKE | umiesie.pl",
+    description:
+      "Nowe zasady ortografii RJP od 2026 i okres przejściowy CKE 2026–2030 na maturze i E8: tabela stara vs nowa pisownia, zasada spójności i przykłady.",
+    canonical: `${SITE_URL}/zmiany-ortografii-2026-2030-cke/`,
+    ogTitle: "Zmiany ortografii 2026–2030 RJP i CKE | umiesie.pl",
+    ogDescription:
+      "Ściąga dla uczniów i nauczycieli: jak CKE ocenia nową ortografię na maturze 2027 i E8 w okresie przejściowym 2026–2030. Praktyczna tabela przykładów.",
+    ogImage: OG_IMAGE_URL,
+    ogType: "website",
+    ogLocale: DEFAULT_LOCALE,
+    twitterCard: "summary_large_image",
+    ogImageAlt: "Zmiany ortografii 2026–2030 RJP i okres przejściowy CKE – umiesie.pl",
+  },
+  "/polityka-prywatnosci/": {
+    path: "/polityka-prywatnosci/",
+    title: "Polityka prywatności i cookies | umiesie.pl",
+    description:
+      "Polityka prywatności i plików cookies umiesie.pl: brak wymogu konta, lokalne zapisy w przeglądarce, Google Analytics 4 z Consent Mode v2 i prawa RODO.",
+    canonical: `${SITE_URL}/polityka-prywatnosci/`,
+    ogTitle: "Polityka prywatności i cookies | umiesie.pl",
+    ogDescription:
+      "Jak umiesie.pl chroni prywatność uczniów i nauczycieli: opcjonalne konto, dane lokalne, GA4 z Consent Mode v2, brak reklam oraz kontakt w sprawie RODO.",
+    ogImage: OG_IMAGE_URL,
+    ogType: "website",
+    ogLocale: DEFAULT_LOCALE,
+    twitterCard: "summary_large_image",
+    ogImageAlt: "Polityka prywatności i cookies serwisu umiesie.pl",
+  },
+  "/regulamin/": {
+    path: "/regulamin/",
+    title: "Regulamin serwisu edukacyjnego | umiesie.pl",
+    description:
+      "Regulamin darmowego serwisu umiesie.pl: zasady korzystania z gier, zbiorów CKE, pojedynków 1v1, sprawdzania AI oraz praw autorskich dla uczniów i szkół.",
+    canonical: `${SITE_URL}/regulamin/`,
+    ogTitle: "Regulamin serwisu edukacyjnego | umiesie.pl",
+    ogDescription:
+      "Proste zasady korzystania z darmowej platformy powtórkowej umiesie.pl: brak opłat i reklam, rola ocen AI oraz zgłaszanie uwag do zadań.",
+    ogImage: OG_IMAGE_URL,
+    ogType: "website",
+    ogLocale: DEFAULT_LOCALE,
+    twitterCard: "summary_large_image",
+    ogImageAlt: "Regulamin serwisu umiesie.pl",
   },
 };
 

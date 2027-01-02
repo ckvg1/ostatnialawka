@@ -3002,9 +3002,57 @@ footer .footer-social svg {
 }
 
 @media (display-mode: standalone) {
+  html,
   body {
     overscroll-behavior-y: contain;
+    touch-action: pan-x pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-text-size-adjust: 100%;
   }
+  img,
+  a,
+  button {
+    -webkit-user-drag: none;
+  }
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    user-select: text;
+    -webkit-user-select: text;
+    -webkit-touch-callout: default;
+  }
+}
+html.pwa-standalone,
+html.pwa-standalone body {
+  overscroll-behavior-y: contain;
+  touch-action: pan-x pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+}
+html.pwa-standalone img,
+html.pwa-standalone a,
+html.pwa-standalone button {
+  -webkit-user-drag: none;
+}
+html.pwa-standalone input,
+html.pwa-standalone textarea,
+html.pwa-standalone select,
+html.pwa-standalone [contenteditable="true"] {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+button,
+a,
+summary,
+.nav-tab,
+.chip-btn {
+  touch-action: manipulation;
 }
 
 .pwa-banner {
@@ -4438,6 +4486,12 @@ header nav.sub-nav a.on:focus-visible {
   margin: 0;
   font: 400 12px/1.45 "Space Mono", monospace;
   color: var(--ink);
+}
+.cookie-text a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 700;
 }
 .cookie-actions {
   display: flex;

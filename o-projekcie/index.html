@@ -39,7 +39,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="UMIE SIĘ" />
+    <meta name="apple-mobile-web-app-title" content="umiesie.pl" />
     <meta name="theme-color" content="#1a1a1a" />
     <link rel="stylesheet" href="/style.css" />
     <script type="application/ld+json">
@@ -49,10 +49,11 @@
         "name": "O projekcie umiesie.pl — darmowe powtórki do matury 2027 i E8",
         "url": "https://www.umiesie.pl/o-projekcie/",
         "inLanguage": "pl",
-        "dateModified": "2027-01-01",
+        "dateModified": "2027-01-02",
         "description": "umiesie.pl (UMIE SIĘ) to bezpłatna polska aplikacja edukacyjna w przeglądarce (PWA) do powtórek przed maturą 2027 i egzaminem ósmoklasisty (E8) bez konta, reklam i paywalla.",
         "mainEntity": {
           "@type": "WebApplication",
+          "@id": "https://www.umiesie.pl/#app",
           "name": "umiesie.pl",
           "alternateName": "UMIE SIĘ",
           "url": "https://www.umiesie.pl/",
@@ -62,82 +63,18 @@
         },
         "isPartOf": {
           "@type": "WebSite",
+          "@id": "https://www.umiesie.pl/#website",
           "name": "umiesie.pl",
           "alternateName": "UMIE SIĘ",
           "url": "https://www.umiesie.pl/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.umiesie.pl/#organization",
+          "name": "umiesie.pl",
+          "url": "https://www.umiesie.pl/",
+          "email": "kontakt@umiesie.pl"
         }
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Czy umiesie.pl wymaga konta lub e-maila?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Nie, umiesie.pl nie wymaga zakładania konta ani podawania e-maila, aby rozwiązywać zadania, grać w codzienne tryby i wysyłać pojedynki 1v1. Opcjonalna, darmowa rejestracja służy wyłącznie do zapisu serii dni oraz pozycji w rankingu graczy."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Czy na umiesie.pl są reklamy lub płatne pakiety?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Nie, umiesie.pl jest w 100% darmowe i nie zawiera reklam, płatnych abonamentów ani paywalla. Wszystkie 289 zadań ze zbiorów CKE, gry, opracowania lektur, plansze A4 do druku i pojedynki 1v1 są otwarte od razu dla uczniów i nauczycieli."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Dla jakich egzaminów jest umiesie.pl (egzamin ósmoklasisty E8, matura CKE)?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "umiesie.pl obejmuje dwa egzaminy państwowe w 2027 roku: egzamin ósmoklasisty (E8 2027) oraz maturę (Matura 2027, poziom podstawowy oraz wybrane zadania rozszerzone z matematyki). W obu działach dostępne są trzy przedmioty: język polski, matematyka i język angielski."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Jak działa tryb pojedynków 1v1 przez link?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Po wybraniu egzaminu i przedmiotu rozwiązujesz rundę 5, 10 lub 15 pytań ABCD z bazy CKE i dostajesz krótki link z ziarnem losowania. Znajomy otwiera link bez logowania, otrzymuje ten sam zestaw zadań i kolejność odpowiedzi oraz ściga się z Twoim wynikiem i czasem."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Jak umiesie.pl porównuje się do płatnych kursów i aplikacji z limitem graczy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "W przeciwieństwie do płatnych kursów oraz platform quizowych ograniczających liczbę uczestników lub trybów w wersji darmowej, umiesie.pl daje pełny dostęp bez limitu graczy, subskrypcji i kont. Z trybów można korzystać samodzielnie na telefonie, w parach przez link 1v1 albo wspólnie na tablicy interaktywnej w klasie."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Kto tworzy zadania i skąd pewność zgodności z podstawą programową 2027?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Zadania w umiesie.pl są opracowywane i weryfikowane redakcyjnie według wymagań CKE (Formuła 2023 dla Matury 2027 oraz informatory E8 na 2027 rok, z uwzględnieniem zmian ortografii RJP 2026–2030), bez automatycznego generowania przypadkowych treści. Każde z 259 zadań ABCD i 30 otwartych z matematyki ma podane źródło CKE, wskazówkę oraz wyjaśnienie."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Czy można rozwiązywać zadania otwarte rysikiem na iPadzie lub tablecie?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Tak, pod 30 zadaniami otwartymi z matematyki (14 Matura i 16 E8) w Zbiorze CKE działa cyfrowa kartka w kratkę obsługująca Apple Pencil, rysiki, tablety graficzne i mysz. Rozwiązanie można zapisać i sprawdzić automatycznie przez AI według klucza punktowania CKE."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Czy można używać umiesie.pl jako aplikacji na telefon lub na tablicy interaktywnej?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Tak, umiesie.pl działa w przeglądarce bez instalacji na komputerze, tablecie i tablicy interaktywnej oraz jako aplikacja PWA na Androida i iOS (przycisk „Dodaj na pulpit”). Zapisane zasoby wspierają podstawowy tryb offline."
-            }
-          }
-        ]
       }
     </script>
     <script type="application/ld+json">
@@ -179,7 +116,7 @@
         <a href="/">Strona główna</a> <span aria-hidden="true">/</span> O projekcie umiesie.pl
       </nav>
       <article class="card seo-landing">
-        <span class="badge">Stan: 1 stycznia 2027</span>
+        <span class="badge">Stan: 2 stycznia 2027</span>
         <h1>O projekcie umiesie.pl — darmowe powtórki do matury 2027 i E8 bez logowania</h1>
         <p>
           <strong>umiesie.pl</strong> (UMIE SIĘ) to bezpłatna polska aplikacja edukacyjna w przeglądarce (PWA) dla uczniów klasy 8, licealistów, uczniów techników oraz nauczycieli. Wszystkie gry powtórkowe, zbiory zadań CKE 2027 i pojedynki 1v1 działają bez konta, bez e-maila, bez reklam, bez limitu graczy i bez paywalla.
@@ -231,6 +168,63 @@
           </table>
         </div>
 
+        <h2>Porównanie: umiesie.pl na tle innych narzędzi</h2>
+        <div class="lektura-table-wrap">
+          <table class="lektura-table">
+            <thead>
+              <tr>
+                <th>Cecha</th>
+                <th>umiesie.pl</th>
+                <th>Płatne kursy / aplikacje</th>
+                <th>Platformy quizowe (plan free)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Koszt i reklamy</td>
+                <td><strong>0 PLN, zero reklam</strong></td>
+                <td>Abonament lub opłata za pakiet</td>
+                <td>Ograniczenia lub dopłata za wyższe limity</td>
+              </tr>
+              <tr>
+                <td>Wymagane konto / e-mail</td>
+                <td><strong>Nie</strong> (opcjonalne do rankingu)</td>
+                <td>Tak, obowiązkowa rejestracja</td>
+                <td>Wymagane dla prowadzącego</td>
+              </tr>
+              <tr>
+                <td>Zbiory CKE 2027 (ABCD + otwarte)</td>
+                <td><strong>259 ABCD + 30 otwartych z rysikiem AI</strong></td>
+                <td>Zależne od wybranego kursu</td>
+                <td>Wymaga samodzielnego tworzenia pytań</td>
+              </tr>
+              <tr>
+                <td>Pojedynki 1v1 przez link</td>
+                <td><strong>Bez limitu graczy i logowania</strong></td>
+                <td>Rzadko dostępne</td>
+                <td>Limit graczy w darmowym planie</td>
+              </tr>
+              <tr>
+                <td>Materiały do druku (PDF A4)</td>
+                <td><strong>6 gotowych plansz A4 bez znaku wodnego</strong></td>
+                <td>Zwykle płatne</td>
+                <td>Brak</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Dla nauczycieli i szkół</h2>
+        <p>
+          <strong>umiesie.pl</strong> zostało zaprojektowane także z myślą o lekcjach i zajęciach wyrównawczych — bez zakładania kont uczniom i bez instalowania aplikacji:
+        </p>
+        <ul>
+          <li><strong>Tablica interaktywna i rzutnik:</strong> otwórz krzyżówkę z lektur, oś czasu, „Znajdź błąd” lub brudnopis matematyczny w kratkę bezpośrednio w przeglądarce.</li>
+          <li><strong>Plansze A4 do druku (PDF):</strong> pobierz gotowe ściągawki z Romantyzmu, Pozytywizmu, Młodej Polski oraz <a href="/egzamin-osmoklasisty/polski/">3 plansze na E8</a>.</li>
+          <li><strong>Ortografia RJP 2026–2030:</strong> skorzystaj z gotowej tabeli zmian i zasad okresu przejściowego CKE w dziale <a href="/zmiany-ortografii-2026-2030-cke/">Zmiany ortografii 2026–2030</a>.</li>
+          <li><strong>Kontakt dla nauczycieli i zgłaszanie błędów:</strong> <a href="mailto:kontakt@umiesie.pl">kontakt@umiesie.pl</a>.</li>
+        </ul>
+
         <div class="seo-faq" aria-labelledby="about-faq-title">
           <h2 id="about-faq-title">O umiesie.pl — pytania i odpowiedzi</h2>
           <details open>
@@ -276,10 +270,13 @@
       </article>
     </main>
     <footer>
-      <span><a href="/">umiesie.pl</a> (UMIE SIĘ) · darmowe powtórki do matury 2027 i E8</span>
+      <span><a href="/">umiesie.pl</a> · darmowe powtórki do matury 2027 i E8</span>
       <nav class="footer-social" aria-label="Informacje i media społecznościowe">
         <a href="/o-projekcie/">O umiesie.pl</a>
         <a href="/faq/">FAQ</a>
+        <a href="/polityka-prywatnosci/">Polityka prywatności</a>
+        <a href="/regulamin/">Regulamin</a>
+        <a href="mailto:kontakt@umiesie.pl">Kontakt</a>
         <a href="https://www.tiktok.com/@umiesie.pl" target="_blank" rel="noopener noreferrer me">TikTok</a>
         <a href="https://www.facebook.com/profile.php?id=61598225008574" target="_blank" rel="noopener noreferrer me">Facebook</a>
         <a href="https://www.instagram.com/umiesiepl/" target="_blank" rel="noopener noreferrer me">Instagram</a>

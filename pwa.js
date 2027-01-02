@@ -9,6 +9,71 @@ function isStandalone() {
   );
 }
 
+/** Zwraca bezpieczną zawartość meta viewport z blokadą zoomu dla trybu zainstalowanej aplikacji (PWA). */
+export function buildStandaloneViewportContent(content = "") {
+  const parts = String(content || "width=device-width, initial-scale=1.0, viewport-fit=cover")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .filter((p) => !/^maximum-scale\s*=/i.test(p) && !/^user-scalable\s*=/i.test(p));
+  parts.push("maximum-scale=1.0", "user-scalable=no");
+  return parts.join(", ");
+}
+
+/** Sprawdza, czy element docelowy jest polem edycyjnym (tam zostawiamy zaznaczanie tekstu i menu kontekstowe). */
+export function isEditableTarget(target) {
+  if (!target || typeof target !== "object") return false;
+  const tag = String(target.tagName || "").toUpperCase();
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+  if (target.isContentEditable) return true;
+  if (typeof target.closest === "function") {
+    return Boolean(target.closest("input, textarea, select, [contenteditable='true']"));
+  }
+  return false;
+}
+
+function enableStandaloneAppGuards() {
+  document.documentElement.classList.add("pwa-standalone");
+
+  const vp = document.querySelector('meta[name="viewport"]');
+  if (vp) {
+    vp.setAttribute("content", buildStandaloneViewportContent(vp.getAttribute("content") || ""));
+  }
+
+  const prevent = (e) => e.preventDefault();
+  document.addEventListener("gesturestart", prevent, { passive: false });
+  document.addEventListener("gesturechange", prevent, { passive: false });
+  document.addEventListener("gestureend", prevent, { passive: false });
+
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    },
+    { passive: false },
+  );
+
+  document.addEventListener(
+    "wheel",
+    (e) => {
+      if (e.ctrlKey || e.metaKey) e.preventDefault();
+    },
+    { passive: false },
+  );
+
+  document.addEventListener("dblclick", (e) => {
+    if (!isEditableTarget(e.target)) e.preventDefault();
+  });
+
+  document.addEventListener("selectstart", (e) => {
+    if (!isEditableTarget(e.target)) e.preventDefault();
+  });
+
+  document.addEventListener("contextmenu", (e) => {
+    if (!isEditableTarget(e.target)) e.preventDefault();
+  });
+}
+
 function isIOS() {
   const ua = (navigator.userAgent || "").toLowerCase();
   const touchMac =
@@ -50,6 +115,7 @@ function shareIconSvg() {
 export function initPWA({ toast } = {}) {
   let deferredPrompt = null;
   let installed = isStandalone();
+  if (installed) enableStandaloneAppGuards();
   let bannerEl = null;
   let modalEl = null;
   let offlineEl = null;

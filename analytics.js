@@ -94,8 +94,11 @@ import {
 
       const copy = document.createElement("p");
       copy.className = "cookie-text";
-      copy.textContent =
-        "Używamy Google Analytics (cookies), aby ulepszać zadania i badać ruch. Zero reklam.";
+      copy.append("Używamy Google Analytics (cookies), aby ulepszać zadania i badać ruch. Zero reklam. ");
+      const policyLink = document.createElement("a");
+      policyLink.href = "/polityka-prywatnosci/";
+      policyLink.textContent = "Polityka prywatności";
+      copy.appendChild(policyLink);
 
       const actions = document.createElement("div");
       actions.className = "cookie-actions";

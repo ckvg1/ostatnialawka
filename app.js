@@ -7,6 +7,11 @@ import { createRanking } from "./ranking.js";
 import { paintSprites, confetti } from "./pixel.js";
 import { initPWA } from "./pwa.js";
 import { getSeoForAppState } from "./seo-config.js";
+import {
+  NICK_RE,
+  isSyntheticAuthEmail,
+  resolveAuthCredentials,
+} from "./auth-core.js";
 
 /* 0. KONFIGURACJA SUPABASE */
 const SUPABASE_URL = "https://vylogarnwfjresndekej.supabase.co";
@@ -662,6 +667,10 @@ async function ensureDuel() {
         toast: showToast,
         onOpenDuelTab: () => switchTab("duel"),
         getCurrentContext: () => ({ exam, subject }),
+        getLoggedInNick: () =>
+          currentUser && userProfile.displayName && userProfile.displayName !== "Gość"
+            ? userProfile.displayName
+            : "",
       });
       return duelController;
     })
@@ -827,6 +836,7 @@ async function initApp() {
         englishControllers.matura?.refresh?.();
         englishControllers.e8?.refresh?.();
         e8Controller?.refresh?.();
+        duelController?.refresh?.();
         Object.values(collectionControllers).forEach((c) => c?.refresh?.());
         bootModes();
       });
@@ -1011,8 +1021,15 @@ function updateAuthUI() {
     profileCard.classList.remove("hidden");
     document.getElementById("profile-name").textContent =
       userProfile.displayName;
-    document.getElementById("profile-email").textContent =
-      userProfile.email || currentUser.email;
+    const profileEmailEl = document.getElementById("profile-email");
+    const visibleEmail = userProfile.email || currentUser.email || "";
+    if (isSyntheticAuthEmail(visibleEmail)) {
+      profileEmailEl.textContent = "";
+      profileEmailEl.classList.add("hidden");
+    } else {
+      profileEmailEl.textContent = visibleEmail;
+      profileEmailEl.classList.remove("hidden");
+    }
     document.getElementById("profile-avatar").textContent = (
       userProfile.displayName || "U"
     )
@@ -1649,7 +1666,7 @@ function bindEvents() {
     authMode = "login";
     document.getElementById("tab-login").className = "tab on";
     document.getElementById("tab-register").className = "tab";
-    document.getElementById("auth-nick-wrapper").classList.add("hidden");
+    document.getElementById("auth-password").setAttribute("autocomplete", "current-password");
     document.getElementById("auth-submit-btn").textContent = "Zaloguj się";
   });
 
@@ -1657,7 +1674,7 @@ function bindEvents() {
     authMode = "register";
     document.getElementById("tab-register").className = "tab on";
     document.getElementById("tab-login").className = "tab";
-    document.getElementById("auth-nick-wrapper").classList.remove("hidden");
+    document.getElementById("auth-password").setAttribute("autocomplete", "new-password");
     document.getElementById("auth-submit-btn").textContent = "Załóż konto";
   });
 
@@ -1667,33 +1684,33 @@ function bindEvents() {
       showToast("Logowanie jest chwilowo niedostępne.");
       return;
     }
-    const email = document.getElementById("auth-email").value.trim();
+    const rawNick = document.getElementById("auth-nick").value.trim();
     const pass = document.getElementById("auth-password").value;
-    const nick = document.getElementById("auth-nick").value.trim();
-    if (authMode === "register" && !NICK_RE.test(nick)) {
-      showToast("Nick: 3–20 znaków, litery, cyfry, _ . -");
+    const creds = resolveAuthCredentials(rawNick, authMode);
+    if (!creds.ok) {
+      showToast(creds.error);
       return;
     }
 
     try {
       if (authMode === "register") {
         const { error } = await supabase.auth.signUp({
-          email,
+          email: creds.email,
           password: pass,
-          options: { data: { display_name: nick } },
+          options: { data: { display_name: creds.nick } },
         });
         if (error) throw error;
-        showToast("Konto utworzone! Sprawdź e-mail lub zaloguj się.");
+        showToast("Konto utworzone! Możesz już korzystać z rankingu.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({
-          email,
+          email: creds.email,
           password: pass,
         });
         if (error) throw error;
         showToast("Zalogowano pomyślnie!");
       }
     } catch (err) {
-      showToast("Błąd: " + (err.message || "sprawdź e-mail i hasło."));
+      showToast("Błąd: " + (err.message || "sprawdź nick i hasło."));
     }
   });
 
@@ -1751,7 +1768,6 @@ if (supabase)
   );
 
 /* Nick */
-const NICK_RE = /^[A-Za-z0-9ĄĆĘŁŃÓŚŹŻąćęłńóśźż_.-]{3,20}$/;
 let openedToday = false;
 
 async function syncNick(user) {
@@ -1780,6 +1796,7 @@ document.getElementById("btn-nick").addEventListener("click", async () => {
   userProfile.displayName = data;
   document.getElementById("nick-input").value = "";
   updateAuthUI();
+  duelController?.refresh?.();
   ranking.fetch();
   showToast("Nick zmieniony.");
 });

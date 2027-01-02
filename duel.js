@@ -76,10 +76,11 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
-export function initDuel({ host, toast, onOpenDuelTab, getCurrentContext }) {
+export function initDuel({ host, toast, onOpenDuelTab, getCurrentContext, getLoggedInNick }) {
   if (!host) return null;
 
   let local = readLocalState();
+  let guestNickDraft = "";
   let phase = "lobby"; // "lobby" | "incoming" | "error" | "playing" | "result"
   let errorMessage = "";
   let selectedCategoryId = getDuelCategoryId(
@@ -94,7 +95,7 @@ export function initDuel({ host, toast, onOpenDuelTab, getCurrentContext }) {
   let activeSeed = 0;
   let activeCategoryId = selectedCategoryId;
   let activeCount = DUEL_DEFAULT_COUNT;
-  let activeNick = local.nick || "Gracz 1";
+  let activeNick = "Gracz 1";
   let questions = [];
   let qIndex = 0;
   let questionStartAt = 0;
@@ -116,10 +117,16 @@ export function initDuel({ host, toast, onOpenDuelTab, getCurrentContext }) {
 
   const getNickFallback = () => (rivalPayload ? "Gracz 2" : "Gracz 1");
 
-  const saveNick = (raw) => {
-    const clean = sanitizeNick(raw, "");
-    local.nick = clean;
-    writeLocalState(local);
+  const getLockedNick = () => {
+    const raw = typeof getLoggedInNick === "function" ? getLoggedInNick() : "";
+    return sanitizeNick(raw, "");
+  };
+
+  const resolveDuelNick = (guestRaw = "") => {
+    const locked = getLockedNick();
+    if (locked) return locked;
+    const clean = sanitizeNick(guestRaw, "");
+    guestNickDraft = clean;
     return clean || getNickFallback();
   };
 
@@ -316,16 +323,32 @@ export function initDuel({ host, toast, onOpenDuelTab, getCurrentContext }) {
     const validCounts = DUEL_ALLOWED_COUNTS.filter((c) => c <= poolLen);
     if (!validCounts.includes(selectedCount)) selectedCount = validCounts[validCounts.length - 1] || Math.min(10, poolLen);
 
-    const nickInput = el("input", {
-      id: "duel-nick-input",
-      type: "text",
-      class: "duel-input",
-      maxlength: String(DUEL_MAX_NICK),
-      placeholder: "Gracz 1",
-      value: local.nick,
-      autocomplete: "nickname",
-      "aria-label": "Twój nick (maksymalnie 12 znaków)",
-    });
+    const lockedNick = getLockedNick();
+    const nickInput = lockedNick
+      ? null
+      : el("input", {
+          id: "duel-nick-input",
+          type: "text",
+          class: "duel-input",
+          maxlength: String(DUEL_MAX_NICK),
+          placeholder: "Gracz 1",
+          value: guestNickDraft,
+          autocomplete: "off",
+          "aria-label": "Twój nick na ten pojedynek (maksymalnie 12 znaków)",
+        });
+
+    const nickField = lockedNick
+      ? el("div", { class: "duel-field" }, [
+          el("div", { class: "duel-label", text: "Grasz jako" }),
+          el("div", { class: "duel-active-cat" }, [
+            el("span", { class: "duel-cat-name", text: lockedNick }),
+            el("small", { class: "duel-cat-meta", text: "nick zalogowanego konta" }),
+          ]),
+        ])
+      : el("div", { class: "duel-field" }, [
+          el("label", { for: "duel-nick-input", text: "Twój nick na ten pojedynek (opcjonalnie, maks. 12 znaków)" }),
+          nickInput,
+        ]);
 
     const activeCatBox = el("div", { class: "duel-active-cat" }, [
       el("span", { class: "duel-cat-name", text: cat.label }),
@@ -342,7 +365,7 @@ export function initDuel({ host, toast, onOpenDuelTab, getCurrentContext }) {
           "aria-pressed": String(n === selectedCount),
           text: `${n} pytań`,
           onclick: () => {
-            local.nick = sanitizeNick(nickInput.value, "");
+            if (nickInput) guestNickDraft = sanitizeNick(nickInput.value, "");
             selectedCount = n;
             render();
           },
@@ -355,7 +378,7 @@ export function initDuel({ host, toast, onOpenDuelTab, getCurrentContext }) {
       class: "btn pri wide duel-start-btn",
       text: `Rozpocznij wyzwanie (${selectedCount} pytań)`,
       onclick: () => {
-        const nick = saveNick(nickInput.value);
+        const nick = resolveDuelNick(nickInput?.value || "");
         startRound({
           categoryId: cat.id,
           seed: generateSeed(),
@@ -368,17 +391,14 @@ export function initDuel({ host, toast, onOpenDuelTab, getCurrentContext }) {
 
     const card = el("div", { class: "card duel-card" }, [
       el("div", { class: "duel-head" }, [
-        el("span", { class: "badge", text: `${cat.label} · bez logowania` }),
+        el("span", { class: "badge", text: lockedNick ? `${cat.label} · 1v1` : `${cat.label} · bez logowania` }),
         el("h2", { text: `Pojedynek 1v1: ${cat.label}` }),
         el("p", {
           class: "muted",
           text: "Zagraj rundę z aktualnej kategorii i wyślij znajomemu krótki link z tymi samymi pytaniami. Aby zmienić egzamin lub przedmiot, użyj paska na górze.",
         }),
       ]),
-      el("div", { class: "duel-field" }, [
-        el("label", { for: "duel-nick-input", text: "Twój nick (opcjonalnie, maks. 12 znaków)" }),
-        nickInput,
-      ]),
+      nickField,
       el("div", { class: "duel-field" }, [
         el("div", { class: "duel-label", text: "Aktualny dział" }),
         activeCatBox,
@@ -432,7 +452,7 @@ export function initDuel({ host, toast, onOpenDuelTab, getCurrentContext }) {
                 categoryId: cat.id,
                 seed: generateSeed(),
                 count: h.count || DUEL_DEFAULT_COUNT,
-                nick: local.nick || "Gracz 1",
+                nick: resolveDuelNick(nickInput?.value || ""),
                 rival: null,
               });
             },
@@ -453,16 +473,32 @@ export function initDuel({ host, toast, onOpenDuelTab, getCurrentContext }) {
   const renderIncoming = () => {
     const r = rivalPayload;
     const cat = getDuelCategory(r.categoryId);
-    const nickInput = el("input", {
-      id: "duel-incoming-nick",
-      type: "text",
-      class: "duel-input",
-      maxlength: String(DUEL_MAX_NICK),
-      placeholder: "Gracz 2",
-      value: local.nick,
-      autocomplete: "nickname",
-      "aria-label": "Twój nick (maksymalnie 12 znaków)",
-    });
+    const lockedNick = getLockedNick();
+    const nickInput = lockedNick
+      ? null
+      : el("input", {
+          id: "duel-incoming-nick",
+          type: "text",
+          class: "duel-input",
+          maxlength: String(DUEL_MAX_NICK),
+          placeholder: "Gracz 2",
+          value: guestNickDraft,
+          autocomplete: "off",
+          "aria-label": "Twój nick na ten pojedynek (maksymalnie 12 znaków)",
+        });
+
+    const nickField = lockedNick
+      ? el("div", { class: "duel-field" }, [
+          el("div", { class: "duel-label", text: "Grasz jako" }),
+          el("div", { class: "duel-active-cat" }, [
+            el("span", { class: "duel-cat-name", text: lockedNick }),
+            el("small", { class: "duel-cat-meta", text: "nick zalogowanego konta" }),
+          ]),
+        ])
+      : el("div", { class: "duel-field" }, [
+          el("label", { for: "duel-incoming-nick", text: "Twój nick na ten pojedynek (maks. 12 znaków)" }),
+          nickInput,
+        ]);
 
     const headline = el("h2", { class: "duel-incoming-title" }, [
       el("span", { class: "duel-nick-hl", text: r.nick }),
@@ -481,12 +517,14 @@ export function initDuel({ host, toast, onOpenDuelTab, getCurrentContext }) {
             class: "duel-target-score",
             text: `${r.score}/${r.count} w ${formatTimeSec(r.totalTimeMs)}`,
           }),
-          el("div", { class: "muted", text: "Bez logowania · identyczne pytania i kolejność odpowiedzi" }),
+          el("div", {
+            class: "muted",
+            text: lockedNick
+              ? "Identyczne pytania i kolejność odpowiedzi"
+              : "Bez logowania · identyczne pytania i kolejność odpowiedzi",
+          }),
         ]),
-        el("div", { class: "duel-field" }, [
-          el("label", { for: "duel-incoming-nick", text: "Twój nick (maks. 12 znaków)" }),
-          nickInput,
-        ]),
+        nickField,
         el("p", {
           class: "duel-tip",
           text: "Uwaga: czas biegnie ciągle — przełączenie karty przeglądarki go nie zatrzymuje.",
@@ -497,7 +535,7 @@ export function initDuel({ host, toast, onOpenDuelTab, getCurrentContext }) {
             class: "btn pri wide",
             text: "Przyjmuję wyzwanie",
             onclick: () => {
-              const nick = saveNick(nickInput.value);
+              const nick = resolveDuelNick(nickInput?.value || "");
               startRound({
                 categoryId: r.categoryId,
                 seed: r.seed,
